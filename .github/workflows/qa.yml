@@ -1,10 +1,13 @@
-name: Private Adventure QA
+name: Adventure QA and Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: adventure-pages
+  cancel-in-progress: false
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -36,3 +39,23 @@ jobs:
           trap 'kill "$server" || true' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
           node .build/browser.mjs
+      - name: Prepare static site
+        run: touch dist/.nojekyll
+      - name: Upload tested Pages build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy tested build
+        id: deployment
+        uses: actions/deploy-pages@v4
