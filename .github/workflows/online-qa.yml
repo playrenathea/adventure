@@ -1,0 +1,38 @@
+name: Online Adventure QA
+on:
+  push:
+    branches: [feat/server-preview]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Domain and server tests
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python -m unittest adventure.test_slice -v
+          python -m unittest discover -s tests -p test_online.py -v
+      - run: node --check online/static/app.js
+      - name: HTTP boundary
+        env:
+          PYTHONPATH: src:.
+          ADVENTURE_LOCAL_HTTP: '1'
+        run: |
+          python -m online.server &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:8765/health && break; sleep 1; done
+          curl -fsS http://127.0.0.1:8765/health
+          for p in adventure.zip content/the-last-tribute/pages/04.json adventure/domain.py runtime/pyodide.js .git/config; do
+            test "$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:8765/$p")" = 404
+          done
+          curl -fsS http://127.0.0.1:8765/ | grep -q 'Online playtest'
