@@ -20,14 +20,15 @@ class MemoryTest(unittest.TestCase):
         s=self.s
         del s["memory"]
         s["elapsed"]=14
+        s["location"]="02"
         m=d.screen(s)["state"]
         self.assertTrue(m["memory"]["partial"])
         self.assertNotIn("memory",s)
         self.assertEqual(m["memory"]["events"],[])
-        o=d.commit(s,"move",0,{"destination":"02"},s["revision"])
+        o=d.commit(s,"move",0,{"destination":"01"},s["revision"])
         e=o["memory"]["events"][0]
         self.assertEqual(e["kind"],"timeout")
-        self.assertEqual(o["location"],"01")
+        self.assertEqual(o["location"],"02")
         self.assertEqual(e["delta"],dict.fromkeys(d.RES,0))
         self.assertEqual(o["status"],"game_over")
     def test_pending_route_delta(self):
