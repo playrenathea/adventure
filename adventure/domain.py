@@ -292,7 +292,7 @@ def commit(s,aid,index,inputs,revision):
         if o["dice_choice"]:route_pending(out,[{"destination":k,"cost":{}} for k in routes]+[{"destination":None,"cost":{}}],"Pilih hasil dadu")
         else:destination=routes[0]
     if o["battle"]:
-        arena,totals=battle(p,en,out["inventory"]["weapon"],[(k,tuple(pos)) for k,pos in pot]);result=detail(arena,totals);out["last"]["battle"]=result
+        arena,totals=battle(p,en,out["inventory"]["weapon"],[(k,tuple(pos)) for k,pos in pot]);result=detail(arena,totals,out["inventory"]["weapon"]);out["last"]["battle"]=result
         out["last"]["battle_evidence"]={"participants":list(inputs.get("deploy",[])),"potions":[{"effect":k,"side":pos[0],"target":inputs["deploy"][pos[1]] if pos[0]==0 else result["teams"][1][pos[1]]["name"],"index":pos[1]} for k,pos in pot]}
         success=result["outcome"]=="WIN"
         if s["debug"]:out["status"]="debug_complete";return record_event(s,out,"activity",aid)

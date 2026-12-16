@@ -58,6 +58,11 @@ class ForestTest(unittest.TestCase):
             s=at(loc,deck()[3:6]);s["inventory"]["weapon"]=30
             x=apply(s,aid,deploy=s["party"],potions=[])
             self.assertEqual(x["last"]["battle"]["outcome"],"WIN")
+            result=x["last"]["battle"]
+            self.assertEqual(result["weapon_bonus"],[90,0])
+            self.assertEqual(result["subtotal"],[sum(c["power"] for c in team) for team in result["teams"]])
+            self.assertEqual([c["original_raw"] for c in result["teams"][0]],[d.CAT[i].raw_power for i in s["party"]])
+            self.assertEqual(d.screen(json.loads(json.dumps(x)))["state"]["last"]["battle"],result)
             if loc=="11":self.assertEqual(x["status"],"segment_complete")
             if loc=="13":self.assertEqual(x["pending"]["kind"],"route")
             if loc=="14":self.assertEqual(x["location"],"14")
