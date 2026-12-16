@@ -49,6 +49,7 @@ try {
   await page.reload();await page.locator("#sheet-title").filter({hasText:"Exit the Woods"}).waitFor({timeout:60000});
   await page.locator('[data-action="pending-route"][data-value="0"]').click();await confirm();await page.waitForFunction('state().status==="segment_complete" && !busy');
   assert.match(await page.locator(".journey-label").innerText(),/Page 15\/30.*River/);
+  await confirm();await page.locator("#sheet").waitFor({state:"hidden"});
   await page.locator("#journal-open").click();assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Lost Woods → River/);await page.locator("#journal-back").click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
