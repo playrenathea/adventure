@@ -1,0 +1,3740 @@
+{
+  "schema_version": 1,
+  "classes": [
+    {
+      "class_name": "Sentinel",
+      "class_pool": 1,
+      "raw_power": 5,
+      "roles": [
+        "Tank"
+      ],
+      "skills": []
+    },
+    {
+      "class_name": "Adventurer",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 6,
+          "text": "POWERUP (+6)."
+        }
+      ]
+    },
+    {
+      "class_name": "Fighter",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "text": "POWERUP (+4)."
+        }
+      ]
+    },
+    {
+      "class_name": "Ranger",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 9,
+          "text": "POWERUP (+9)."
+        }
+      ]
+    },
+    {
+      "class_name": "Fallen Guardian",
+      "class_pool": 1,
+      "raw_power": 5,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "SILENCE kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Iron Guardian",
+      "class_pool": 1,
+      "raw_power": 5,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Witch",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "text": "SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Warlock",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All"
+          },
+          "text": "SILENCE kartu di seluruh Arena!"
+        }
+      ]
+    },
+    {
+      "class_name": "Hermit",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 7,
+          "text": "POWERUP (+7)."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Knight",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 3,
+          "text": "POWERUP (+3)."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Spellblade",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 7,
+          "text": "POWERUP (+7)."
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "SILENCE kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Spellsword",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "text": "POWERUP (+5)."
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "SILENCE kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Spellshot",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 10,
+          "text": "POWERUP (+10)."
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "SILENCE kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Priestess",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "subject": "Other"
+          },
+          "text": "PROTECT kartu lain di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Death Knight",
+      "class_pool": 1,
+      "raw_power": 6,
+      "roles": [
+        "Tank",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "subject": "Other"
+          },
+          "text": "SILENCE kartu lain di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Priest",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "text": "PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Dark Knight",
+      "class_pool": 1,
+      "raw_power": 6,
+      "roles": [
+        "Tank",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "text": "SILENCE semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Holy Knight",
+      "class_pool": 1,
+      "raw_power": 6,
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "text": "PROTECT semua kartu di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Shadow",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Ranged",
+              "Melee"
+            ]
+          },
+          "text": "SILENCE Ranged dan Melee di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Sorcerer",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All"
+          },
+          "text": "SILENCE kartu di seluruh Arena!"
+        },
+        {
+          "type": "Powerup",
+          "value": 4,
+          "text": "POWERUP (+4)."
+        }
+      ]
+    },
+    {
+      "class_name": "Ascetic",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "subject": "Other"
+          },
+          "text": "SILENCE kartu lain di Arena kamu!"
+        },
+        {
+          "type": "Powerup",
+          "value": 10,
+          "text": "POWERUP (+10)."
+        }
+      ]
+    },
+    {
+      "class_name": "Sorceress",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "Other"
+          },
+          "text": "SILENCE kartu lain di seluruh Arena!"
+        },
+        {
+          "type": "Powerup",
+          "value": 2,
+          "text": "POWERUP (+2)."
+        }
+      ]
+    },
+    {
+      "class_name": "Altruist",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "text": "PROTECT semua kartu di Arena lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 10,
+          "text": "POWERUP (+10)."
+        }
+      ]
+    },
+    {
+      "class_name": "Shadowblade",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Ranged",
+              "Magic",
+              "Support"
+            ]
+          },
+          "text": "SILENCE Ranged, Magic, dan Support di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Sentry",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "roles": [
+              "Ranged"
+            ],
+            "raw_power": {
+              "comparison": "==",
+              "value": 1
+            }
+          },
+          "text": "PROTECT Ranged yang Raw Power-nya 1 di seluruh Arena!"
+        }
+      ]
+    },
+    {
+      "class_name": "Evenkeeper",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power_parity": "Even"
+          },
+          "text": "PROTECT kartu yang Raw Power-nya genap di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Oddkeeper",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power_parity": "Odd"
+          },
+          "text": "PROTECT kartu yang Raw Power-nya ganjil di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Phantom",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Magic",
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power_parity": "Even"
+          },
+          "text": "SILENCE kartu yang Raw Power-nya genap di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Shade",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Magic",
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power_parity": "Odd"
+          },
+          "text": "SILENCE kartu yang Raw Power-nya ganjil di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Duelist",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Agility",
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power": {
+              "comparison": ">=",
+              "value": 2
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya 2 atau lebih di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Samurai",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility",
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Tank",
+              "Melee",
+              "Agility"
+            ]
+          },
+          "text": "SILENCE Tank, Melee, dan Agility di Arena lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 4,
+          "text": "POWERUP (+4)."
+        }
+      ]
+    },
+    {
+      "class_name": "Ninja",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power": {
+              "comparison": "<=",
+              "value": 1
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya 1 atau kurang di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Prisoner",
+      "class_pool": 1,
+      "raw_power": 7,
+      "roles": [],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "text": "SILENCE semua kartu di Arena kamu!"
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "text": "PROTECT semua kartu di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Stalker",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "exception": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "skill_types": [
+                "Silence",
+                "Protect"
+              ]
+            }
+          },
+          "text": "SILENCE kartu yang TIDAK punya skill Silence atau Protect di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Warcaster",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Melee",
+              "Ranged"
+            ]
+          },
+          "text": "SILENCE Melee dan Ranged di Arena lawan!"
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "roles": [
+              "Melee",
+              "Ranged"
+            ]
+          },
+          "text": "PROTECT Melee dan Ranged di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Brawler",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Melee"
+              ]
+            }
+          },
+          "text": "POWERUP (+5) per tiap Melee di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Shooter",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 3,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            }
+          },
+          "text": "POWERUP (+3) per tiap kartu di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Bowman",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "All",
+              "roles": [
+                "Tank"
+              ]
+            }
+          },
+          "text": "POWERUP (+4) per tiap Tank di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Warmonger",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Ranged",
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 1,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "All"
+            }
+          },
+          "text": "POWERUP (+1) per tiap kartu di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Ravager",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 3,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "status": "Protected"
+            }
+          },
+          "text": "POWERUP (+3) per tiap kartu ter-protect di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Reaver",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility",
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "status": "Silenced"
+            }
+          },
+          "text": "POWERUP (+4) per tiap kartu ter-silence di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Fire Support",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 2,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "All",
+              "status": "Protected"
+            }
+          },
+          "text": "POWERUP (+2) per tiap kartu ter-protect di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Hexblade",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Melee",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 3,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "All",
+              "status": "Silenced"
+            }
+          },
+          "text": "POWERUP (+3) per tiap kartu ter-silence di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Monster Hunter",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "All",
+              "raw_power": {
+                "comparison": ">=",
+                "value": 4
+              }
+            }
+          },
+          "text": "POWERUP (+5) per tiap kartu yang Raw Power-nya 4 atau lebih di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Slayer",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power": {
+              "comparison": "==",
+              "value": 0
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya 0 di Arena lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "raw_power": {
+                "comparison": "==",
+                "value": 0
+              }
+            }
+          },
+          "text": "POWERUP (+4) per tiap kartu yang Raw Power-nya 0 di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Slugger",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Melee"
+              ]
+            }
+          },
+          "text": "POWERUP (+4) per tiap Melee di Arena lawan."
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Melee"
+            ]
+          },
+          "text": "SILENCE Melee di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Templar",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Magic"
+            ]
+          },
+          "text": "SILENCE Magic di Arena lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Magic"
+              ]
+            }
+          },
+          "text": "POWERUP (+5) per tiap Magic di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Rogue",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Ranged"
+            ]
+          },
+          "text": "SILENCE Ranged di Arena lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 3,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Ranged"
+              ]
+            }
+          },
+          "text": "POWERUP (+3) per tiap Ranged di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Trapper",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Melee",
+                "Tank"
+              ]
+            }
+          },
+          "text": "POWERUP (+5) per tiap Melee dan Tank di Arena lawan."
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Melee",
+              "Tank"
+            ]
+          },
+          "text": "SILENCE Melee dan Tank di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Spellbane",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Magic",
+              "Support"
+            ]
+          },
+          "text": "SILENCE Magic dan Support di Arena lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 2,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Magic",
+                "Support"
+              ]
+            }
+          },
+          "text": "POWERUP (+2) per tiap Magic atau Support di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Orb Weaver",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged",
+        "Magic",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 2,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Self",
+              "status": "Protected"
+            }
+          },
+          "text": "POWERUP (+2) per tiap kartu ter-protect di Arena kamu."
+        },
+        {
+          "type": "Powerup",
+          "value": 3,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "status": "Silenced"
+            }
+          },
+          "text": "POWERUP (+3) per tiap kartu ter-silence di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Arcane Sniper",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 2,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            }
+          },
+          "text": "POWERUP (+2) per tiap skill di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Breaker",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            },
+            "skill_types": [
+              "Protect"
+            ]
+          },
+          "text": "POWERUP (+5) per tiap skill Protect di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Savage",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            },
+            "skill_types": [
+              "Silence"
+            ]
+          },
+          "text": "POWERUP (+5) per tiap skill Silence di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Hotshot",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Ranged",
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 1,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "All"
+            },
+            "skill_types": [
+              "Powerup"
+            ]
+          },
+          "text": "POWERUP (+1) per tiap skill Powerup di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Crossbowman",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            },
+            "skill_types": [
+              "Protect"
+            ]
+          },
+          "text": "POWERUP (+4) per tiap skill Protect di Arena lawan."
+        },
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Tank"
+              ]
+            }
+          },
+          "text": "POWERUP (+4) per tiap Tank di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Arbalist",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            },
+            "skill_types": [
+              "Protect"
+            ]
+          },
+          "text": "POWERUP (+4) per tiap skill Protect di Arena lawan."
+        },
+        {
+          "type": "Powerup",
+          "value": 3,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "status": "Protected"
+            }
+          },
+          "text": "POWERUP (+3) per tiap kartu ter-protect di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Steward",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Tank",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "min",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "All"
+                }
+              }
+            }
+          },
+          "text": "PROTECT kartu yang Raw Power-nya terkecil di seluruh Arena!"
+        }
+      ]
+    },
+    {
+      "class_name": "Attendant",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "max",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "Self"
+                }
+              }
+            }
+          },
+          "text": "PROTECT kartu yang Raw Power-nya terbesar di Arena kamu!"
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "min",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "Opponents"
+                }
+              }
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya terkecil di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Handler",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Agility",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "min",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "Self"
+                }
+              }
+            }
+          },
+          "text": "PROTECT kartu yang Raw Power-nya terkecil di Arena kamu!"
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "max",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "Opponents"
+                }
+              }
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya terbesar di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Justiciar",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Support",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "min",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "All"
+                }
+              }
+            }
+          },
+          "text": "PROTECT kartu yang Raw Power-nya terkecil di seluruh Arena!"
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "max",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "All"
+                }
+              }
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya terbesar di seluruh Arena!"
+        }
+      ]
+    },
+    {
+      "class_name": "Longbowman",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 8,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "subject": "This",
+                "status": "Protected"
+              }
+            },
+            "comparison": "==",
+            "right": 1
+          },
+          "text": "POWERUP (+8) jika kartu ini ter-protect."
+        }
+      ]
+    },
+    {
+      "class_name": "Archer",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 8,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Tank"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "POWERUP (+8) jika ada Tank di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Barbarian",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "subject": "This",
+                "status": "Protected"
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+6) jika kartu ini TIDAK ter-protect."
+        }
+      ]
+    },
+    {
+      "class_name": "Slinger",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 9,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Agility"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+9) jika TIDAK ada Agility di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Outrider",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 8,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other",
+                "roles": [
+                  "Ranged"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+8) jika TIDAK ada Ranged lain di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Gunner",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 9,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+9) jika TIDAK ada skill Silence di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Pacifist",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 10,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+10) jika TIDAK ada skill Silence di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Inquisitor",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility",
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Magic"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Magic di Arena lawan, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Longshot",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 10,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "subject": "Other",
+                "roles": [
+                  "Ranged"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+10) jika TIDAK ada Ranged lain di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Hawkeye",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 9,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "status": "Silenced"
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+9) jika TIDAK ada kartu ter-silence di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Ace",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 9,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other"
+              },
+              "skill_types": [
+                "Powerup"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+9) jika TIDAK ada skill Powerup lain di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Rascal",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Tank"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada Tank di Arena lawan, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Bulldozer",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Melee",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada skill Protect di Arena lawan, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Enchanter",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "roles": [
+                  "Support"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada Support di seluruh Arena, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Alpha",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "RawPowerValue",
+              "aggregation": "max",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "subject": "This"
+              }
+            },
+            "comparison": "==",
+            "right": {
+              "type": "RawPowerValue",
+              "aggregation": "max",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              }
+            }
+          },
+          "text": "POWERUP (+5) jika kartu ini punya Raw Power terbesar di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Nightblade",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada skill Silence lain di Arena kamu, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Brute",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "POWERUP (+4) jika ada skill Silence di Arena lawan."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Heretic",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada skill Protect di Arena kamu, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Paragon",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "RawPowerValue",
+              "aggregation": "max",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "subject": "This"
+              }
+            },
+            "comparison": "==",
+            "right": {
+              "type": "RawPowerValue",
+              "aggregation": "max",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All"
+              }
+            }
+          },
+          "text": "POWERUP (+6) jika kartu ini punya Raw Power terbesar di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Agent",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              }
+            },
+            "comparison": ">=",
+            "right": 5
+          },
+          "text": "Jika ada 5 atau lebih skill di Arena lawan, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Medic",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "roles": [
+              "Melee"
+            ]
+          },
+          "text": "PROTECT Melee di Arena kamu!"
+        },
+        {
+          "type": "Powerup",
+          "value": 7,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Melee"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "POWERUP (+7) jika ada Melee di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Craven",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 10,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "RawPowerValue",
+              "aggregation": "max",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All",
+                "subject": "This"
+              }
+            },
+            "comparison": "==",
+            "right": {
+              "type": "RawPowerValue",
+              "aggregation": "min",
+              "filter": {
+                "zone": "Arena",
+                "scope": "All"
+              }
+            }
+          },
+          "text": "POWERUP (+10) jika kartu ini punya Raw Power terkecil di seluruh Arena."
+        }
+      ]
+    },
+    {
+      "class_name": "Knave",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada skill Protect di Arena lawan, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Keeper",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada skill Protect di Arena lawan, PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Trucekeeper",
+      "class_pool": 1,
+      "raw_power": 6,
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada skill Silence di Arena kamu, PROTECT semua kartu di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Warder",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada skill Silence di Arena lawan, PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Ironclad",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 9,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Powerup"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+9) jika TIDAK ada skill Powerup di Arena lawan."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "text": "PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Ward Keeper",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada skill Protect lain di Arena kamu, PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Cleric",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Support",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada skill Silence di Arena kamu, PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Scoundrel",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "raw_power": {
+                  "comparison": ">=",
+                  "value": 4
+                }
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada Raw Power 4 atau lebih di Arena lawan, SILENCE semua kartu lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Shieldmaiden",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power": {
+              "comparison": "==",
+              "value": 0
+            }
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "raw_power": {
+                  "comparison": "==",
+                  "value": 0
+                }
+              }
+            },
+            "comparison": "==",
+            "right": 1
+          },
+          "text": "Jika hanya ada 1 kartu yang Raw Power-nya 0 di Arena kamu, PROTECT kartu tersebut!"
+        }
+      ]
+    },
+    {
+      "class_name": "Rival",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other",
+                "roles": [
+                  "Melee"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Melee lain di Arena kamu, SILENCE semua kartu di Arena kamu!"
+        },
+        {
+          "type": "Powerup",
+          "value": 5,
+          "text": "POWERUP (+5)."
+        }
+      ]
+    },
+    {
+      "class_name": "Theurgist",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Support",
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada skill Protect lain di Arena kamu, PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Fortress",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": ">=",
+            "right": 2
+          },
+          "text": "Jika ada 2 atau lebih skill Silence di Arena lawan, PROTECT semua kartu di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Bodyguard",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "skill_types": [
+              "Powerup"
+            ]
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "skill_types": [
+                  "Powerup"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 1
+          },
+          "text": "Jika hanya ada 1 kartu yang punya skill Powerup di Arena kamu, PROTECT kartu tersebut!"
+        }
+      ]
+    },
+    {
+      "class_name": "Bowmaster",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 8,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Tank"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "POWERUP (+8) jika ada Tank di Arena lawan."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Tank"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Tank di Arena kamu, PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Shieldbearer",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power": {
+              "comparison": "<=",
+              "value": 2
+            }
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "raw_power": {
+                  "comparison": "<=",
+                  "value": 2
+                }
+              }
+            },
+            "comparison": "==",
+            "right": 1
+          },
+          "text": "Jika hanya ada 1 kartu yang Raw Power-nya 2 atau kurang di Arena kamu, PROTECT kartu tersebut!"
+        }
+      ]
+    },
+    {
+      "class_name": "Iconoclast",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "exception": {
+              "zone": "Arena",
+              "scope": "Self",
+              "roles": [
+                "Magic"
+              ]
+            }
+          },
+          "text": "PROTECT semua kartu di Arena kamu, kecuali Magic!"
+        },
+        {
+          "type": "Powerup",
+          "value": 2,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Magic"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+2) jika TIDAK ada Magic di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Synergist",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 5,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "POWERUP (+5) jika ada skill Protect di Arena kamu."
+        },
+        {
+          "type": "Powerup",
+          "value": 5,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "POWERUP (+5) jika ada skill Silence di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Magician",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Magic"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+6) jika TIDAK ada Magic di Arena lawan."
+        },
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other",
+                "roles": [
+                  "Magic"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+6) jika TIDAK ada Magic lain di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Champion",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other",
+                "roles": [
+                  "Melee"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+4) jika TIDAK ada Melee lain di Arena kamu."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Support"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Support di Arena kamu, PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Defender",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "roles": [
+              "Ranged"
+            ]
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Ranged"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 1
+          },
+          "text": "Jika hanya ada 1 Ranged di Arena kamu, PROTECT kartu tersebut!"
+        },
+        {
+          "type": "Powerup",
+          "value": 1,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Self",
+              "roles": [
+                "Ranged"
+              ]
+            }
+          },
+          "text": "POWERUP (+1) per tiap Ranged di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Exorcist",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Magic"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Magic di Arena kamu, SILENCE semua kartu di Arena kamu!"
+        },
+        {
+          "type": "Powerup",
+          "value": 6,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Magic"
+              ]
+            }
+          },
+          "text": "POWERUP (+6) per tiap Magic di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Warden",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "roles": [
+              "Ranged"
+            ]
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Agility"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Agility di Arena lawan, PROTECT Ranged di Arena kamu!"
+        },
+        {
+          "type": "Powerup",
+          "value": 1,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Agility"
+              ]
+            }
+          },
+          "text": "POWERUP (+1) per tiap Agility di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Gunslinger",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 7,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Agility"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+7) jika TIDAK ada Agility di Arena lawan."
+        },
+        {
+          "type": "Powerup",
+          "value": 7,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+7) jika TIDAK ada skill Silence di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Hierophant",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Support"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Magic"
+                ]
+              }
+            },
+            "comparison": ">=",
+            "right": 1
+          },
+          "text": "Jika ada Magic di Arena lawan, PROTECT semua kartu di Arena kamu!"
+        },
+        {
+          "type": "Powerup",
+          "value": 5,
+          "count": {
+            "type": "CardCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents",
+              "roles": [
+                "Magic"
+              ]
+            }
+          },
+          "text": "POWERUP (+5) per tiap Magic di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Bulwark",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Melee",
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 4,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other",
+                "roles": [
+                  "Melee"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+4) jika TIDAK ada Melee lain di Arena kamu."
+        },
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "All",
+            "subject": "This"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "subject": "Other",
+                "roles": [
+                  "Tank"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada Tank lain di Arena kamu, PROTECT kartu ini!"
+        }
+      ]
+    },
+    {
+      "class_name": "Unbound",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+6) jika TIDAK ada skill Protect di Arena kamu."
+        },
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Silence"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+6) jika TIDAK ada skill Silence di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Enchantress",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents"
+          },
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Opponents",
+                "roles": [
+                  "Support"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "Jika TIDAK ada Support di Arena lawan, SILENCE semua kartu lawan!"
+        },
+        {
+          "type": "Powerup",
+          "value": 3,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "CardCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self",
+                "roles": [
+                  "Support"
+                ]
+              }
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+3) jika TIDAK ada Support di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Warmage",
+      "class_pool": 1,
+      "raw_power": 0,
+      "roles": [
+        "Magic"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "AllOf",
+            "conditions": [
+              {
+                "type": "ComparisonCondition",
+                "left": {
+                  "type": "CardCount",
+                  "filter": {
+                    "zone": "Arena",
+                    "scope": "Opponents",
+                    "roles": [
+                      "Ranged"
+                    ]
+                  }
+                },
+                "comparison": ">=",
+                "right": 1
+              },
+              {
+                "type": "ComparisonCondition",
+                "left": {
+                  "type": "CardCount",
+                  "filter": {
+                    "zone": "Arena",
+                    "scope": "Opponents",
+                    "roles": [
+                      "Tank"
+                    ]
+                  }
+                },
+                "comparison": ">=",
+                "right": 1
+              }
+            ]
+          },
+          "text": "POWERUP (+6) jika ada Ranged dan Tank di Arena lawan."
+        },
+        {
+          "type": "Powerup",
+          "value": 6,
+          "condition": {
+            "type": "AllOf",
+            "conditions": [
+              {
+                "type": "ComparisonCondition",
+                "left": {
+                  "type": "SkillCount",
+                  "filter": {
+                    "zone": "Arena",
+                    "scope": "Opponents"
+                  },
+                  "skill_types": [
+                    "Powerup"
+                  ]
+                },
+                "comparison": ">=",
+                "right": 1
+              },
+              {
+                "type": "ComparisonCondition",
+                "left": {
+                  "type": "SkillCount",
+                  "filter": {
+                    "zone": "Arena",
+                    "scope": "Opponents"
+                  },
+                  "skill_types": [
+                    "Protect"
+                  ]
+                },
+                "comparison": ">=",
+                "right": 1
+              }
+            ]
+          },
+          "text": "POWERUP (+6) jika ada skill Powerup dan Protect di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Spellpiercer",
+      "class_pool": 1,
+      "raw_power": 1,
+      "roles": [
+        "Magic",
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 10,
+          "condition": {
+            "type": "ComparisonCondition",
+            "left": {
+              "type": "SkillCount",
+              "filter": {
+                "zone": "Arena",
+                "scope": "Self"
+              },
+              "skill_types": [
+                "Protect"
+              ]
+            },
+            "comparison": "==",
+            "right": 0
+          },
+          "text": "POWERUP (+10) jika TIDAK ada skill Protect di Arena kamu."
+        }
+      ]
+    },
+    {
+      "class_name": "Poacher",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "roles": [
+              "Ranged"
+            ]
+          },
+          "text": "SILENCE Ranged di Arena lawan!"
+        },
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "raw_power": {
+              "comparison": "==",
+              "value": 0
+            }
+          },
+          "text": "SILENCE kartu yang Raw Power-nya 0 di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Siege Mage",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank",
+        "Magic",
+        "Ranged"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 1,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            },
+            "skill_types": [
+              "Protect"
+            ]
+          },
+          "text": "POWERUP (+1) per tiap skill Protect di Arena lawan."
+        },
+        {
+          "type": "Powerup",
+          "value": 1,
+          "count": {
+            "type": "SkillCount",
+            "filter": {
+              "zone": "Arena",
+              "scope": "Opponents"
+            },
+            "skill_types": [
+              "Silence"
+            ]
+          },
+          "text": "POWERUP (+1) per tiap skill Silence di Arena lawan."
+        }
+      ]
+    },
+    {
+      "class_name": "Golem",
+      "class_pool": 1,
+      "raw_power": 5,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Powerup",
+          "value": 0,
+          "text": "POWERUP (+0)."
+        }
+      ]
+    },
+    {
+      "class_name": "Royal Guard",
+      "class_pool": 1,
+      "raw_power": 4,
+      "roles": [
+        "Tank"
+      ],
+      "skills": [
+        {
+          "type": "Protect",
+          "target": {
+            "zone": "Arena",
+            "scope": "Self",
+            "raw_power": {
+              "comparison": "==",
+              "value": {
+                "type": "RawPowerValue",
+                "aggregation": "max",
+                "filter": {
+                  "zone": "Arena",
+                  "scope": "Self"
+                }
+              }
+            }
+          },
+          "text": "PROTECT kartu yang Raw Power-nya terbesar di Arena kamu!"
+        }
+      ]
+    },
+    {
+      "class_name": "Cutthroat",
+      "class_pool": 1,
+      "raw_power": 3,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "skill_count": {
+              "comparison": "==",
+              "value": 1
+            }
+          },
+          "text": "SILENCE kartu yang hanya punya 1 skill di Arena lawan!"
+        }
+      ]
+    },
+    {
+      "class_name": "Charlatan",
+      "class_pool": 1,
+      "raw_power": 2,
+      "roles": [
+        "Agility"
+      ],
+      "skills": [
+        {
+          "type": "Silence",
+          "target": {
+            "zone": "Arena",
+            "scope": "Opponents",
+            "skill_count": {
+              "comparison": ">=",
+              "value": 2
+            }
+          },
+          "text": "SILENCE kartu yang punya 2 atau lebih skill di Arena lawan!"
+        }
+      ]
+    }
+  ]
+}

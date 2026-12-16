@@ -1,0 +1,14 @@
+{
+  "id": "14",
+  "title": "Witch's Cottage",
+  "kind": "checkpoint",
+  "narrative": "Di tengah hutan berdiri sebuah pondok. Seorang perempuan menjemur tanaman obat di depan pintu.",
+  "activities": [],
+  "checkpoint_notes": [
+    "Fight: once per visit including DRAW, undeployed party on opposing side, WIN 1 Weapon + conditional status rewards",
+    "Bargain: Good only, once, choose 8 Info or 6 Potion, then reward or recruit Magic AND (Law/Silence)",
+    "Ritual: once, 2 cards + 8 Info, recruit 1, Bad Deed",
+    "Find River: successful other activity, 6 Info, MOVE River",
+    "Retreat to Woods"
+  ]
+}

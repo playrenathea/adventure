@@ -1,0 +1,242 @@
+{
+  "id": "10",
+  "title": "Village Gate",
+  "kind": "location",
+  "narrative": "Para penjaga memeriksa persediaan yang dibawa keluar desa. Di luar pagar, jalan menuju hutan terbentang.",
+  "activities": [
+    {
+      "id": "fellow",
+      "title": "A Fellow Adventurer",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "recruit": {},
+          "when": [
+            {
+              "elapsed": 4
+            }
+          ],
+          "random": true,
+          "time": 0,
+          "move": [
+            "12"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang pengembara memeriksa bekalnya di dekat gerbang. Tujuannya tampak searah dengan perjalanan kalian.",
+        "action": "“Kalau kita menuju arah yang sama, mengapa tidak berjalan bersama?”",
+        "obstacle": {
+          "default": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
+          "time_requirement": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
+          "no_candidate": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin."
+        },
+        "outcome": {
+          "default": "Pengembara itu bergabung dan kalian melanjutkan perjalanan menuju persimpangan hutan."
+        }
+      }
+    },
+    {
+      "id": "guardian",
+      "title": "A Guardian's Duty",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Tank",
+          "recruit": {
+            "role": "Tank"
+          },
+          "when": [
+            {
+              "not": {
+                "role": "Tank"
+              }
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "label": "Protect",
+          "recruit": {
+            "skill": "Protect"
+          },
+          "when": [
+            {
+              "not": {
+                "skill": "Protect"
+              }
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang penjaga memperhatikan rombongan yang akan meninggalkan batas aman desa.",
+        "action": "“Kalau kalian hendak menghadapi naga, setidaknya izinkan aku membantu menjaga rombongan kalian.”",
+        "obstacle": {
+          "default": "Seorang penjaga di sampingnya mengingatkan bahwa giliran jaga belum berakhir.",
+          "party_requirement": "Seorang penjaga di sampingnya mengingatkan bahwa giliran jaga belum berakhir.",
+          "no_candidate": "Seorang penjaga di sampingnya mengingatkan bahwa giliran jaga belum berakhir."
+        },
+        "outcome": {
+          "default": "Sang penjaga bergabung, siap menjaga kawan-kawan seperjalanan."
+        }
+      }
+    },
+    {
+      "id": "guard",
+      "title": "Guard Duty",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "bonuses": [
+            {
+              "when": [
+                {
+                  "role": "Tank"
+                }
+              ],
+              "gain": {
+                "potion": 1
+              }
+            },
+            {
+              "when": [
+                {
+                  "skill": "Protect"
+                }
+              ],
+              "gain": {
+                "potion": 1
+              }
+            },
+            {
+              "when": [
+                {
+                  "role": "Ranged"
+                }
+              ],
+              "gain": {
+                "information": 3
+              }
+            }
+          ],
+          "require_bonus": true
+        }
+      ],
+      "narrative": {
+        "opportunity": "Para penjaga tak pernah lengah. Mereka tahu ada banyak bahaya yang mengintai di balik pepohonan.",
+        "action": "“Temani kami berjaga. Hutan itu tak pernah benar-benar sunyi.”",
+        "obstacle": {
+          "default": "Meski kelelahan, para penjaga tetap berusaha memusatkan perhatian mereka pada batas hutan."
+        },
+        "outcome": {
+          "default": "Pergantian jaga tiba. Para penjaga akhirnya bisa menarik napas lega."
+        }
+      }
+    },
+    {
+      "id": "escort",
+      "title": "Escort to the River",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "10 Gold",
+          "when": [
+            {
+              "size": [
+                "<=",
+                6
+              ]
+            }
+          ],
+          "cost": {
+            "gold": 10
+          },
+          "dice_route": {
+            "11": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "15": [
+              5,
+              6
+            ]
+          }
+        },
+        {
+          "id": "v2",
+          "label": "12 Gold + 4 Information",
+          "when": [
+            {
+              "size": [
+                "<=",
+                6
+              ]
+            }
+          ],
+          "cost": {
+            "gold": 12,
+            "information": 4
+          },
+          "dice_route": {
+            "11": [
+              1,
+              2
+            ],
+            "15": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Beberapa pengelana mengaku mengenal jalan lama menuju sungai, jauh dari jalur yang biasa dilalui warga.",
+        "action": "Para pengelana menawarkan beberapa cara menempuh jalan lama. Kalian dapat merundingkan biaya perjalanan.",
+        "obstacle": {
+          "default": "Para pengelana memeriksa bawaan mereka sambil membicarakan keadaan jalan yang akan ditempuh.",
+          "party_requirement": "Para pengelana memeriksa bawaan mereka sambil membicarakan keadaan jalan yang akan ditempuh.",
+          "insufficient_resources": "Para pengelana memeriksa bawaan mereka sambil membicarakan keadaan jalan yang akan ditempuh."
+        },
+        "outcome": {
+          "river": "Suara gemericik air terdengar di antara pepohonan. Sungai akhirnya terlihat.",
+          "bandit": "Di tengah perjalanan, sekelompok penyamun menghadang jalan. Rupanya jalan lama ini tak seaman yang diharapkan."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "04",
+            "12"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di balik gerbang, jalan menuju hutan terbentang; di belakang kalian desa masih ramai.",
+        "action": "Ke mana kalian hendak melanjutkan perjalanan?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian meninggalkan gerbang."
+        }
+      }
+    }
+  ]
+}

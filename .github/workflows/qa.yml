@@ -1,0 +1,38 @@
+name: Private Adventure QA
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: pip install -r requirements-dev.txt
+      - name: Native and migration tests
+        env:
+          PYTHONPATH: src:.
+        run: |
+          python -m unittest adventure.test_slice -v
+          python -m unittest discover -s tests -v
+      - run: bash scripts/build.sh
+      - run: node --check dist/app.js && node --check dist/worker.js
+      - name: Browser smoke test
+        run: |
+          npm install --prefix .build --no-save --ignore-scripts playwright@1.51.1 pyodide@0.27.7
+          .build/node_modules/.bin/playwright install --with-deps chromium
+          cp tests/browser.mjs .build/browser.mjs
+          python -m http.server 8765 --bind 127.0.0.1 --directory dist >/tmp/adventure-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
+          node .build/browser.mjs

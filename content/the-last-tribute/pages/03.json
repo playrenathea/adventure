@@ -1,0 +1,124 @@
+{
+  "id": "03",
+  "title": "Tavern",
+  "kind": "location",
+  "narrative": "Kedai menjadi tempat pedagang, pengelana, dan petualang berkumpul. Mereka membicarakan perampok dan perjalanan yang semakin sulit melalui hutan.",
+  "activities": [
+    {
+      "id": "hire",
+      "title": "Hire Adventurers",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "repeat": {
+            "cost": {
+              "gold": 2
+            },
+            "max": 3,
+            "kind": "hire"
+          },
+          "recruit": {},
+          "random": true
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di dekat perapian, para petualang membicarakan pekerjaan berikutnya. Senjata dan tas perjalanan tergeletak di dekat kaki mereka.",
+        "action": "“Sarang naga, katamu? Berapa bayarannya?”",
+        "obstacle": {
+          "default": "Seorang petualang mengasah belatinya. Di sebelahnya, dua orang sibuk memperdebatkan harga jasa mereka.",
+          "insufficient_resources": "Seorang petualang mengasah belatinya. Di sebelahnya, dua orang sibuk memperdebatkan harga jasa mereka.",
+          "no_candidate": "Seorang petualang mengasah belatinya. Di sebelahnya, dua orang sibuk memperdebatkan harga jasa mereka."
+        },
+        "outcome": {
+          "default": "Kesepakatan tercapai. Para petualang yang menerima tawaran bersiap mengikuti kalian."
+        }
+      }
+    },
+    {
+      "id": "gamble",
+      "title": "Gamble",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "repeat": {
+            "cost": {
+              "gold": 2
+            },
+            "kind": "dice",
+            "reward": "gold",
+            "cap": 10
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Dadu beradu dengan meja kayu, disambut sorak dan keluhan para pengunjung.",
+        "action": "“Silakan duduk. Berani menguji keberuntungan?”",
+        "obstacle": {
+          "default": "Dadu kembali berpindah tangan. Permainan berlangsung tanpa kalian."
+        },
+        "outcome": {
+          "default": "Dadu berhenti bergulir. Tiba saatnya menghitung hasil taruhan."
+        }
+      }
+    },
+    {
+      "id": "drink",
+      "title": "Buy a Drink",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "repeat": {
+            "cost": {
+              "gold": 1
+            },
+            "kind": "dice",
+            "reward": "information",
+            "cap": 10
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang pengelana berkisah tentang jalan menuju pegunungan. Gelasnya hampir kosong, tetapi ceritanya tampak belum selesai.",
+        "action": "“Ah, ceritanya panjang. Temani aku minum dulu.”",
+        "obstacle": {
+          "default": "Ia mengusap bibir gelasnya, tenggelam dalam ingatan akan perjalanan yang jauh."
+        },
+        "outcome": {
+          "default": "Di sela kisah dan tegukan minuman, kalian mendengar kabar yang mungkin berguna kelak."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "01",
+            "04",
+            "05",
+            "10"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di luar kedai, suara percakapan bercampur dengan langkah orang-orang yang berlalu.",
+        "action": "Ke mana kalian hendak pergi?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Riuh kedai perlahan menjauh."
+        }
+      }
+    }
+  ]
+}

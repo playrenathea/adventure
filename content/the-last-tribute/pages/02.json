@@ -1,0 +1,184 @@
+{
+  "id": "02",
+  "title": "Temple",
+  "kind": "location",
+  "narrative": "Seorang perempuan tua menyambut kalian di kuil. Ia merawat orang sakit dan menyediakan makanan bagi warga. Di dalam tersimpan kitab dan catatan para peziarah.",
+  "activities": [
+    {
+      "id": "calling",
+      "title": "A Calling",
+      "flavor": "Seorang penghuni kuil menawarkan diri.",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Magic",
+          "recruit": {
+            "role": "Magic"
+          },
+          "when": [
+            {
+              "not": {
+                "role": "Magic"
+              }
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "label": "Support",
+          "recruit": {
+            "role": "Support"
+          },
+          "when": [
+            {
+              "not": {
+                "role": "Support"
+              }
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang penghuni kuil mengangkat wajah dari altar ketika kalian melintas.",
+        "action": "“Sudah lama aku memohon agar desa ini dibebaskan. Barangkali kini giliranku untuk berbuat sesuatu.”",
+        "obstacle": {
+          "default": "“Lindungilah mereka yang akan menempuh jalan berbahaya,” bisiknya di hadapan altar.",
+          "party_requirement": "“Lindungilah mereka yang akan menempuh jalan berbahaya,” bisiknya di hadapan altar.",
+          "no_candidate": "“Lindungilah mereka yang akan menempuh jalan berbahaya,” bisiknya di hadapan altar."
+        },
+        "outcome": {
+          "default": "Penghuni kuil itu bangkit dari altar dan bergabung dengan rombongan."
+        }
+      }
+    },
+    {
+      "id": "study",
+      "title": "Study the Scriptures",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "gain": {
+            "information": 3
+          },
+          "bonuses": [
+            {
+              "when": [
+                {
+                  "role": "Magic"
+                },
+                {
+                  "role": "Support"
+                }
+              ],
+              "gain": {
+                "information": 2
+              }
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di sebuah ruangan yang sunyi, kitab-kitab tua menyimpan kisah peziarah yang pernah mendaki pegunungan.",
+        "action": "Kitab-kitab itu terbuka untuk dipelajari. Beberapa tulisan di dalamnya sulit dipahami.",
+        "obstacle": null,
+        "outcome": {
+          "default": "Di antara kisah dan perumpamaan, kalian menemukan petunjuk yang patut diingat.",
+          "bonus": "Beberapa bagian yang sukar dipahami akhirnya terbaca. Kalian menemukan lebih banyak petunjuk di antara catatan peziarah."
+        }
+      }
+    },
+    {
+      "id": "offering",
+      "title": "Make an Offering",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "cost": {
+            "gold": 3
+          },
+          "deed": "good"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di serambi kuil, warga menunggu makanan dan perawatan. Perempuan tua penjaga kuil berpindah dari satu orang ke orang lain.",
+        "action": "Di dekat perempuan tua itu terdapat tempat untuk menyisihkan bekal bagi warga.",
+        "obstacle": {
+          "default": "Perempuan tua itu membagi persediaan yang tersisa dengan hati-hati."
+        },
+        "outcome": {
+          "default": "Persembahan kalian diterima dengan syukur. Ada sedikit kelegaan di serambi kuil."
+        }
+      }
+    },
+    {
+      "id": "sacred",
+      "title": "Sacred Path",
+      "flavor": "Jalan lama para peziarah.",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "size": [
+                "<=",
+                6
+              ]
+            },
+            {
+              "role": "Magic"
+            },
+            {
+              "role": "Support"
+            }
+          ],
+          "time": 0,
+          "gain": {
+            "information": 1
+          },
+          "move": [
+            "12"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di belakang kuil, undakan batu menandai jalan ziarah yang telah lama ditinggalkan.",
+        "action": "Undakan tua itu mengarah ke hutan. Maukah kalian mengikuti jejak para peziarah?",
+        "obstacle": {
+          "default": "Sebagian undakan tertutup lumut. Tak terlihat lagi ke mana jalan itu berlanjut."
+        },
+        "outcome": {
+          "default": "Jalur tua itu membawa kalian sampai ke persimpangan di dalam hutan."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "01",
+            "05"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Jalan dari serambi kuil kembali menuju permukiman.",
+        "action": "Ke mana kalian hendak melanjutkan perjalanan?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian meninggalkan kuil."
+        }
+      }
+    }
+  ]
+}

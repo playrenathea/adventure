@@ -1,0 +1,12 @@
+{
+  "id": "12",
+  "title": "Crossroads",
+  "kind": "checkpoint",
+  "narrative": "Jalan dagang lama bercabang di tengah hutan. Tanda arah sudah lapuk dan beberapa setapak tertutup semak.",
+  "activities": [],
+  "checkpoint_notes": [
+    "Left Path to Woods",
+    "Right Path if party <=5 to Witch",
+    "Unmarked Trail: 4 Information per die, persist rolls then choose result or stay"
+  ]
+}

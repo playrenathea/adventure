@@ -1,0 +1,31 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+const browser = await chromium.launch();
+try {
+ for (const width of [320,390]) {
+  const page = await browser.newPage({viewport:{width,height:844}});
+  const errors=[]; page.on("pageerror",e=>errors.push(e.message));
+  await page.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
+  await page.goto("http://127.0.0.1:8765/");
+  await page.locator("#random").waitFor({timeout:60000});
+  const deck=["P1 - Priestess","P1 - Sentinel","P1 - Adventurer","P1 - Witch","P1 - Fighter","P1 - Ranger","P1 - Fallen Guardian","P1 - Iron Guardian","P1 - Hermit"];
+  await page.evaluate(async deck=>{setData(await rpc("new",{deck,seed:12}));tab="adventure";render()},deck);
+  const act=aid=>page.locator('[data-action="activity"][data-value="'+aid+'"]').click();
+  const choose=loc=>page.locator('[data-action="destination"][data-value="'+loc+'"]').click();
+  const confirm=()=>page.locator('#sheet [data-action="confirm"]').click();
+  await act("move");await choose("02");await confirm();await page.waitForFunction('state().location==="02" && !busy');
+  await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
+  await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
+  await page.reload();await page.getByRole("heading",{name:"Temple",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
+  await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');
+  await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
+  for(const aid of ["catch","pickpocket","trade","move"]){
+    const flavor=page.locator('[data-action="activity"][data-value="'+aid+'"] .flavor');
+    assert(await flavor.isVisible());assert((await flavor.innerText()).length>0);
+    await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
+  }
+  assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  assert.deepEqual(errors,[]);await page.close();
+ }
+ console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
+} finally {await browser.close()}

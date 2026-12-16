@@ -1,0 +1,3 @@
+importScripts("runtime/pyodide.js");
+let ready=(async()=>{const p=await loadPyodide({indexURL:"runtime/"});const b=new Uint8Array(await(await fetch("adventure.zip")).arrayBuffer());p.unpackArchive(b,"zip",{extractDir:"/work"});p.runPython("import sys,os;os.chdir('/work');sys.path.insert(0,'/work/src');sys.path.insert(0,'/work');from adventure.domain import dispatch");return p;})();
+self.onmessage=async({data})=>{try{const p=await ready;p.globals.set("request_json",JSON.stringify(data.payload));const value=JSON.parse(p.runPython("dispatch(request_json)"));self.postMessage({id:data.id,value});}catch(e){self.postMessage({id:data.id,error:String(e.message||e)});}};

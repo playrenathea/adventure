@@ -1,0 +1,184 @@
+{
+  "id": "08",
+  "title": "Hunter's Lodge",
+  "kind": "location",
+  "narrative": "Tanduk dan busur tergantung di dinding. Para pemburu baru pulang dari hutan. Seorang pemburu membentangkan peta kasar di atas meja.",
+  "activities": [
+    {
+      "id": "hunt",
+      "title": "On the Hunt",
+      "flavor": "Jejak yang tak dikenal menghilang di tengah hutan.",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Agility",
+          "recruit": {
+            "role": "Agility"
+          },
+          "when": [
+            {
+              "not": {
+                "role": "Agility"
+              }
+            }
+          ]
+        },
+        {
+          "id": "v2",
+          "label": "Ranged",
+          "recruit": {
+            "role": "Ranged"
+          },
+          "when": [
+            {
+              "not": {
+                "role": "Ranged"
+              }
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang pemburu bercerita tentang jejak asing yang ditemukannya jauh di dalam hutan.",
+        "action": "“Aku belum berani menelusurinya seorang diri. Barangkali perjalanan kita menuju tempat yang sama.”",
+        "obstacle": {
+          "default": "Sang pemburu menunggu kesempatan yang tepat untuk menelusurinya kembali.",
+          "party_requirement": "Sang pemburu menunggu kesempatan yang tepat untuk menelusurinya kembali.",
+          "no_candidate": "Sang pemburu menunggu kesempatan yang tepat untuk menelusurinya kembali."
+        },
+        "outcome": {
+          "default": "Sang pemburu menyiapkan perlengkapannya dan bergabung dengan perjalanan kalian."
+        }
+      }
+    },
+    {
+      "id": "scout",
+      "title": "Scout the Wilderness",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "gain": {
+            "information": 5
+          },
+          "bonuses": [
+            {
+              "when": [
+                {
+                  "role": "Agility"
+                },
+                {
+                  "role": "Ranged"
+                }
+              ],
+              "gain": {
+                "information": 4
+              }
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Peta kasar terbentang di atas meja. Para pemburu membandingkan jejak dan perubahan yang mereka temui di hutan.",
+        "action": "Para pemburu menunjukkan daerah di sekitar pondok yang layak diamati.",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian kembali membawa pengamatan yang menambah pengetahuan tentang hutan.",
+          "bonus": "Jejak yang semula samar mulai membentuk gambaran lebih jelas tentang keadaan hutan."
+        }
+      }
+    },
+    {
+      "id": "help-hunter",
+      "title": "Help a Hunter",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "cost": {
+            "potion": 2
+          },
+          "deed": "good"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di sudut pondok, seorang pemburu terbaring dengan luka terbalut. Persediaan ramuan di sisinya hampir habis.",
+        "action": "Beberapa botol ramuan lagi akan membantu merawat luka sang pemburu.",
+        "obstacle": {
+          "default": "Rekan-rekannya merawat luka itu sebisa mungkin, berharap ia lekas pulih."
+        },
+        "outcome": {
+          "default": "Salah seorang pemburu membuka balutan luka rekannya. Ramuan yang kalian berikan kini tersedia untuk perawatannya."
+        }
+      }
+    },
+    {
+      "id": "hidden",
+      "title": "Hidden Trail",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "size": [
+                "<=",
+                6
+              ]
+            },
+            {
+              "role": "Agility"
+            },
+            {
+              "role": "Ranged"
+            }
+          ],
+          "time": 0,
+          "gain": {
+            "information": 2
+          },
+          "move": [
+            "12"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Tak jauh dari pondok, ranting-ranting yang dipatahkan menandai jalur para pemburu.",
+        "action": "Tanda-tanda kecil itu dapat menuntun kalian melewati bagian hutan yang jarang dikunjungi.",
+        "obstacle": {
+          "default": "Setapak itu segera tenggelam dalam rimbunnya pepohonan. Hanya sedikit orang mengenal kelanjutannya."
+        },
+        "outcome": {
+          "default": "Jauh dari jalan utama, kalian menemukan jalan menuju persimpangan hutan."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "05",
+            "07"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di depan pondok, jalan kembali terbentang menuju desa.",
+        "action": "Ke mana kalian hendak pergi?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian meninggalkan pondok para pemburu."
+        }
+      }
+    }
+  ]
+}

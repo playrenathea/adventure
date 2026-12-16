@@ -1,0 +1,183 @@
+{
+  "id": "04",
+  "title": "Marketplace",
+  "kind": "location",
+  "narrative": "Pasar dipenuhi keranjang hasil panen dan suara tawar-menawar. Orang yang lengah mudah kehilangan barang bawaan.",
+  "activities": [
+    {
+      "id": "catch",
+      "title": "Catch the Thief",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "recruit": {
+            "any": [
+              {
+                "role": "Agility"
+              },
+              {
+                "skill": "Silence"
+              }
+            ]
+          },
+          "when": [
+            {
+              "size": [
+                ">=",
+                4
+              ]
+            },
+            {
+              "skill": "Silence"
+            },
+            {
+              "skill": "Protect"
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang pencuri menyelipkan barang dagangan ke balik jubahnya. Ia menyusup di antara kerumunan pasar.",
+        "action": "Pencuri itu hampir mencapai ujung lorong. Jika tertangkap, barangkali ia bisa diajak berunding.",
+        "obstacle": {
+          "default": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang.",
+          "no_candidate": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang."
+        },
+        "outcome": {
+          "default": "Pencuri itu menerima tawaran kalian. Untuk kali ini, keahliannya akan digunakan dalam perjalanan bersama."
+        }
+      }
+    },
+    {
+      "id": "pickpocket",
+      "title": "Pickpocket",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "size": [
+                "<=",
+                3
+              ]
+            },
+            {
+              "role": "Agility"
+            },
+            {
+              "skill": "Silence"
+            }
+          ],
+          "gain": {
+            "gold": 5
+          },
+          "deed": "bad"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di tengah tawar-menawar, beberapa kantong uang tergantung tanpa banyak perhatian pemiliknya.",
+        "action": "Di tengah keramaian itu, tangan yang cekatan bisa luput dari perhatian.",
+        "obstacle": {
+          "default": "Para pedagang sesekali meraba kantong dan memeriksa barang bawaan mereka."
+        },
+        "outcome": {
+          "default": "Kalian menjauh dari kerumunan dengan kantong yang lebih berat, tanpa sepengetahuan pemilik uang itu."
+        }
+      }
+    },
+    {
+      "id": "trade",
+      "title": "Trade",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "exchange": [
+            {
+              "label": "Beli Potion",
+              "delta": {
+                "gold": -2,
+                "potion": 1
+              },
+              "max": null
+            },
+            {
+              "label": "Jual Potion",
+              "delta": {
+                "potion": -1,
+                "gold": 2
+              },
+              "max": null
+            },
+            {
+              "label": "Beli Weapon",
+              "delta": {
+                "gold": -5,
+                "weapon": 1
+              },
+              "max": null
+            },
+            {
+              "label": "Jual Weapon",
+              "delta": {
+                "weapon": -1,
+                "gold": 5
+              },
+              "max": null
+            },
+            {
+              "label": "Tukar Information",
+              "delta": {
+                "information": -1,
+                "gold": 1
+              },
+              "max": 1
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Keranjang hasil panen, botol ramuan, dan perkakas memenuhi lapak. Para pedagang saling bertukar harga dan kabar.",
+        "action": "Kalian berunding mengenai barang dan kabar yang bernilai bagi para pedagang.",
+        "obstacle": {
+          "default": "“Harga segitu? Kau pikir barang-barang ini jatuh dari langit?”"
+        },
+        "outcome": {
+          "default": "Tawar-menawar berakhir dengan kesepakatan."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "01",
+            "03",
+            "05",
+            "06",
+            "10"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di sela lapak, lorong-lorong pasar membuka jalan ke bagian desa yang lain.",
+        "action": "Ke mana kalian hendak menuju?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Suara tawar-menawar tertinggal di belakang."
+        }
+      }
+    }
+  ]
+}

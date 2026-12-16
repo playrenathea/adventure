@@ -1,0 +1,13 @@
+{
+  "id": "13",
+  "title": "Lost Woods",
+  "kind": "checkpoint",
+  "narrative": "Jaring laba-laba membentang di antara pepohonan.",
+  "activities": [],
+  "checkpoint_notes": [
+    "Fight WIN: 2 Weapon + 6 Info, mandatory Exit; LOSE terminal, DRAW remain",
+    "Escape: remove ceil(half party), lose ceil(half Weapon), +3 Info, Exit",
+    "Sleeping Brew: RUSH 6 Potion, Exit",
+    "Exit: mandatory choice River for 12 Information or Bandit free"
+  ]
+}

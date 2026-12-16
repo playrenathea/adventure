@@ -1,0 +1,13 @@
+{
+  "id": "11",
+  "title": "Bandit Camp",
+  "kind": "checkpoint",
+  "narrative": "Para penyamun menghalangi jalan. Pemimpin mereka menuntut bayaran jika kalian ingin lewat.",
+  "activities": [],
+  "checkpoint_notes": [
+    "Fight the Bandits: conditional status rewards, random Captive recruit + Good Deed, WIN move River; LOSE terminal",
+    "Pay the Toll: select survivors, 3 Gold each, remove others, MOVE River",
+    "Criminal Alliance: Bad only, 6 Gold + 3 Information, recruit Agility/Melee AND Silence, MOVE River",
+    "Retreat to Gate"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "09",
+  "title": "Training Grounds",
+  "kind": "location",
+  "narrative": "Para penjaga dan warga belajar menggunakan senjata. Beberapa petarung menghentikan latihan ketika melihat rombongan kalian.",
+  "activities": [
+    {
+      "id": "more",
+      "title": "One More Adventure",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "recruit": {
+            "limited": [
+              "Tank",
+              "Melee",
+              "Agility",
+              "Ranged"
+            ]
+          },
+          "cost": {
+            "information": 1
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Seorang instruktur tua memperhatikan latihan para muridnya. Ia bertanya tentang perjalanan kalian.",
+        "action": "“Sudah lama aku hanya melatih orang lain. Rasanya aku masih sanggup ikut satu petualangan lagi.”",
+        "obstacle": {
+          "default": "“Lagi! Jangan beri lawan kesempatan membaca gerakanmu!” serunya kepada seorang murid.",
+          "insufficient_resources": "“Lagi! Jangan beri lawan kesempatan membaca gerakanmu!” serunya kepada seorang murid.",
+          "no_candidate": "“Lagi! Jangan beri lawan kesempatan membaca gerakanmu!” serunya kepada seorang murid."
+        },
+        "outcome": {
+          "default": "Sang instruktur kembali mengenakan perlengkapan perjalanannya dan bergabung dengan kalian."
+        }
+      }
+    },
+    {
+      "id": "duel",
+      "title": "Friendly Duel",
+      "flavor": "Sang instruktur mengajak kalian bertanding.",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "elapsed": 4
+            }
+          ],
+          "battle": "training",
+          "move": [
+            "10"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Bunyi senjata latihan beradu di lapangan. Beberapa petarung berhenti untuk memperhatikan kedatangan kalian.",
+        "action": "“Sebelum berangkat, bagaimana kalau kita bertanding?”",
+        "obstacle": {
+          "default": "“Kuda-kudamu masih terlalu lebar!” seru seorang instruktur dari tepi lapangan."
+        },
+        "outcome": {
+          "win": "Para petarung mengakui kemampuan kalian setelah tanding berakhir.",
+          "draw": "Kedua pihak mengakhiri tanding tanpa pemenang. Kalian saling memberi hormat.",
+          "lose": "Para petarung membantu kalian bangkit dan berbagi bekal serta nasihat sebelum keberangkatan.",
+          "recruitment_complete": "Petarung yang menerima ajakan kalian bersiap untuk berangkat bersama."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "06",
+            "10"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di pinggir lapangan, jalan desa terbentang di luar pagar latihan.",
+        "action": "Ke mana kalian hendak melanjutkan perjalanan?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian meninggalkan lapangan latihan."
+        }
+      }
+    }
+  ]
+}

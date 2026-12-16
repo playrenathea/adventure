@@ -1,0 +1,138 @@
+{
+  "id": "05",
+  "title": "Potion Shop",
+  "kind": "location",
+  "narrative": "Rak kedai dipenuhi botol ramuan dan tanaman kering. Sang peracik memperoleh bahan dari pemburu dan memasok ramuan bagi kuil.",
+  "activities": [
+    {
+      "id": "lead",
+      "title": "A Promising Lead",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "recruit": {
+            "limited": [
+              "Magic",
+              "Support"
+            ]
+          },
+          "cost": {
+            "information": 1
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di samping alu tergeletak sketsa tanaman yang telah lama dicari sang peracik. Ia bertanya apakah kalian pernah melihatnya.",
+        "action": "“Benarkah? Kalau begitu, aku ingin melihatnya dengan mata kepalaku sendiri!”",
+        "obstacle": {
+          "default": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya.",
+          "insufficient_resources": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya.",
+          "no_candidate": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya."
+        },
+        "outcome": {
+          "default": "Ia mengemasi keperluan perjalanan. Pencarian tanaman itu kini membawanya bersama kalian."
+        }
+      }
+    },
+    {
+      "id": "brew",
+      "title": "Brew Potions",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "gain": {
+            "potion": 1
+          },
+          "bonuses": [
+            {
+              "when": [
+                {
+                  "role": "Magic"
+                },
+                {
+                  "role": "Support"
+                }
+              ],
+              "gain": {
+                "potion": 1
+              }
+            }
+          ],
+          "optional": {
+            "cost": {
+              "information": 1
+            },
+            "gain": {
+              "potion": 1
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Aroma akar dan daun kering memenuhi kedai. Beberapa bahan telah disiapkan di dekat alu.",
+        "action": "“Mari, bantu aku menyiapkan bahan-bahan ini.” Sang peracik menunjuk deretan wadah di meja.",
+        "obstacle": null,
+        "outcome": {
+          "default": "Ramuan yang telah selesai dituangkan ke dalam botol untuk perjalanan."
+        }
+      }
+    },
+    {
+      "id": "buy",
+      "title": "Buy Potions",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "cost": {
+            "gold": 6
+          },
+          "gain": {
+            "potion": 4
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Botol-botol ramuan berjajar di rak.",
+        "action": "“Periksa baik-baik sebelum memilih. Botolnya jangan sampai pecah di jalan.”",
+        "obstacle": {
+          "default": "Di bawah cahaya jendela, cairan dalam botol-botol itu menampakkan beragam warna."
+        },
+        "outcome": {
+          "default": "Ia membungkus botol-botol pilihan kalian agar aman dibawa."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "02",
+            "04",
+            "07",
+            "08"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Dari ambang pintu kedai, tercium samar aroma tanaman kering.",
+        "action": "Ke mana kalian hendak melanjutkan perjalanan?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian meninggalkan kedai ramuan."
+        }
+      }
+    }
+  ]
+}

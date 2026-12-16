@@ -1,0 +1,161 @@
+{
+  "id": "06",
+  "title": "Forge",
+  "kind": "location",
+  "narrative": "Bunyi palu terdengar dari bengkel. Pandai besi mengerjakan perkakas warga dan senjata para penjaga.",
+  "activities": [
+    {
+      "id": "weapons",
+      "title": "Acquire Weapons",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "exchange": [
+            {
+              "label": "Beli 1 Weapon",
+              "delta": {
+                "gold": -5,
+                "weapon": 1
+              },
+              "max": null
+            },
+            {
+              "label": "Beli 2 Weapon",
+              "delta": {
+                "gold": -7,
+                "weapon": 2
+              },
+              "max": null
+            },
+            {
+              "label": "Tukar Potion",
+              "delta": {
+                "potion": -3,
+                "weapon": 1
+              },
+              "max": null
+            },
+            {
+              "label": "Tukar Information",
+              "delta": {
+                "information": -7,
+                "weapon": 1
+              },
+              "max": null
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Bilah-bilah senjata tergantung di dinding bengkel. Sang pandai besi melirik barang bawaan kalian.",
+        "action": "“Emas boleh, barang pun boleh. Asalkan ada gunanya untuk bengkel ini.”",
+        "obstacle": {
+          "default": "Pandai besi mengetuk sebilah senjata dengan ujung palunya, memeriksa hasil tempaannya."
+        },
+        "outcome": {
+          "default": "Kesepakatan tercapai. Sang pandai besi menyerahkan senjata yang kalian peroleh."
+        }
+      }
+    },
+    {
+      "id": "blacksmith",
+      "title": "Help the Blacksmith",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "role": "Tank"
+            },
+            {
+              "role": "Support"
+            },
+            {
+              "raw_min": 3
+            }
+          ],
+          "gain": {
+            "weapon": 1,
+            "information": 2
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sebuah roda kereta yang rusak tergeletak di dekat tungku. Sang pandai besi sibuk berpindah dari satu pekerjaan ke pekerjaan lain.",
+        "action": "“Kalau kalian bisa memegang palu, jangan cuma berdiri di situ!”",
+        "obstacle": {
+          "default": "Ia menghela napas melihat pekerjaan yang masih menumpuk, lalu kembali mengayunkan palunya."
+        },
+        "outcome": {
+          "default": "Sang pandai besi memutar roda kereta yang telah diperbaiki. Ia mengangguk puas, lalu menyiapkan imbalan dan menyampaikan beberapa kabar."
+        }
+      }
+    },
+    {
+      "id": "steal",
+      "title": "Steal a Weapon",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "role": "Agility"
+            },
+            {
+              "role": "Magic"
+            },
+            {
+              "skill": "Silence"
+            }
+          ],
+          "gain": {
+            "weapon": 1
+          },
+          "deed": "bad"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di sela dentang palu, senjata-senjata yang telah selesai dikerjakan tak selalu berada dalam pengawasan.",
+        "action": "Riuhnya bengkel dapat menyamarkan gerakan yang tak ingin terlihat.",
+        "obstacle": {
+          "default": "Sang pandai besi sesekali berbalik ke arah deretan senjatanya."
+        },
+        "outcome": {
+          "default": "Satu bilah senjata berpindah tangan tanpa sepengetahuan sang pembuat."
+        }
+      }
+    },
+    {
+      "id": "move",
+      "title": "Move On",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "Berangkat",
+          "move": [
+            "04",
+            "07",
+            "09",
+            "10"
+          ],
+          "time": "move"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Percikan bara menerangi ambang bengkel yang terbuka ke jalan desa.",
+        "action": "Ke mana kalian hendak pergi?",
+        "obstacle": null,
+        "outcome": {
+          "default": "Dentang palu semakin samar."
+        }
+      }
+    }
+  ]
+}
