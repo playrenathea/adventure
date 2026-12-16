@@ -94,19 +94,31 @@ def label(f):
 def communication_label(s,f,card=False):
     if "all" in f:return " dan ".join("("+communication_label(s,x,card)+")" if "any" in x else communication_label(s,x,card) for x in f["all"])
     if "any" in f:return " atau ".join("("+communication_label(s,x,card)+")" if "all" in x else communication_label(s,x,card) for x in f["any"])
-    if "not" in f:return "Tanpa "+communication_label(s,f["not"],card)
+    if "not" in f:
+        inner=communication_label(s,f["not"],card)
+        return "Tidak "+inner[:1].lower()+inner[1:] if inner.startswith("Punya ") else "Tidak punya anggota dengan "+inner
     if "size" in f:
-        op,n=f["size"];return {"==":"Tepat","<=":"Maksimal",">=":"Minimal"}[op]+f" {n} anggota (sekarang {len(s['party'])})"
-    if "elapsed" in f:
-        n=f["elapsed"];return f"Saat Time {n} (sekarang {s['elapsed']}; "+("sesuai" if s["elapsed"]==n else "belum waktunya" if s["elapsed"]<n else "terlewat")+")"
-    if "deed" in f:return f["deed"].title()+" Deed"
-    if "success" in f:return "Berhasil melakukan aktivitas di lokasi ini"
-    if "limited" in f:return "Hanya Role "+", ".join(f["limited"])
+        op,n=f["size"];return {"==":"Tepat","<=":"Maks.",">=":"Min."}[op]+f" {n} anggota"
+    if "elapsed" in f:return f"Time {f['elapsed']}"
+    if "deed" in f:return "Punya "+f["deed"].title()+" Deed"
+    if "success" in f:return "Sudah berhasil melakukan aktivitas di sini"
+    if "limited" in f:return "Role hanya dari "+", ".join(f["limited"])
     parts=[]
-    if "role" in f:parts.append("Role "+f["role"])
-    if "skill" in f:parts.append("Skill "+f["skill"])
-    if "raw_min" in f:parts.append("Raw Power minimal "+str(f["raw_min"]))
+    if "role" in f:parts.append("Punya "+f["role"])
+    if "skill" in f:parts.append("Punya "+f["skill"])
+    if "raw_min" in f:parts.append("Raw Power min. "+str(f["raw_min"]) if card else "Punya anggota dengan Raw Power min. "+str(f["raw_min"]))
     return " dan ".join(parts) or "Class mana saja"
+def communication_check(s,f):
+    met=cond(s,f)
+    actual=""
+    if not met:
+        if "size" in f:actual=f"Sekarang {len(s['party'])}"
+        elif "elapsed" in f:actual=f"Sekarang {s['elapsed']}"+(" · terlewat" if s["elapsed"]>f["elapsed"] else "")
+        elif "not" in f:actual="Sudah punya"
+        elif "success" in f:actual="Belum berhasil"
+        elif "raw_min" in f:actual="Raw Power tertinggi: "+str(max((CAT[i].raw_power for i in s["party"]),default=0))
+        else:actual="Belum punya"
+    return {"text":communication_label(s,f),"met":met,"actual":actual}
 def amounts(v):return ", ".join(f"{n} {k.title()}" for k,n in v.items() if n)
 def affordable(s,c):return all(s["inventory"][k]>=v for k,v in c.items())
 def eligible(s,f):return [i for i in s["pool"] if match(CAT[i],f)]
@@ -152,7 +164,7 @@ def options(s,v,aid=None):
     t=v.get("time",1)
     can_rush=t=="move" and not s["visit"]["attempts"] and s["inventory"]["information"]>=1
     if t=="move":t=0 if s["visit"]["attempts"] else 1
-    return {"communication":{"checks":[{"text":communication_label(s,f),"met":cond(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[{"text":communication_label(s,f),"met":cond(s,f)} for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
+    return {"communication":{"checks":[{**communication_check(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[communication_check(s,f) for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"candidate_check":{"text":communication_label(s,v["recruit"],True),"met":bool(choices),"actual":f"{len(choices)} kandidat sesuai dari {len(s['pool'])} cadangan"} if "recruit" in v else None,"once_check":{"text":"Sekali per kunjungan","met":not bool(s["visit"]["attempts"].get(aid,0)),"actual":"Sudah dilakukan" if s["visit"]["attempts"].get(aid,0) else ""} if v.get("once") else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
 def activities(s):
     if s["status"]!="active" or s["pending"]:return []
     if s["debug"]:return [{"id":"debug-fight","title":"Debug battle","flavor":"Fixture terpisah, bukan perjalanan normal.","variants":[dict(label="",battle=s["debug"])]}]

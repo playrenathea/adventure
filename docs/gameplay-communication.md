@@ -1,2 +1,5 @@
 # Gameplay communication v0.5.1
 Decision-first, opportunity-aware. Preserve actual and potential rewards, show conditions adjacent to benefits; distinguish eligibility, optional costs, and uncertainty. Natural concise text for scopes and exact time; keep Time header. Costs negative, gains positive, risk explicit; all variants visible. Shared resolver communication projection + decision renderer. No battle prediction, strategy recommendation, rule change or hidden path spoilers. Baseline 55 activities/63 variants; browser regression at 320/390 and native tests. Human novice validation outstanding.
+
+## Condition v0.5.2
+User direction: compact natural language, Punya/Tidak punya, Min./Maks./Tepat, Time N. One checklist component for action conditions and independent bonus conditions; green check/red cross, separate actual value on failure. Candidate filter is evaluated against the recruitment pool and kept distinct from Party predicates; future battle status neutral until known. No change to Input, Action, Output grammar or mechanics.

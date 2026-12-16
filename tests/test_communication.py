@@ -23,3 +23,12 @@ class CommunicationTest(unittest.TestCase):
                                 self.assertEqual(c["bonuses"] and [b["met"] for b in c["bonuses"]] or [],[b["met"] for b in v["bonuses"]])
                         self.assertEqual(s,before)
         self.assertEqual(len(seen),63)
+
+    def test_condition_language(self):
+        s=at("01",deck()[:5])
+        s["elapsed"]=2
+        self.assertEqual(d.communication_check(s,{"size":["==",6]})["actual"],"Sekarang 5")
+        self.assertEqual(d.communication_check(s,{"elapsed":4}),{"text":"Time 4","met":False,"actual":"Sekarang 2"})
+        self.assertEqual(d.communication_label(s,{"not":{"role":"Tank"}}),"Tidak punya Tank")
+        self.assertEqual(d.communication_label(s,{"role":"Magic"}),"Punya Magic")
+        self.assertEqual(d.communication_label(s,{"all":[{"any":[{"role":"Agility"},{"role":"Melee"}]},{"skill":"Silence"}]},True),"(Punya Agility atau Punya Melee) dan Punya Silence")
