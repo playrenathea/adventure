@@ -6,3 +6,6 @@ User direction: compact natural language, Punya/Tidak punya, Min./Maks./Tepat, T
 
 ## v0.5.3 — hierarchy and resource copy
 Overview shows base and bonus separately without condition checklists. Detail keeps grouped bonus conditions; actual totals remain in confirmation, not duplicated as base. Conditional battle bonuses are summarized without implying guaranteed reward. Compact whitespace-based hierarchy, no extra card containers. Resource help assumes familiarity with Renathea rules; short flavor plus practical function. No resolver or mechanic changes.
+
+## v0.5.4
+Reward-first: concise icon/text summary separated by bullets; detail single inline reward or list, then associated condition checklist. Additional Reward and Optional Reward are separate groups. Remove redundant locked popup wrapper and lock instruction. Preserve candidate scope and compact resource flavor. No mechanics changes.
