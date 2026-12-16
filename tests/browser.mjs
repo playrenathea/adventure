@@ -10,10 +10,12 @@ try {
   await page.locator("#random").waitFor({timeout:60000});
   const deck=["P1 - Priestess","P1 - Sentinel","P1 - Adventurer","P1 - Witch","P1 - Fighter","P1 - Ranger","P1 - Fallen Guardian","P1 - Iron Guardian","P1 - Hermit"];
   await page.evaluate(async deck=>{setData(await rpc("new",{deck,seed:12}));tab="adventure";render()},deck);
+  assert.equal(await page.locator(".journey-track .current").count(),1);
+  assert.match(await page.locator(".journey-label").innerText(),/Page 1.*Village/);
   const act=aid=>page.locator('[data-action="activity"][data-value="'+aid+'"]').click();
   const choose=loc=>page.locator('[data-action="destination"][data-value="'+loc+'"]').click();
   const confirm=()=>page.locator('#sheet [data-action="confirm"]').click();
-  await act("move");await choose("02");await confirm();await page.waitForFunction('state().location==="02" && !busy');
+  await act("move");await choose("02");assert.match(await page.locator("#consequence-preview").innerText(),/Temple/);await confirm();await page.waitForFunction('state().location==="02" && !busy');
   await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Temple",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
@@ -25,9 +27,11 @@ try {
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
   }
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="13";s.status="active";s.inventory.potion=6;s.inventory.information=12;s.pending=null;s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});
-  await act("sleeping-brew");await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
+  assert.match(await page.locator(".journey-label").innerText(),/Page 13.*Forest/);
+  await act("sleeping-brew");assert.match(await page.locator("#consequence-preview").innerText(),/6 → 0/);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
   await page.reload();await page.locator("#sheet-title").filter({hasText:"Exit the Woods"}).waitFor({timeout:60000});
   await page.locator('[data-action="pending-route"][data-value="0"]').click();await confirm();await page.waitForFunction('state().status==="segment_complete" && !busy');
+  assert.match(await page.locator(".journey-label").innerText(),/Page 15.*River/);
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }
