@@ -9,3 +9,6 @@ Overview shows base and bonus separately without condition checklists. Detail ke
 
 ## v0.5.4
 Reward-first: concise icon/text summary separated by bullets; detail single inline reward or list, then associated condition checklist. Additional Reward and Optional Reward are separate groups. Remove redundant locked popup wrapper and lock instruction. Preserve candidate scope and compact resource flavor. No mechanics changes.
+
+## Decision UI maintenance — 2026-12-17
+Keep existing palette, dual typography, flat activity rows, reward-first grouping, locked opportunities, and resolver unchanged. Align consequence Time with elapsed HUD (including RUSH and timeout); make selection state explicit to assistive technology; preserve focus on equivalent controls during dialog redraw; use keyboard-operable activity rows without invalid button descendants. Small readability and icon consistency fixes only. Browser regression assertions added; no redesign or mechanic change. PR QA runs without Pages deployment.
