@@ -44,6 +44,9 @@ def record_event(before,out,kind,aid=None):
     event={"kind":kind,"revision":out["revision"],"origin":before["location"],"destination":out["location"],"elapsed_before":before["elapsed"],"elapsed":out["elapsed"],"activity_id":aid or last.get("activity_id"),"title":last.get("title",""),"status":out["status"],"pending":bool(out["pending"]),"delta":{k:out["inventory"][k]-before["inventory"][k] for k in RES},"recruited":[i for i in out["party"] if i in before["pool"]],"removed":[i for i in out["removed"] if i not in before["removed"]],"deeds":[k for k in ("good","bad") if out["deeds"][k] and not before["deeds"][k]]}
     if kind=="activity":
         if "battle" in last:event["battle"]={"outcome":last["battle"]["outcome"],"totals":last["battle"]["totals"]}
+        if "battle_evidence" in last:event["battle"].update(copy.deepcopy(last["battle_evidence"]))
+        if "cost" in last:event["cost"]=copy.deepcopy(last["cost"])
+        if "gain" in last:event["gain"]=copy.deepcopy(last["gain"])
         if "rolls" in last:event["rolls"]=list(last["rolls"])
         if last.get("deed"):event["deed"]=last["deed"]
     out["memory"]["events"].append(event)
@@ -255,6 +258,7 @@ def commit(s,aid,index,inputs,revision):
         else:destination=routes[0]
     if o["battle"]:
         arena,totals=battle(p,en,out["inventory"]["weapon"],[(k,tuple(pos)) for k,pos in pot]);result=detail(arena,totals);out["last"]["battle"]=result
+        out["last"]["battle_evidence"]={"participants":list(inputs.get("deploy",[])),"potions":[{"effect":k,"side":pos[0],"target":inputs["deploy"][pos[1]] if pos[0]==0 else result["teams"][1][pos[1]]["name"],"index":pos[1]} for k,pos in pot]}
         success=result["outcome"]=="WIN"
         if s["debug"]:out["status"]="debug_complete";return record_event(s,out,"activity",aid)
         if o["battle"]=="training":
