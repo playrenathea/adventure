@@ -27,9 +27,26 @@ try {
   await page.locator("#adventure-floating").click();
   assert.equal(await page.locator("#adventure-floating").isVisible(),false);
   assert(await page.locator(".activity-row").first().isVisible());
+  // Direct support-view navigation must not consume Time or mutate the save.
+  const beforeNav=await page.evaluate(()=>JSON.stringify(state()));
+  await page.locator("#party-open").click();
+  assert.equal(await page.locator("#party-open").getAttribute("aria-current"),"page");
+  await page.locator("#journal-open").click();
+  await page.locator(".logbook-prose").waitFor();
+  assert.equal(await page.locator("#journal-open").getAttribute("aria-current"),"page");
+  await page.locator('[data-action="journal-mode"][data-value="history"]').click();
+  await page.locator("#party-open").click();
+  await page.locator("#journal-open").click();
+  assert(await page.locator("#journal-member").isVisible());
+  await page.locator("#adventure-floating").click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(state())),beforeNav);
+  await page.locator("#journal-open").click();
+  await page.locator('[data-action="journal-mode"][data-value="logbook"]').click();
+  await page.locator("#adventure-floating").click();
   for(const [good,bad,cls,effects] of [[true,false,"good","Protect saja"],[false,true,"bad","Silence saja"],[true,true,"neutral","Protect dan Silence"],[false,false,"neutral","Protect dan Silence"]]){
     await page.evaluate(async ([good,bad])=>{let s=structuredClone(state());s.deeds={good,bad};setData(await rpc("screen",{state:s}))},[good,bad]);
     assert(await page.locator("#party-open").evaluate((el,cls)=>el.classList.contains(cls),cls));
+    if(cls==="neutral")assert.equal(await page.locator(".party-alignment").count(),0);else assert.equal(await page.locator(".party-alignment").innerText(),cls==="good"?"Protect":"Silence");
     await page.locator("#party-open").click();assert.match(await page.locator(".deed-effect").innerText(),new RegExp(effects));await page.locator("#party-back").click();
   }
   assert.match(await page.locator(".journey-label").innerText(),/Page 1\/30.*Village/);
@@ -41,7 +58,7 @@ try {
   const act=aid=>page.locator('[data-action="activity"][data-value="'+aid+'"]').click();
   const choose=loc=>page.locator('[data-action="destination"][data-value="'+loc+'"]').click();
   const confirm=()=>page.locator('#sheet [data-action="confirm"]').click();
-  await act("move");await choose("02");assert.match(await page.locator("#consequence-preview").innerText(),/Temple/);await confirm();await page.waitForFunction('state().location==="02" && !busy');
+  await page.locator('[data-action="activity"][data-value="move"]').focus();await page.keyboard.press("Enter");await choose("02");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').getAttribute("aria-pressed"),"true");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').evaluate(el=>el===document.activeElement),true);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH · Time 0\/15/);assert.match(await page.locator("#consequence-preview").innerText(),/Temple/);await confirm();await page.waitForFunction('state().location==="02" && !busy');
   assert.equal(await page.locator(".activity-row .condition-list").count(),0);assert.match(await page.locator('[data-action="activity"][data-value="study"] .reward-base').innerText(),/3 Information/);assert.match(await page.locator('[data-action="activity"][data-value="study"] .reward-extra').innerText(),/Additional Reward.*2 Information/);await act("study");assert.match(await page.locator("#sheet").innerText(),/Additional Reward:\s*2 Information/);assert.match(await page.locator("#sheet").innerText(),/Punya Magic/);assert.match(await page.locator("#sheet").innerText(),/Punya Support/);assert.equal(await page.locator("#sheet .reward-group").filter({hasText:"Additional Reward:"}).locator(".condition-item").count(),2);await page.locator('#sheet [data-action="close"]').click();await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Temple",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));

@@ -2,11 +2,13 @@ name: Adventure QA and Pages
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: adventure-pages
+  group: adventure-pages-${{ github.ref }}
   cancel-in-progress: false
 jobs:
   test:
