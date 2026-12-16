@@ -17,4 +17,28 @@
 .header .party-access.good .party-alignment{color:#8dbcf5}
 .header .party-access.bad .party-alignment{color:#ed9292}
 .header .resource-button:focus-visible,.header .head-time:focus-visible{outline:2px solid #e9d2aa;outline-offset:1px}
+/* Opportunity-first: story and rewards only on overview; related rules stay together in detail. */
+.activity-row h3{font-size:20px;font-weight:700;color:var(--ink)}
+.activity-row .flavor{font:400 16px/1.55 var(--serif);color:var(--story);margin:8px 0 10px}
+.activity-row .summary{margin-top:0;font-weight:400}
+.decision-overview{gap:4px;margin:0}
+.decision-overview .reward-base,.decision-overview .reward-extra strong{font-size:14px;font-weight:650;color:var(--green)}
+.decision-overview .reward-extra{font-size:13px;font-weight:400;color:var(--muted)}
+.decision-overview .decision-variant{font-size:12px;font-weight:600;color:var(--muted)}
+.activity-row.locked h3,.activity-row.locked .flavor{color:#655e52}
+.activity-row.locked .reward-base,.activity-row.locked .reward-extra strong{color:var(--green)}
+.decision-detail{font-size:14px;line-height:1.5;gap:20px;margin:16px 0}
+.reward-group{gap:5px}
+.reward-heading,.reward-group .condition-heading{font-size:13px;font-weight:600;color:var(--muted)}
+.reward-single .reward-unit,.reward-list li{color:var(--green);font-size:15px;font-weight:650}
+.reward-single .reward-unit strong,.reward-list li strong{font-weight:650}
+.reward-group .condition-group{margin:5px 0 0;gap:4px}
+.condition-item{font-size:14px;font-weight:400;color:var(--ink)}
+.condition-actual{font-size:12px}
+.action-cost{font-size:14px;color:var(--ink);font-weight:400}
+.action-cost strong{font-weight:600}
+.reward-group .action-cost{margin-top:3px}
+.decision .blocked{color:#99372d;font-weight:700;font-size:14px}
+.decision-detail small{font-size:13px}
+.battle-outcome{font-size:14px}
 </style></head><body><div id="loading" class="loading" role="status"><h1>The Last Tribute</h1><p>Menyiapkan Renathea Arena Core…</p><p class="muted">Playtest · menyiapkan permainan.</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
