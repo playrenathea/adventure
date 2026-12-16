@@ -12,6 +12,8 @@ try {
   await page.evaluate(async deck=>{setData(await rpc("new",{deck,seed:12}));tab="adventure";render()},deck);
   assert.equal(await page.locator(".journey-track .current").count(),1);
   assert.equal(await page.locator("nav.footer").count(),0);
+  assert.equal(await page.locator("#adventure-floating").isVisible(),false);
+  assert.match(await page.locator("#journal-open").innerText(),/Journal/);
   assert.match(await page.locator(".head-time").innerText(),/Time 0\/15/);
   await page.locator('[data-action="help"][data-value="weapon"]').click();
   assert.match(await page.locator("#sheet").innerText(),/3 Power/);
@@ -19,7 +21,11 @@ try {
   await page.locator("#party-open").click();
   assert.match(await page.locator(".deed-effect").innerText(),/Protect dan Silence/);
   assert(await page.evaluate(()=>{const h=[...document.querySelectorAll("#main h2")].map(x=>x.textContent);return h.indexOf("Bekal")<h.findIndex(x=>x.startsWith("Recruitment Pool"))}));
-  await page.locator("#party-back").click();
+  assert(await page.locator("#adventure-floating").isVisible());
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  assert(await page.locator("#adventure-floating").evaluate(el=>{const b=el.getBoundingClientRect();return b.bottom<=innerHeight&&b.top>=0&&Math.abs(b.left+b.width/2-innerWidth/2)<2}));
+  await page.locator("#adventure-floating").click();
+  assert.equal(await page.locator("#adventure-floating").isVisible(),false);
   assert(await page.locator(".activity-row").first().isVisible());
   for(const [good,bad,cls,effects] of [[true,false,"good","Protect saja"],[false,true,"bad","Silence saja"],[true,true,"neutral","Protect dan Silence"],[false,false,"neutral","Protect dan Silence"]]){
     await page.evaluate(async ([good,bad])=>{let s=structuredClone(state());s.deeds={good,bad};setData(await rpc("screen",{state:s}))},[good,bad]);
@@ -34,7 +40,7 @@ try {
   await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Temple",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
-  await page.locator("#journal-open").click();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Witch/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);await page.locator("#journal-back").click();assert(await page.locator('[data-value="calling"]').isVisible());
+  await page.locator("#journal-open").click();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Witch/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);assert(await page.locator("#adventure-floating").isVisible());await page.locator("#adventure-floating").click();assert.equal(await page.locator("#adventure-floating").isVisible(),false);assert(await page.locator('[data-value="calling"]').isVisible());
   await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),1);
   await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
   for(const aid of ["catch","pickpocket","trade","move"]){
