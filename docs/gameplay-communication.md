@@ -3,3 +3,6 @@ Decision-first, opportunity-aware. Preserve actual and potential rewards, show c
 
 ## Condition v0.5.2
 User direction: compact natural language, Punya/Tidak punya, Min./Maks./Tepat, Time N. One checklist component for action conditions and independent bonus conditions; green check/red cross, separate actual value on failure. Candidate filter is evaluated against the recruitment pool and kept distinct from Party predicates; future battle status neutral until known. No change to Input, Action, Output grammar or mechanics.
+
+## v0.5.3 — hierarchy and resource copy
+Overview shows base and bonus separately without condition checklists. Detail keeps grouped bonus conditions; actual totals remain in confirmation, not duplicated as base. Conditional battle bonuses are summarized without implying guaranteed reward. Compact whitespace-based hierarchy, no extra card containers. Resource help assumes familiarity with Renathea rules; short flavor plus practical function. No resolver or mechanic changes.
