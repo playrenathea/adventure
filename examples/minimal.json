@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "example",
+  "version": "0.0.1",
+  "locale": "id-ID",
+  "start_page": "start",
+  "pages": [
+    {
+      "id": "start",
+      "title": "Contoh halaman",
+      "narrative": "Sebuah tempat persinggahan.",
+      "kind": "location",
+      "activities": [
+        {
+          "id": "depart",
+          "title": "Berangkat",
+          "narrative": {
+            "opportunity": "Jalan terbentang di depan.",
+            "action": "Pilih jalan.",
+            "obstacle": null,
+            "outcomes": {
+              "default": "Perjalanan berlanjut."
+            }
+          },
+          "variants": [
+            {
+              "id": "default",
+              "time": "rush",
+              "effects": [
+                {
+                  "op": "move",
+                  "destinations": [
+                    "finish"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "title": "Akhir contoh",
+      "narrative": "Kalian tiba.",
+      "kind": "ending",
+      "activities": []
+    }
+  ]
+}
