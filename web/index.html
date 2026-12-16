@@ -10,4 +10,11 @@
 .reward-group .condition-heading{font-size:13px}
 .activity-row .reward-extra{font-size:13px}
 .sheet .action-cost .ico,.sheet .optional-reward .ico{vertical-align:-2px}
+/* HUD/navigation: keep the three existing layers and visible resource counts. */
+.header .head-time,.header .journal-access{min-height:32px}
+.header [aria-current="page"]:disabled{opacity:1;cursor:default;text-decoration:none}
+.header .party-access .party-alignment{font-size:10px;text-decoration:none;line-height:1.2}
+.header .party-access.good .party-alignment{color:#8dbcf5}
+.header .party-access.bad .party-alignment{color:#ed9292}
+.header .resource-button:focus-visible,.header .head-time:focus-visible{outline:2px solid #e9d2aa;outline-offset:1px}
 </style></head><body><div id="loading" class="loading" role="status"><h1>The Last Tribute</h1><p>Menyiapkan Renathea Arena Core…</p><p class="muted">Playtest · menyiapkan permainan.</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
