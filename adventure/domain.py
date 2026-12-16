@@ -307,6 +307,10 @@ def dispatch(payload):
     if cmd=="new":return json.dumps(screen(new(p["deck"],p["seed"],p.get("debug"))))
     validate(s)
     if cmd=="screen":return json.dumps(screen(s))
+    if cmd=="logbook":
+        from adventure.logbook import compose, member, label
+        m=memory_ready(s)["memory"];ids=s.get("identities",{});names={c["id"]:c["name"] for c in catalog()}
+        return json.dumps({"premise":"" if s["debug"] else LOC["01"][1],"start":label(m["start"]["location"]),"start_time":m["start"]["elapsed"],"members":[member(i,ids,names) for i in m["start"]["party"]],"partial":m["partial"],"blocks":compose(m,ids,names),"location":label(s["location"]),"status":s["status"],"elapsed":s["elapsed"],"party_count":len(s["party"]),"removed_count":len(s["removed"])})
     if cmd=="inspect":return json.dumps(inspect(s,p["aid"],p["index"],p.get("deploy")))
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))

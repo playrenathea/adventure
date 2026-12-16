@@ -30,3 +30,8 @@ class LogbookTest(unittest.TestCase):
     def test_toll_without_loss(self):
         a=event(1,aid="toll",origin="11",dest="15")
         self.assertNotIn("meninggalkan",event_text(a,{},{}))
+
+    def test_route_chain(self):
+        es=[event(1,origin="01",dest="02"),event(2,origin="02",dest="05")]
+        blocks=compose({"events":es,"start":{"location":"01"}},{},{})
+        self.assertEqual(len(blocks),1);self.assertIn("melalui Temple",blocks[0]["text"])

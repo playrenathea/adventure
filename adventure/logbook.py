@@ -40,7 +40,7 @@ def event_text(e,identities,names):
     if kind=="timeout":return "Waktu kami telah habis. Sang naga kembali menuju desa."
     if kind=="route":return "Kami memilih tetap di tempat." if origin==dest else "Kami melanjutkan perjalanan menuju "+label(dest)+"."
     if kind=="recruit":return sentence(join(recruited)+" bergabung dengan kami") if recruited else "Pilihan perekrutan selesai."
-    if aid=="move":return "Kami menuju "+label(dest)+"."
+    if aid=="move":return "Kami menuju "+label(dest)+"." if origin!=dest else "Kami tetap di "+label(origin)+"."
     if e.get("battle"):
         b=e["battle"];who=[member(i,identities,names) for i in b.get("participants",[])]
         subject=join(who) if who else "Kami"
@@ -77,17 +77,33 @@ def event_text(e,identities,names):
     return text.strip()
 def compose(memory,identities,names):
     """Linear grouping by chronological visits, not globally by location."""
-    events=normalize(memory.get("events",[]));blocks=[];current=None
+    events=normalize(memory.get("events",[]));blocks=[];current=None;visited={memory.get("start",{}).get("location")};moves=[]
+    def flush_moves():
+        if not moves:return
+        e=moves[-1];first=moves[0];dest=e["destination"]
+        text="Dari "+label(first["origin"])+", kami "+("kembali ke " if dest in visited else "menuju ")+label(dest)
+        if len(moves)>1:text+=" melalui "+join([label(x["destination"]) for x in moves[:-1]])
+        append(first["origin"],dest,first["elapsed_before"],e["elapsed"],False,sentence(text),[r for x in moves for r in x["revisions"]]);visited.update(x["destination"] for x in moves);moves.clear()
+    def append(origin,dest,start,end,major,text,revisions):
+        nonlocal current
+        if current is None or current["region"]!=region(origin) or major or current["major"] or len(current["revisions"])>=4 or current["end_location"]!=origin:
+            current={"region":region(origin),"start":start,"end":end,"end_location":dest,"major":major,"text":text,"revisions":list(revisions)};blocks.append(current)
+        else:
+            current["end"]=end;current["end_location"]=dest;current["text"]+=" "+text;current["revisions"]+=revisions
+        if dest!=origin and region(dest)!=region(origin):current=None
     for e in events:
         origin=e["origin"];dest=e["destination"]
+        if e.get("activity_id")=="move" and e["kind"]=="activity" and origin!=dest:
+            if moves and (moves[-1]["destination"]!=origin or region(moves[0]["origin"])!=region(origin) or len(moves)>=4):flush_moves()
+            moves.append(e)
+            if region(origin)!=region(dest):flush_moves()
+            continue
+        flush_moves()
         major=bool(e.get("battle") or e.get("removed") or e["kind"]=="timeout")
         text=event_text(e,identities,names)
-        if dest!=origin and e.get("activity_id")!="move" and e["kind"]!="route":
-            text+=" Kami tiba di "+label(dest)+"."
-        if current is None or current["region"]!=region(origin) or major or current["major"] or len(current["revisions"])>=4 or current["end_location"]!=origin:
-            current={"region":region(origin),"start":e["elapsed_before"],"end":e["elapsed"],"end_location":dest,"major":major,"text":text,"revisions":list(e["revisions"])}
-            blocks.append(current)
-        else:
-            current["end"]=e["elapsed"];current["end_location"]=dest;current["text"]+=" "+text;current["revisions"]+=e["revisions"]
-        if dest!=origin and region(dest)!=region(origin):current=None
+        if dest!=origin and e["kind"]!="route":
+            text+=" Kami "+("kembali ke " if dest in visited else "tiba di ")+label(dest)+"."
+        append(origin,dest,e["elapsed_before"],e["elapsed"],major,text,e["revisions"])
+        visited.add(origin);visited.add(dest)
+    flush_moves()
     return blocks
