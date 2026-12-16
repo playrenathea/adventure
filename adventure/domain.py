@@ -33,7 +33,21 @@ def new(deck,seed,debug=None):
     s["identities"]={i:"Companion" for i in s["party"]}
     if debug:
         s["location"]="13" if debug=="woods" else "14";s["inventory"].update(potion=3,weapon=1);s["party"]+=s["pool"][:3];s["pool"]=s["pool"][3:]
-    return validate(s)
+    return validate(memory_ready(s,partial=False))
+def memory_ready(s,partial=True):
+    if "memory" in s:return s
+    out=copy.deepcopy(s)
+    out["memory"]={"version":1,"partial":partial,"start":{"location":s["location"],"elapsed":s["elapsed"],"party":list(s["party"])},"events":[]}
+    return out
+def record_event(before,out,kind,aid=None):
+    last=out.get("last") or {}
+    event={"kind":kind,"revision":out["revision"],"origin":before["location"],"destination":out["location"],"elapsed_before":before["elapsed"],"elapsed":out["elapsed"],"activity_id":aid or last.get("activity_id"),"title":last.get("title",""),"status":out["status"],"pending":bool(out["pending"]),"delta":{k:out["inventory"][k]-before["inventory"][k] for k in RES},"recruited":[i for i in out["party"] if i in before["pool"]],"removed":[i for i in out["removed"] if i not in before["removed"]],"deeds":[k for k in ("good","bad") if out["deeds"][k] and not before["deeds"][k]]}
+    if kind=="activity":
+        if "battle" in last:event["battle"]={"outcome":last["battle"]["outcome"],"totals":last["battle"]["totals"]}
+        if "rolls" in last:event["rolls"]=list(last["rolls"])
+        if last.get("deed"):event["deed"]=last["deed"]
+    out["memory"]["events"].append(event)
+    return validate(out)
 def validate(s):
     req(s.get("version")==VERSION,"Save dari versi berbeda.")
     req(len(s["deck"])==len(set(s["deck"]))==9 and set(s["deck"])<=CAT.keys(),"Deck rusak.")
@@ -121,6 +135,7 @@ def get_activity(s,aid):
     a=next((a for a in activities(s) if a["id"]==aid),None);req(a is not None,"Aktivitas tidak tersedia.");return a
 def screen(s):
     validate(s)
+    s=memory_ready(s)
     if s["status"]=="checkpoint" and s["location"] in ("11","12","13","14"):
         s=copy.deepcopy(s);s["status"]="active"
     name,story,_=LOC[s["location"]]
@@ -168,6 +183,7 @@ def inspect(s,aid,index,deploy=None):
             targets.append({"pos":[i,j],"card":viewcard(c),"allowed":[k for k in allowed(s) if accepts(p,en,k,(i,j))]})
     return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":targets}
 def commit(s,aid,index,inputs,revision):
+    s=memory_ready(s)
     validate(s);req(revision==s["revision"] and s["status"]=="active" and not s["pending"],"State sudah berubah.")
     a=get_activity(s,aid);req(type(index)==int and 0<=index<len(a["variants"]),"Opsi tidak valid.")
     v=a["variants"][index];o=options(s,v,aid);req(o["available"],"; ".join(o["reasons"]))
@@ -214,7 +230,7 @@ def commit(s,aid,index,inputs,revision):
     out["revision"]+=1;out["elapsed"]+=t
     out["last"]={"activity_id":aid,"origin":s["location"],"title":a["title"],"messages":[],"cost":cost,"gain":gain,"time":t}
     if out["elapsed"]>=15:
-        out["status"]="game_over";out["last"]={"title":"Waktu habis","messages":["Kalian terlambat mencapai tujuan."],"time":t};return validate(out)
+        out["status"]="game_over";out["last"]={"title":"Waktu habis","messages":["Kalian terlambat mencapai tujuan."],"time":t,"origin":s["location"],"activity_id":aid};return record_event(s,out,"timeout",aid)
     take(out,cost);add(out,gain)
     if removed:remove_cards(out,removed);out["last"]["removed"]=removed
     if weapon_loss:out["inventory"]["weapon"]-=weapon_loss;out["last"]["weapon_loss"]=weapon_loss
@@ -240,7 +256,7 @@ def commit(s,aid,index,inputs,revision):
     if o["battle"]:
         arena,totals=battle(p,en,out["inventory"]["weapon"],[(k,tuple(pos)) for k,pos in pot]);result=detail(arena,totals);out["last"]["battle"]=result
         success=result["outcome"]=="WIN"
-        if s["debug"]:out["status"]="debug_complete";return validate(out)
+        if s["debug"]:out["status"]="debug_complete";return record_event(s,out,"activity",aid)
         if o["battle"]=="training":
             destination="10"
             if result["outcome"]=="LOSE":add(out,{"potion":2,"information":3});out["last"]["gain"]={"potion":2,"information":3}
@@ -266,8 +282,9 @@ def commit(s,aid,index,inputs,revision):
     if o.get("followup"):route_pending(out,o["followup"],"Exit the Woods")
     if success:out["visit"]["successes"][aid]=out["visit"]["successes"].get(aid,0)+1
     if destination:move(out,destination)
-    return validate(out)
+    return record_event(s,out,"activity",aid)
 def continuation(s,ids,revision):
+    s=memory_ready(s)
     validate(s);req(s["status"]=="active" and revision==s["revision"] and s["pending"],"Tidak ada pilihan lanjutan.")
     p=s["pending"]
     if p["kind"]=="route":
@@ -275,11 +292,11 @@ def continuation(s,ids,revision):
         route=p["choices"][ids[0]];out=copy.deepcopy(s);out["revision"]+=1;out["pending"]=None;take(out,route.get("cost",{}))
         for k,n in route.get("cost",{}).items():out["last"]["cost"][k]=out["last"]["cost"].get(k,0)+n
         if route["destination"]:move(out,route["destination"])
-        return validate(out)
+        return record_event(s,out,"route")
     req(len(ids)==p["count"] and len(set(ids))==len(ids) and set(ids)<=set(p["choices"]),"Pilih jumlah kartu yang benar.")
     out=copy.deepcopy(s);out["revision"]+=1;recruit(out,ids);out["pending"]=None;out["last"]["recruited"]=ids;out.setdefault("identities",{}).update({i:p.get("identity","Trainee") for i in ids});
     if p["destination"]:move(out,p["destination"])
-    return validate(out)
+    return record_event(s,out,"recruit")
 def dispatch(payload):
     p=json.loads(payload);cmd=p["cmd"];s=p.get("state")
     if cmd=="catalog":return json.dumps(catalog())
