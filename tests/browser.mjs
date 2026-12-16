@@ -11,7 +11,22 @@ try {
   const deck=["P1 - Priestess","P1 - Sentinel","P1 - Adventurer","P1 - Witch","P1 - Fighter","P1 - Ranger","P1 - Fallen Guardian","P1 - Iron Guardian","P1 - Hermit"];
   await page.evaluate(async deck=>{setData(await rpc("new",{deck,seed:12}));tab="adventure";render()},deck);
   assert.equal(await page.locator(".journey-track .current").count(),1);
-  assert.match(await page.locator(".journey-label").innerText(),/Page 1.*Village/);
+  assert.equal(await page.locator("nav.footer").count(),0);
+  assert.match(await page.locator(".head-time").innerText(),/Time 0\/15/);
+  await page.locator('[data-action="help"][data-value="weapon"]').click();
+  assert.match(await page.locator("#sheet").innerText(),/3 Power/);
+  await page.locator('#sheet [data-action="close"]').click();
+  await page.locator("#party-open").click();
+  assert.match(await page.locator(".deed-effect").innerText(),/Protect dan Silence/);
+  assert(await page.evaluate(()=>{const h=[...document.querySelectorAll("#main h2")].map(x=>x.textContent);return h.indexOf("Bekal")<h.findIndex(x=>x.startsWith("Recruitment Pool"))}));
+  await page.locator("#party-back").click();
+  assert(await page.locator(".activity-row").first().isVisible());
+  for(const [good,bad,cls,effects] of [[true,false,"good","Protect saja"],[false,true,"bad","Silence saja"],[true,true,"neutral","Protect dan Silence"],[false,false,"neutral","Protect dan Silence"]]){
+    await page.evaluate(async ([good,bad])=>{let s=structuredClone(state());s.deeds={good,bad};setData(await rpc("screen",{state:s}))},[good,bad]);
+    assert(await page.locator("#party-open").evaluate((el,cls)=>el.classList.contains(cls),cls));
+    await page.locator("#party-open").click();assert.match(await page.locator(".deed-effect").innerText(),new RegExp(effects));await page.locator("#party-back").click();
+  }
+  assert.match(await page.locator(".journey-label").innerText(),/Page 1\/30.*Village/);
   const act=aid=>page.locator('[data-action="activity"][data-value="'+aid+'"]').click();
   const choose=loc=>page.locator('[data-action="destination"][data-value="'+loc+'"]').click();
   const confirm=()=>page.locator('#sheet [data-action="confirm"]').click();
@@ -27,11 +42,11 @@ try {
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
   }
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="13";s.status="active";s.inventory.potion=6;s.inventory.information=12;s.pending=null;s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});
-  assert.match(await page.locator(".journey-label").innerText(),/Page 13.*Forest/);
+  assert.match(await page.locator(".journey-label").innerText(),/Page 13\/30.*Forest/);
   await act("sleeping-brew");assert.match(await page.locator("#consequence-preview").innerText(),/6 → 0/);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
   await page.reload();await page.locator("#sheet-title").filter({hasText:"Exit the Woods"}).waitFor({timeout:60000});
   await page.locator('[data-action="pending-route"][data-value="0"]').click();await confirm();await page.waitForFunction('state().status==="segment_complete" && !busy');
-  assert.match(await page.locator(".journey-label").innerText(),/Page 15.*River/);
+  assert.match(await page.locator(".journey-label").innerText(),/Page 15\/30.*River/);
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }
