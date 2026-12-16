@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.3.3, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.4.0 — Identity & Memory, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -19,3 +19,6 @@ Current game: Village and Forest v0.3.3, pages 01–15. River is the end of this
 
 Local preview: `bash scripts/start-preview.sh` and open localhost:8765.
 Native tests: `PYTHONPATH=src:. python3 -m unittest adventure.test_slice && PYTHONPATH=src:. python3 -m unittest discover -s tests`.
+
+## Identity & Memory
+Event history is additive to existing saves. Legacy saves begin recording from the available snapshot, without fabricated history. Journey opens the Journal; Party and the existing game rules remain unchanged. Journal member filtering shows recorded recruitment and removal, not inferred participation. Destination labels remain stable regardless of history.
