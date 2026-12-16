@@ -1,14 +1,288 @@
 {
   "id": "14",
   "title": "Witch's Cottage",
-  "kind": "checkpoint",
-  "narrative": "Di tengah hutan berdiri sebuah pondok. Seorang perempuan menjemur tanaman obat di depan pintu.",
-  "activities": [],
-  "checkpoint_notes": [
-    "Fight: once per visit including DRAW, undeployed party on opposing side, WIN 1 Weapon + conditional status rewards",
-    "Bargain: Good only, once, choose 8 Info or 6 Potion, then reward or recruit Magic AND (Law/Silence)",
-    "Ritual: once, 2 cards + 8 Info, recruit 1, Bad Deed",
-    "Find River: successful other activity, 6 Info, MOVE River",
-    "Retreat to Woods"
+  "kind": "location",
+  "narrative": "Di tengah hutan berdiri sebuah pondok. Seorang perempuan sedang menjemur tanaman obat di depan pintu. Kalian menduga dialah penyihir jahat yang sering diceritakan warga desa. “Ada perlu apa?” tanyanya.",
+  "activities": [
+    {
+      "id": "fight-witch",
+      "title": "Fight the Witch",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "battle": "witch",
+          "battle_results": {
+            "WIN": {
+              "gain": {
+                "weapon": 1
+              },
+              "bonuses": [
+                {
+                  "team": 0,
+                  "status": "Protected",
+                  "gain": {
+                    "potion": 6
+                  }
+                },
+                {
+                  "team": 0,
+                  "status": "Silenced",
+                  "gain": {
+                    "information": 12
+                  }
+                }
+              ]
+            },
+            "LOSE": {
+              "terminal": true
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Perempuan itu memperhatikan senjata yang mulai terhunus.",
+        "action": "Ketika kalian bersiap menyerang, sang penyihir segera merapal mantra. Kartu yang tidak di-DEPLOY berada di Arena lawan.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "win": "Mantra sang penyihir terputus. Rekan-rekan kalian kembali.",
+          "draw": "Pertarungan berakhir imbang. Rekan-rekan kalian kembali.",
+          "lose": "Mantra sang penyihir menguasai rombongan."
+        }
+      }
+    },
+    {
+      "id": "bargain",
+      "title": "Bargain",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "8 Information → bekal",
+          "once": true,
+          "when": [
+            {
+              "deed": "good"
+            },
+            {
+              "not": {
+                "deed": "bad"
+              }
+            }
+          ],
+          "cost": {
+            "information": 8
+          },
+          "gain": {
+            "potion": 4,
+            "information": 3
+          }
+        },
+        {
+          "id": "v2",
+          "label": "6 Potion → bekal",
+          "once": true,
+          "when": [
+            {
+              "deed": "good"
+            },
+            {
+              "not": {
+                "deed": "bad"
+              }
+            }
+          ],
+          "cost": {
+            "potion": 6
+          },
+          "gain": {
+            "potion": 4,
+            "information": 3
+          }
+        },
+        {
+          "id": "v3",
+          "label": "8 Information → Recruit",
+          "once": true,
+          "when": [
+            {
+              "deed": "good"
+            },
+            {
+              "not": {
+                "deed": "bad"
+              }
+            }
+          ],
+          "cost": {
+            "information": 8
+          },
+          "recruit": {
+            "all": [
+              {
+                "role": "Magic"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "Law"
+                  },
+                  {
+                    "skill": "Silence"
+                  }
+                ]
+              }
+            ]
+          },
+          "identity": "Witch's Ally"
+        },
+        {
+          "id": "v4",
+          "label": "6 Potion → Recruit",
+          "once": true,
+          "when": [
+            {
+              "deed": "good"
+            },
+            {
+              "not": {
+                "deed": "bad"
+              }
+            }
+          ],
+          "cost": {
+            "potion": 6
+          },
+          "recruit": {
+            "all": [
+              {
+                "role": "Magic"
+              },
+              {
+                "any": [
+                  {
+                    "skill": "Law"
+                  },
+                  {
+                    "skill": "Silence"
+                  }
+                ]
+              }
+            ]
+          },
+          "identity": "Witch's Ally"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sang penyihir memandang bekal yang kalian bawa.",
+        "action": "“Mungkin kita bisa saling membantu. Apa yang kalian bawa?”",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Sang penyihir memenuhi kesepakatannya."
+        }
+      }
+    },
+    {
+      "id": "ritual",
+      "title": "Forbidden Ritual",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "when": [
+            {
+              "size": [
+                ">=",
+                2
+              ]
+            }
+          ],
+          "sacrifice": {
+            "kind": "fixed",
+            "count": 2
+          },
+          "cost": {
+            "information": 8
+          },
+          "recruit": {},
+          "deed": "bad",
+          "identity": "Summoned Ally"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Garis-garis mantra melingkari lilin di lantai.",
+        "action": "“Aku tahu cara memanggil seorang sekutu. Tapi cara ini berbahaya.”",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Lingkaran mantra menyala. Seorang sekutu muncul, tetapi dua rekan kalian tak kembali."
+        }
+      }
+    },
+    {
+      "id": "find-river",
+      "title": "Find the River",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "success": true
+            }
+          ],
+          "cost": {
+            "information": 6
+          },
+          "move": [
+            "15"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sang penyihir mengenal jalan yang menembus hutan.",
+        "action": "Gunakan 6 Information setelah berhasil menyelesaikan aktivitas di pondok.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Kalian menemukan jalan menuju tepian sungai."
+        }
+      }
+    },
+    {
+      "id": "retreat",
+      "title": "Retreat",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "move": [
+            "13"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Jalan kembali menuju sarang laba-laba masih terbuka.",
+        "action": "Kalian meninggalkan pondok.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Kalian kembali ke Lost Woods."
+        }
+      }
+    }
   ]
 }

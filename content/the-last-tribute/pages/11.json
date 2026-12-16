@@ -1,13 +1,176 @@
 {
   "id": "11",
   "title": "Bandit Camp",
-  "kind": "checkpoint",
-  "narrative": "Para penyamun menghalangi jalan. Pemimpin mereka menuntut bayaran jika kalian ingin lewat.",
-  "activities": [],
-  "checkpoint_notes": [
-    "Fight the Bandits: conditional status rewards, random Captive recruit + Good Deed, WIN move River; LOSE terminal",
-    "Pay the Toll: select survivors, 3 Gold each, remove others, MOVE River",
-    "Criminal Alliance: Bad only, 6 Gold + 3 Information, recruit Agility/Melee AND Silence, MOVE River",
-    "Retreat to Gate"
+  "kind": "location",
+  "narrative": "Para penyamun menghalangi jalan di depan bekas tempat singgah pedagang. Pemimpin mereka menuntut bayaran jika kalian ingin lewat.",
+  "activities": [
+    {
+      "id": "fight-bandits",
+      "title": "Fight the Bandits",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "battle": "bandit",
+          "battle_results": {
+            "WIN": {
+              "gain": {
+                "gold": 4
+              },
+              "move": "15",
+              "bonuses": [
+                {
+                  "team": 1,
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "status": "Silenced",
+                  "gain": {
+                    "gold": 6,
+                    "weapon": 1
+                  }
+                },
+                {
+                  "team": 1,
+                  "indices": [
+                    3
+                  ],
+                  "status": "Protected",
+                  "deed": "good",
+                  "recruit": {},
+                  "identity": "Captive"
+                }
+              ]
+            },
+            "LOSE": {
+              "terminal": true
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Salah seorang petarung tampak enggan bertarung.",
+        "action": "“Maju!” bentak pemimpin penyamun. Kalian bersiap menghadapi mereka.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "win": "Para penyamun akhirnya membuka jalan menuju sungai.",
+          "draw": "Kedua pihak mundur sejenak. Jalan masih dihalangi.",
+          "lose": "Rombongan kalian tak sanggup menahan serangan."
+        }
+      }
+    },
+    {
+      "id": "toll",
+      "title": "Pay the Toll",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "sacrifice": {
+            "kind": "toll",
+            "gold_per": 3
+          },
+          "move": [
+            "15"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Para penyamun mengizinkan sebagian rombongan lewat dengan bayaran.",
+        "action": "Tentukan siapa yang akan melanjutkan perjalanan. Setiap orang dikenai 3 Gold.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Para penyamun membuka jalan bagi mereka yang membayar. Sisanya tertinggal."
+        }
+      }
+    },
+    {
+      "id": "criminal-alliance",
+      "title": "Criminal Alliance",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "deed": "bad"
+            },
+            {
+              "not": {
+                "deed": "good"
+              }
+            }
+          ],
+          "cost": {
+            "gold": 6,
+            "information": 3
+          },
+          "recruit": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "role": "Agility"
+                  },
+                  {
+                    "role": "Melee"
+                  }
+                ]
+              },
+              {
+                "skill": "Silence"
+              }
+            ]
+          },
+          "move": [
+            "15"
+          ],
+          "identity": "Bandit"
+        }
+      ],
+      "narrative": {
+        "opportunity": "Pemimpin penyamun memperhatikan kalian dengan saksama.",
+        "action": "“Kami biasa berurusan dengan orang seperti kalian. Mau berunding?”",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Kesepakatan tercapai. Seorang penyamun bergabung dan menunjukkan jalan menuju sungai."
+        }
+      }
+    },
+    {
+      "id": "retreat",
+      "title": "Retreat",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "move": [
+            "10"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Jalan kembali menuju desa masih terbuka.",
+        "action": "Kalian bisa menghindari pertarungan dengan berbalik arah.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Kalian kembali ke gerbang desa."
+        }
+      }
+    }
   ]
 }

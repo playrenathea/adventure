@@ -24,6 +24,10 @@ try {
     assert(await flavor.isVisible());assert((await flavor.innerText()).length>0);
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
   }
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="13";s.status="active";s.inventory.potion=6;s.inventory.information=12;s.pending=null;s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});
+  await act("sleeping-brew");await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
+  await page.reload();await page.getByRole("heading",{name:"Exit the Woods",exact:true}).waitFor({timeout:60000});
+  await page.locator('[data-action="pending-route"][data-value="0"]').click();await confirm();await page.waitForFunction('state().status==="segment_complete" && !busy');
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }

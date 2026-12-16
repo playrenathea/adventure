@@ -1,13 +1,140 @@
 {
   "id": "13",
   "title": "Lost Woods",
-  "kind": "checkpoint",
-  "narrative": "Jaring laba-laba membentang di antara pepohonan.",
-  "activities": [],
-  "checkpoint_notes": [
-    "Fight WIN: 2 Weapon + 6 Info, mandatory Exit; LOSE terminal, DRAW remain",
-    "Escape: remove ceil(half party), lose ceil(half Weapon), +3 Info, Exit",
-    "Sleeping Brew: RUSH 6 Potion, Exit",
-    "Exit: mandatory choice River for 12 Information or Bandit free"
+  "kind": "location",
+  "narrative": "Jaring laba-laba membentang di antara pepohonan. Barang bawaan pengelana terdahulu berserakan di bawahnya. Seekor laba-laba raksasa muncul bersama anak-anaknya dan menghalangi jalan kalian.",
+  "activities": [
+    {
+      "id": "fight-spiders",
+      "title": "Fight the Spiders",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "battle": "woods",
+          "battle_results": {
+            "WIN": {
+              "gain": {
+                "weapon": 2,
+                "information": 6
+              },
+              "followup": [
+                {
+                  "destination": "15",
+                  "cost": {
+                    "information": 12
+                  }
+                },
+                {
+                  "destination": "11",
+                  "cost": {}
+                }
+              ]
+            },
+            "LOSE": {
+              "terminal": true
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Laba-laba raksasa menjaga jalan keluar dari sarangnya.",
+        "action": "Kalian bersiap menghadapi laba-laba.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "win": "Sarang akhirnya terbuka. Di antara barang yang tertinggal, kalian menemukan bekal dan petunjuk.",
+          "draw": "Laba-laba mundur, tetapi jalan keluar masih tertutup.",
+          "lose": "Kalian gagal melewati sarang."
+        }
+      }
+    },
+    {
+      "id": "escape",
+      "title": "Escape",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "size": [
+                ">=",
+                2
+              ]
+            }
+          ],
+          "sacrifice": {
+            "kind": "half",
+            "weapon_half": true
+          },
+          "gain": {
+            "information": 3
+          },
+          "followup": [
+            {
+              "destination": "15",
+              "cost": {
+                "information": 12
+              }
+            },
+            {
+              "destination": "11",
+              "cost": {}
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Jaring mulai menutup jalan. Sebagian rombongan dapat mengalihkan perhatian laba-laba.",
+        "action": "Pilih setengah party untuk ditinggalkan, dibulatkan ke atas. Kalian juga kehilangan setengah Weapon.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Dengan mengorbankan sebagian rombongan dan senjata, kalian berhasil menemukan jalan keluar."
+        }
+      }
+    },
+    {
+      "id": "sleeping-brew",
+      "title": "Sleeping Brew",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "cost": {
+            "potion": 6
+          },
+          "time": 0,
+          "followup": [
+            {
+              "destination": "15",
+              "cost": {
+                "information": 12
+              }
+            },
+            {
+              "destination": "11",
+              "cost": {}
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Ramuan tidur dapat membuat laba-laba terlelap cukup lama untuk dilewati.",
+        "action": "Gunakan 6 Potion agar rombongan dapat melintas tanpa membuang waktu.",
+        "obstacle": {
+          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+        },
+        "outcome": {
+          "default": "Laba-laba mulai terlelap. Kalian menyelinap melewati sarang."
+        }
+      }
+    }
   ]
 }

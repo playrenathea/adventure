@@ -47,18 +47,24 @@ def validate(s):
     req(type(s["revision"])==int and s["revision"]>=0 and type(s["rng"])==int and 0<=s["rng"]<2**32,"Save tidak valid.")
     return s
 def match(c,f):
+    if "all" in f:return all(match(c,x) for x in f["all"])
     if "not" in f:return not match(c,f["not"])
     if "any" in f:return any(match(c,x) for x in f["any"])
     roles={str(r) for r in c.roles}
     types={type(x).__name__.removesuffix("Skill") for x in c.skills}
     return all(k not in f or v for k,v in [("role",f.get("role") in roles),("skill",f.get("skill") in types),("raw_min",c.raw_power>=f.get("raw_min",0)),("limited",bool(roles) and roles<=set(f.get("limited",[])))])
 def cond(s,f):
+    if "deed" in f:return s["deeds"][f["deed"]]
+    if "success" in f:return any(s["visit"]["successes"].values())
     if "size" in f:
         op,n=f["size"];return {"==":operator.eq,"<=":operator.le,">=":operator.ge}[op](len(s["party"]),n)
     if "elapsed" in f:return s["elapsed"]==f["elapsed"]
     if "not" in f:return not cond(s,f["not"])
     return any(match(CAT[i],f) for i in s["party"])
 def label(f):
+    if "deed" in f:return f["deed"].title()+" Deed"
+    if "success" in f:return "Sudah berhasil melakukan aktivitas di sini"
+    if "all" in f:return " dan ".join(label(x) for x in f["all"])
     if "size" in f:return "Party "+str(f["size"][0])+str(f["size"][1])
     if "elapsed" in f:return f"Time terpakai {f['elapsed']}"
     if "not" in f:return "Belum punya "+label(f["not"])
@@ -71,9 +77,20 @@ def label(f):
 def amounts(v):return ", ".join(f"{n} {k.title()}" for k,n in v.items() if n)
 def affordable(s,c):return all(s["inventory"][k]>=v for k,v in c.items())
 def eligible(s,f):return [i for i in s["pool"] if match(CAT[i],f)]
-def options(s,v):
+def options(s,v,aid=None):
     condition_checks=[{"condition":label(f),"met":cond(s,f),"failure":("Party sudah memiliki "+label(f["not"])) if "not" in f else ("Syarat belum terpenuhi: "+label(f))} for f in v.get("when",[])]
     reason=[c["failure"] for c in condition_checks if not c["met"]]
+    if v.get("once") and s["visit"]["attempts"].get(aid,0):reason.append("Hanya 1 kali per kunjungan.")
+    sacrifice=v.get("sacrifice")
+    selection=None
+    if sacrifice:
+        n=len(s["party"]);kind=sacrifice["kind"]
+        if kind=="toll":
+            selection={"kind":kind,"min":1,"max":min(n,s["inventory"]["gold"]//sacrifice["gold_per"]),"gold_per":sacrifice["gold_per"]}
+        else:
+            count=(n+1)//2 if kind=="half" else sacrifice["count"]
+            selection={"kind":kind,"min":count,"max":count,"weapon_loss":(s["inventory"]["weapon"]+1)//2 if sacrifice.get("weapon_half") else 0}
+        if selection["max"]<selection["min"] or selection["min"]>n:reason.append("Party atau Gold tidak cukup.")
     if not affordable(s,v.get("cost",{})):reason.append("Butuh "+amounts(v["cost"]))
     gain=dict(v.get("gain",{})); bonus=[]; qualified=0
     for b in v.get("bonuses",[]):
@@ -95,7 +112,7 @@ def options(s,v):
     t=v.get("time",1)
     can_rush=t=="move" and not s["visit"]["attempts"] and s["inventory"]["information"]>=1
     if t=="move":t=0 if s["visit"]["attempts"] else 1
-    return {"available":not reason,"reasons":reason,"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
+    return {"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
 def activities(s):
     if s["status"]!="active" or s["pending"]:return []
     if s["debug"]:return [{"id":"debug-fight","title":"Debug battle","flavor":"Fixture terpisah, bukan perjalanan normal.","variants":[dict(label="",battle=s["debug"])]}]
@@ -104,10 +121,12 @@ def get_activity(s,aid):
     a=next((a for a in activities(s) if a["id"]==aid),None);req(a is not None,"Aktivitas tidak tersedia.");return a
 def screen(s):
     validate(s)
+    if s["status"]=="checkpoint" and s["location"] in ("11","12","13","14"):
+        s=copy.deepcopy(s);s["status"]="active"
     name,story,_=LOC[s["location"]]
     out=[]
     for a in activities(s):
-        out.append({**a,"variants":[options(s,v) for v in a["variants"]]})
+        out.append({**a,"variants":[options(s,v,a["id"]) for v in a["variants"]]})
     return {"state":s,"location":name,"story":story,"activities":out,"locations":{k:v[0] for k,v in LOC.items()}}
 def take(s,cost):
     req(affordable(s,cost),"Resource tidak cukup.")
@@ -117,6 +136,13 @@ def add(s,gain):
 def recruit(s,ids):
     req(len(set(ids))==len(ids) and set(ids)<=set(s["pool"]),"Recruit tidak valid.")
     for i in ids:s["pool"].remove(i);s["party"].append(i)
+def remove_cards(s,ids):
+    req(len(ids)==len(set(ids)) and set(ids)<=set(s["party"]),"Pilihan kartu tidak valid.")
+    for i in ids:s["party"].remove(i);s["removed"].append(i)
+def route_pending(s,routes,title):
+    choices=[r for r in routes if affordable(s,r.get("cost",{}))]
+    req(choices,"Tidak ada rute lanjutan.")
+    s["pending"]={"kind":"route","title":title,"choices":choices,"count":1}
 def random_recruit(s,ids,n):
     ids=list(ids);picked=[]
     for _ in range(n):picked.append(ids.pop(rng(s,len(ids))))
@@ -124,7 +150,7 @@ def random_recruit(s,ids,n):
 def move(s,d):
     req(d in LOC,"Destinasi tidak valid.");s["location"]=d;s["visit"]={"attempts":{},"successes":{}}
     if d=="15":s["status"]="segment_complete"
-    elif d in ("11","12","13","14"):s["status"]="checkpoint"
+    else:s["status"]="active"
 def allowed(s):
     g,b=s["deeds"]["good"],s["deeds"]["bad"]
     return ["Protect"] if g and not b else ["Silence"] if b and not g else ["Protect","Silence"]
@@ -132,7 +158,7 @@ def formation(s,kind,deploy):
     req(1<=len(deploy)<=3 and len(set(deploy))==len(deploy) and set(deploy)<=set(s["party"]),"DEPLOY 1–3 kartu unik.")
     p=[CAT[i] for i in deploy];en=enemy_for(kind,[CAT[i] for i in s["party"]],p);return p,en
 def inspect(s,aid,index,deploy=None):
-    a=get_activity(s,aid);v=a["variants"][index];o=options(s,v);req(o["available"] and o["battle"],"Battle tidak tersedia.")
+    a=get_activity(s,aid);v=a["variants"][index];o=options(s,v,aid);req(o["available"] and o["battle"],"Battle tidak tersedia.")
     kind=o["battle"];en=ROSTERS[kind]
     if not deploy:return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":[]}
     p,en=formation(s,kind,deploy)
@@ -144,7 +170,7 @@ def inspect(s,aid,index,deploy=None):
 def commit(s,aid,index,inputs,revision):
     validate(s);req(revision==s["revision"] and s["status"]=="active" and not s["pending"],"State sudah berubah.")
     a=get_activity(s,aid);req(type(index)==int and 0<=index<len(a["variants"]),"Opsi tidak valid.")
-    v=a["variants"][index];o=options(s,v);req(o["available"],"; ".join(o["reasons"]))
+    v=a["variants"][index];o=options(s,v,aid);req(o["available"],"; ".join(o["reasons"]))
     out=copy.deepcopy(s);cost=dict(o["cost"]);gain=dict(o["gain"]);t=o["time"]
     if inputs.get("rush"):
         req(o["can_rush"],"RUSH tidak tersedia.");t=0;cost["information"]=cost.get("information",0)+1
@@ -156,6 +182,13 @@ def commit(s,aid,index,inputs,revision):
     if o["repeat"]:
         count=inputs.get("count");req(type(count)==int and 1<=count<=o["nmax"],"Jumlah tidak valid.")
         for k,n in o["repeat"]["cost"].items():cost[k]=cost.get(k,0)+count*n
+    selection=o.get("selection");removed=[];weapon_loss=0
+    if selection:
+        selected=inputs.get("selection",[])
+        req(len(selected)==len(set(selected)) and set(selected)<=set(s["party"]) and selection["min"]<=len(selected)<=selection["max"],"Pilih jumlah kartu yang benar.")
+        if selection["kind"]=="toll":
+            cost["gold"]=cost.get("gold",0)+len(selected)*selection["gold_per"];removed=[i for i in s["party"] if i not in selected]
+        else:removed=selected;weapon_loss=selection.get("weapon_loss",0)
     destination=inputs.get("destination")
     if o["move"] and not o["battle"]:req(destination in o["move"],"Pilih destinasi valid.")
     chosen=inputs.get("recruit",[])
@@ -183,6 +216,8 @@ def commit(s,aid,index,inputs,revision):
     if out["elapsed"]>=15:
         out["status"]="game_over";out["last"]={"title":"Waktu habis","messages":["Kalian terlambat mencapai tujuan."],"time":t};return validate(out)
     take(out,cost);add(out,gain)
+    if removed:remove_cards(out,removed);out["last"]["removed"]=removed
+    if weapon_loss:out["inventory"]["weapon"]-=weapon_loss;out["last"]["weapon_loss"]=weapon_loss
     out["visit"]["attempts"][aid]=out["visit"]["attempts"].get(aid,0)+1
     success=True
     if exchange:
@@ -194,11 +229,14 @@ def commit(s,aid,index,inputs,revision):
         if not o["random"]:recruit(out,picked)
         out["last"]["recruited"]=picked
         labels={"chief":"Village Chief","calling":"Temple Resident","hire":"Adventurer","catch":"Thief","lead":"Apothecary","beyond":"Farmer","hunt":"Hunter","more":"Instructor","fellow":"Traveller","guardian":"Guardian"}
-        out.setdefault("identities",{}).update({i:labels.get(aid,"Companion") for i in picked})
+        out.setdefault("identities",{}).update({i:v.get("identity",labels.get(aid,"Companion")) for i in picked})
     if o["repeat"] and o["repeat"]["kind"]=="dice":
         rolls=[rng(out,6)+1 for _ in range(count)];r=o["repeat"];n=min(sum(rolls),r["cap"]);add(out,{r["reward"]:n});out["last"]["rolls"]=rolls;out["last"]["gain"][r["reward"]]=n
     if o["dice_route"]:
-        roll=rng(out,6)+1;out["last"]["rolls"]=[roll];destination=next(k for k,nums in o["dice_route"].items() if roll in nums)
+        rolls=[rng(out,6)+1 for _ in range(count if o["dice_choice"] else 1)];out["last"]["rolls"]=rolls
+        routes=list(dict.fromkeys(next(k for k,nums in o["dice_route"].items() if roll in nums) for roll in rolls))
+        if o["dice_choice"]:route_pending(out,[{"destination":k,"cost":{}} for k in routes]+[{"destination":None,"cost":{}}],"Pilih hasil dadu")
+        else:destination=routes[0]
     if o["battle"]:
         arena,totals=battle(p,en,out["inventory"]["weapon"],[(k,tuple(pos)) for k,pos in pot]);result=detail(arena,totals);out["last"]["battle"]=result
         success=result["outcome"]=="WIN"
@@ -209,13 +247,39 @@ def commit(s,aid,index,inputs,revision):
             if success:
                 ids=eligible(out,TRAINING);n=min(max(0,6-len(out["party"])),len(ids))
                 if n:out["pending"]={"kind":"recruit","choices":ids,"count":n,"destination":destination};destination=None
+        rule=(o.get("battle_results") or {}).get(result["outcome"],{})
+        if rule.get("terminal"):out["status"]="game_over"
+        def reward(g):
+            add(out,g)
+            for k,n in g.items():out["last"]["gain"][k]=out["last"]["gain"].get(k,0)+n
+        reward(rule.get("gain",{}))
+        if rule.get("move"):destination=rule["move"]
+        if rule.get("followup"):route_pending(out,rule["followup"],"Exit the Woods")
+        for bonus in rule.get("bonuses",[]):
+            team=result["teams"][bonus["team"]];indices=bonus.get("indices",list(range(len(team))))
+            if not all(team[i]["status"].lower()==bonus["status"].lower() for i in indices):continue
+            reward(bonus.get("gain",{}))
+            if bonus.get("deed"):out["deeds"][bonus["deed"]]=True;out["last"]["deed"]=bonus["deed"]
+            if "recruit" in bonus:
+                choices=eligible(out,bonus["recruit"])
+                if choices:out["pending"]={"kind":"recruit","choices":choices,"count":1,"destination":destination,"identity":bonus.get("identity","Companion")};destination=None
+    if o.get("followup"):route_pending(out,o["followup"],"Exit the Woods")
     if success:out["visit"]["successes"][aid]=out["visit"]["successes"].get(aid,0)+1
     if destination:move(out,destination)
     return validate(out)
 def continuation(s,ids,revision):
     validate(s);req(s["status"]=="active" and revision==s["revision"] and s["pending"],"Tidak ada pilihan lanjutan.")
-    p=s["pending"];req(len(ids)==p["count"] and len(set(ids))==len(ids) and set(ids)<=set(p["choices"]),"Pilih jumlah kartu yang benar.")
-    out=copy.deepcopy(s);out["revision"]+=1;recruit(out,ids);out["pending"]=None;out["last"]["recruited"]=ids;out.setdefault("identities",{}).update({i:"Trainee" for i in ids});move(out,p["destination"]);return validate(out)
+    p=s["pending"]
+    if p["kind"]=="route":
+        req(len(ids)==1 and type(ids[0])==int and 0<=ids[0]<len(p["choices"]),"Pilih rute yang tersedia.")
+        route=p["choices"][ids[0]];out=copy.deepcopy(s);out["revision"]+=1;out["pending"]=None;take(out,route.get("cost",{}))
+        for k,n in route.get("cost",{}).items():out["last"]["cost"][k]=out["last"]["cost"].get(k,0)+n
+        if route["destination"]:move(out,route["destination"])
+        return validate(out)
+    req(len(ids)==p["count"] and len(set(ids))==len(ids) and set(ids)<=set(p["choices"]),"Pilih jumlah kartu yang benar.")
+    out=copy.deepcopy(s);out["revision"]+=1;recruit(out,ids);out["pending"]=None;out["last"]["recruited"]=ids;out.setdefault("identities",{}).update({i:p.get("identity","Trainee") for i in ids});
+    if p["destination"]:move(out,p["destination"])
+    return validate(out)
 def dispatch(payload):
     p=json.loads(payload);cmd=p["cmd"];s=p.get("state")
     if cmd=="catalog":return json.dumps(catalog())
