@@ -34,13 +34,14 @@ try {
   await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Temple",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
-  await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');
+  await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),1);
   await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
   for(const aid of ["catch","pickpocket","trade","move"]){
     const flavor=page.locator('[data-action="activity"][data-value="'+aid+'"] .flavor');
     assert(await flavor.isVisible());assert((await flavor.innerText()).length>0);
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
   }
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="12";s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});await act("left-path");assert.doesNotMatch(await page.locator("#sheet").innerText(),/Lost Woods/);await page.locator('#sheet [data-action="close"]').click();
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="13";s.status="active";s.inventory.potion=6;s.inventory.information=12;s.pending=null;s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});
   assert.match(await page.locator(".journey-label").innerText(),/Page 13\/30.*Forest/);
   await act("sleeping-brew");assert.match(await page.locator("#consequence-preview").innerText(),/6 → 0/);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
