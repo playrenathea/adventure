@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.8.0 — Story & Resource Experience, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.8.1 — Immersive Story, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -41,3 +41,6 @@ Party HUD displays the current count only; fractions remain in onboarding and Pa
 
 ## v0.8.0 — Story & Resource Experience
 Two primary tabs, Story and Resources, preserve scroll and state. Journal retains journey tracker. Compact Time text and muted zero resources. Available activities (Move On last) precede unavailable activities. Semantic SVG overview groups challenge, reward, conditional, cost and terminal risk; details retain full numeric rules. Existing icons unchanged; new angel/devil/skull-and-crossbones, dice, recruit and travel icons follow the original registry. No engine or location-data change.
+
+## v0.8.1 — Immersive Story
+Approved refinement: header shows title, Time and session menu only (Journal via menu). Resources retains inventory, Party and Deeds and a detail sheet. Available activity cues use one flat deduplicated set of outcome/event icons; no cost-only icons, markers or groups. Locked activities retain title, narrative, lock and inspectable requirements; a single horizontal divider separates them, no internal or vertical dividers. Activity sheets show relevant current resources, including locked/optional costs and battle resources. No rules, narrative, save or engine changes.
