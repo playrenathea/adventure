@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.7.0 — Onboarding & Party Experience, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.7.1 — HUD & Activity Hierarchy, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -35,3 +35,6 @@ Indonesian village labels, directed routes, per-adventure activity limits derive
 
 ## Onboarding & Party Experience v0.7.0
 Progressive prologue, nine-Class shuffle and composition preview, deterministic starting Party reveal and reload-safe draft; then enter Hall at Time 0. Party uses the existing dialog, with current cards, expandable composition statistics, recruitment candidates, removed cards and Deeds. Global session menu exposes restart with confirmation. Existing saves and gameplay rules are unchanged. Manual selection and debug battles remain in advanced setup.
+
+## v0.7.1 — HUD & Activity Hierarchy
+Party HUD displays the current count only; fractions remain in onboarding and Party detail. Activity titles omit tracker fractions and performed marks. Remaining opportunities are shown in activity detail; exhausted activities retain their locked state and narrative. No game-rule changes.

@@ -54,6 +54,9 @@ try {
   // Party is a read-only sheet over either Adventure or Journal.
   const beforeNav=await page.evaluate(()=>JSON.stringify(state()));
   const scrollBefore=await page.evaluate(()=>window.scrollY);
+  assert.equal((await page.locator("#party-open b").innerText()).trim(),"3");
+  assert.equal(await page.locator('.activity-row h3 [aria-label="Jatah aktivitas"]').count(),0);
+  assert.equal(await page.locator(".activity-row .activity-memory").count(),0);
   await page.locator("#party-open").click();
   assert.match(await page.locator("#sheet-title").innerText(),/Party · 3\/9/);
   assert.equal(await page.locator("#sheet .party-cards .card").count(),3);
@@ -104,7 +107,7 @@ try {
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Kuil",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
   await page.locator("#journal-open").click();await page.locator(".logbook-prose").waitFor();assert.match(await page.locator(".logbook-prose").innerText(),/naga/);assert.match(await page.locator(".logbook-prose").innerText(),/penghuni kuil \(Witch\)/i);await page.locator('[data-action="journal-mode"][data-value="history"]').click();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Witch/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);assert(await page.locator("#adventure-floating").isVisible());await page.locator("#adventure-floating").click();assert.equal(await page.locator("#adventure-floating").isVisible(),false);assert(await page.locator('[data-value="calling"]').isVisible());
-  await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),1);
+  await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);
   await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
   for(const aid of ["catch","pickpocket","trade","move"]){
     const flavor=page.locator('[data-action="activity"][data-value="'+aid+'"] .flavor');
@@ -137,10 +140,13 @@ try {
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
-  await act("welcome");await confirm();await page.waitForFunction('state().inventory.gold===2 && !busy');
+  await act("welcome");
+  assert.match(await page.locator("#sheet").innerText(),/Sisa kesempatan: 1/);
+  await confirm();await page.waitForFunction('state().inventory.gold===2 && !busy');
   await confirm();
-  assert.match(await page.locator('[data-value="welcome"]').innerText(),/1\/1/);
-  await act("welcome");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
+  assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Jamuan Selamat Datang");
+  assert.match(await page.locator('[data-value="welcome"] .time').innerText(),/Terkunci/);
+  await act("welcome");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
   await act("move");await choose("05");await confirm();await page.waitForFunction('state().location==="05" && !busy');
   await act("brew");await page.locator("#optional-choice").selectOption("free");
   assert.match(await page.locator("#consequence-preview").innerText(),/1 → 2/);
@@ -152,7 +158,9 @@ try {
   await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
   assert.match(await page.locator('[data-value="pickpocket"]').innerText(),/Percobaan 1: aman 2–6/);
   await act("move");await choose("03");await confirm();await page.waitForFunction('state().location==="03" && !busy');
-  assert.match(await page.locator('[data-value="welcome"]').innerText(),/1\/1/);
+  assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Jamuan Selamat Datang");
+  assert.match(await page.locator('[data-value="welcome"] .time').innerText(),/Terkunci/);
+  await act("welcome");assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }
