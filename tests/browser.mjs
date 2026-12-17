@@ -174,7 +174,7 @@ try {
   await page.reload();await page.getByRole("heading",{name:"Rumah Tabib",exact:true}).waitFor({timeout:60000});
   assert(await page.evaluate('state().inventory.information===1'));
   await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
-  assert.equal(await page.locator('[data-value="pickpocket"] [data-icon="dice"]').count(),1);await act("pickpocket");assert.match(await page.locator("#sheet").innerText(),/Percobaan 1: aman 2–6/);await page.locator('#sheet [data-action="close"]').click();
+  const pickpocket=page.locator('[data-value="pickpocket"]');const pickpocketAvailable=await page.evaluate(()=>data.activities.find(a=>a.id==="pickpocket").variants.some(v=>v.available));assert.equal(await pickpocket.locator('[data-icon="dice"]').count(),pickpocketAvailable?1:0);assert.equal(await pickpocket.evaluate(el=>el.classList.contains("locked")),!pickpocketAvailable);await act("pickpocket");assert.match(await page.locator("#sheet").innerText(),/Percobaan 1: aman 2–6/);await page.locator('#sheet [data-action="close"]').click();
   await act("move");await choose("03");await confirm();await page.waitForFunction('state().location==="03" && !busy');
   assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Jamuan Selamat Datang");
   assert.equal(await page.locator('[data-value="welcome"] .time').getAttribute("aria-label"),"Terkunci");assert.equal(await page.locator('.unavailable-activities [data-value="welcome"]').count(),1);
