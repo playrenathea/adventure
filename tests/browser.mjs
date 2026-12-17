@@ -94,6 +94,25 @@ try {
   await confirm();await page.locator("#sheet").waitFor({state:"hidden"});
   await page.locator("#journal-open").click();await page.locator(".logbook-prose").waitFor();assert.match(await page.locator(".logbook-prose").innerText(),/mencapai sungai/);await page.locator('[data-action="journal-mode"][data-value="history"]').click();assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Lost Woods → River/);await page.locator("#journal-back").click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  // New village interactions in actual Pyodide and browser UI.
+  await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
+  await act("welcome");await confirm();await page.waitForFunction('state().inventory.gold===2 && !busy');
+  await confirm();
+  assert.match(await page.locator('[data-value="welcome"]').innerText(),/1\/1/);
+  await act("welcome");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
+  await act("move");await choose("05");await confirm();await page.waitForFunction('state().location==="05" && !busy');
+  await act("brew");await page.locator("#optional-choice").selectOption("free");
+  assert.match(await page.locator("#consequence-preview").innerText(),/1 → 2/);
+  await confirm();await page.waitForFunction('state().inventory.information===2 && !busy');await confirm();
+  await act("brew");await page.locator("#optional-choice").selectOption("paid");
+  await confirm();await page.waitForFunction('state().inventory.information===1 && !busy');await confirm();
+  await page.reload();await page.getByRole("heading",{name:"Rumah Tabib",exact:true}).waitFor({timeout:60000});
+  assert(await page.evaluate('state().inventory.information===1'));
+  await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
+  assert.match(await page.locator('[data-value="pickpocket"]').innerText(),/Percobaan 1: aman 2–6/);
+  await act("move");await choose("03");await confirm();await page.waitForFunction('state().location==="03" && !busy');
+  assert.match(await page.locator('[data-value="welcome"]').innerText(),/1\/1/);
+  assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");

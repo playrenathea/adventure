@@ -167,6 +167,7 @@ function eventProse(e){
  if(e.kind==="route")return e.origin===e.destination?"Kalian memilih tetap di tempat.":"Kalian melanjutkan perjalanan ke "+name(e.destination)+".";
  if(e.kind==="recruit")return "Rekan yang dipilih bergabung dengan rombongan.";
  const n=narr(e.activity_id,e.origin)?.outcome;
+ if(e.caught)return n?.caught||"Kalian tertangkap mencuri.";
  if(e.activity_id==="escort")return n?.[e.destination==="15"?"river":"bandit"]||"";
  if(e.activity_id==="move")return "Kalian meninggalkan "+name(e.origin)+" menuju "+name(e.destination)+".";
  if(e.pending&&e.activity_id==="unmarked-trail")return "Kalian menemukan beberapa petunjuk jalan.";
