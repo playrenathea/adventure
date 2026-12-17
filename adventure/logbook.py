@@ -37,6 +37,7 @@ def event_text(e,identities,names):
     aid=e.get("activity_id");kind=e["kind"];origin=e["origin"];dest=e["destination"];delta=e.get("delta",{})
     recruited=[member(i,identities,names) for i in e.get("recruited",[])]
     removed=[member(i,identities,names) for i in e.get("removed",[])]
+    if e.get("caught"):return "Kami tertangkap mencuri. Perjalanan kami berakhir di sini."
     if kind=="timeout":return "Waktu kami telah habis. Sang naga kembali menuju desa."
     if kind=="route":return "Kami memilih tetap di tempat." if origin==dest else "Kami melanjutkan perjalanan menuju "+label(dest)+"."
     if kind=="recruit":return sentence(join(recruited)+" bergabung dengan kami") if recruited else "Pilihan perekrutan selesai."

@@ -1,0 +1,4 @@
+# Village redesign v0.6.0
+Design decisions: 17 Dec 2026, RNI-78 (https://app.notion.com/p/432151b5e51a817b837df5a199798be0).
+Stable internal IDs 03 Tavern/Kedai, 04 Marketplace/Pasar retained for saves and references. Normal forest exits use 12 Crossroads. Paid hire max 2 uses (3 recruits per use), help-hunter max 1 adopted from plan recommendations. Time rules otherwise unchanged.
+Activity limits use committed Memory and current visit counts; no fabricated earlier history for partial legacy saves. Known theft events count toward the shared challenge; each committed theft rolls d6, success strictly above attempt index, failure terminal without reward/deed. Optional choices are exclusive, paid costs use pre-action balance. Opportunity state authored only where useful. Existing forest content unchanged.
