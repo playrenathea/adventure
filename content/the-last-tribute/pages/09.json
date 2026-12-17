@@ -1,12 +1,12 @@
 {
   "id": "09",
-  "title": "Training Grounds",
+  "title": "Lapangan Latihan",
   "kind": "location",
   "narrative": "Para penjaga dan warga belajar menggunakan senjata. Beberapa petarung menghentikan latihan ketika melihat rombongan kalian.",
   "activities": [
     {
       "id": "more",
-      "title": "One More Adventure",
+      "title": "Satu Petualangan Lagi",
       "flavor": "",
       "variants": [
         {
@@ -22,25 +22,28 @@
           },
           "cost": {
             "information": 1
-          }
+          },
+          "limit": 2
         }
       ],
       "narrative": {
-        "opportunity": "Seorang instruktur tua memperhatikan latihan para muridnya. Ia bertanya tentang perjalanan kalian.",
-        "action": "“Sudah lama aku hanya melatih orang lain. Rasanya aku masih sanggup ikut satu petualangan lagi.”",
+        "opportunity": "Seorang veteran memperhatikan latihan para petarung. Mendengar tujuan kalian, ia menghampiri dengan penuh minat.",
+        "action": "“Sudah lama aku hanya melatih orang lain. Aku ingin ikut satu petualangan lagi.”",
         "obstacle": {
           "default": "“Lagi! Jangan beri lawan kesempatan membaca gerakanmu!” serunya kepada seorang murid.",
           "insufficient_resources": "“Lagi! Jangan beri lawan kesempatan membaca gerakanmu!” serunya kepada seorang murid.",
           "no_candidate": "“Lagi! Jangan beri lawan kesempatan membaca gerakanmu!” serunya kepada seorang murid."
         },
         "outcome": {
-          "default": "Sang instruktur kembali mengenakan perlengkapan perjalanannya dan bergabung dengan kalian."
-        }
+          "default": "Seorang petarung mengenakan perlengkapan perjalanannya dan bergabung dengan kalian."
+        },
+        "opportunity_revisited": "Petarung lain mendengar rekannya akan ikut menghadapi naga. Ia pun tertarik bergabung.",
+        "opportunity_exhausted": "Para petarung yang tersisa memilih tinggal untuk menjaga desa."
       }
     },
     {
       "id": "duel",
-      "title": "Friendly Duel",
+      "title": "Latih Tanding",
       "flavor": "Sang instruktur mengajak kalian bertanding.",
       "variants": [
         {
@@ -48,39 +51,43 @@
           "label": "",
           "when": [
             {
-              "elapsed": 4
+              "elapsed": [
+                "<=",
+                4
+              ]
             }
           ],
           "battle": "training",
-          "move": [
-            "10"
-          ]
+          "limit": 1
         }
       ],
       "narrative": {
         "opportunity": "Bunyi senjata latihan beradu di lapangan. Beberapa petarung berhenti untuk memperhatikan kedatangan kalian.",
-        "action": "“Sebelum berangkat, bagaimana kalau kita bertanding?”",
+        "action": "“Bagaimana kalau kita bertanding? Mari kita lihat kesiapan kalian.”",
         "obstacle": {
           "default": "“Kuda-kudamu masih terlalu lebar!” seru seorang instruktur dari tepi lapangan."
         },
         "outcome": {
           "win": "Para petarung mengakui kemampuan kalian setelah tanding berakhir.",
           "draw": "Kedua pihak mengakhiri tanding tanpa pemenang. Kalian saling memberi hormat.",
-          "lose": "Para petarung membantu kalian bangkit dan berbagi bekal serta nasihat sebelum keberangkatan.",
-          "recruitment_complete": "Petarung yang menerima ajakan kalian bersiap untuk berangkat bersama."
-        }
+          "lose": "Para petarung membantu kalian bangkit dan berbagi bekal serta nasihat.",
+          "recruitment_complete": "Petarung yang menerima ajakan kalian kini siap mengikuti rombongan."
+        },
+        "opportunity_exhausted": "Para petarung kembali melatih warga setelah pertandingan kalian."
       }
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
           "id": "v1",
           "label": "Berangkat",
           "move": [
+            "03",
             "06",
+            "08",
             "10"
           ],
           "time": "move"

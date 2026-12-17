@@ -1,12 +1,12 @@
 {
   "id": "04",
-  "title": "Marketplace",
+  "title": "Pasar",
   "kind": "location",
   "narrative": "Pasar dipenuhi keranjang hasil panen dan suara tawar-menawar. Orang yang lengah mudah kehilangan barang bawaan.",
   "activities": [
     {
       "id": "catch",
-      "title": "Catch the Thief",
+      "title": "Menangkap Pencuri",
       "flavor": "",
       "variants": [
         {
@@ -35,7 +35,8 @@
             {
               "skill": "Protect"
             }
-          ]
+          ],
+          "limit": 2
         }
       ],
       "narrative": {
@@ -47,12 +48,14 @@
         },
         "outcome": {
           "default": "Pencuri itu menerima tawaran kalian. Untuk kali ini, keahliannya akan digunakan dalam perjalanan bersama."
-        }
+        },
+        "opportunity_revisited": "Seorang pedagang berseru ketika pencuri lain menyusup di antara kerumunan.",
+        "opportunity_exhausted": "Para pedagang kini dapat berniaga dengan lebih tenang. Tak terlihat lagi pencuri berkeliaran."
       }
     },
     {
       "id": "pickpocket",
-      "title": "Pickpocket",
+      "title": "Mencopet",
       "flavor": "",
       "variants": [
         {
@@ -75,7 +78,8 @@
           "gain": {
             "gold": 5
           },
-          "deed": "bad"
+          "deed": "bad",
+          "crime": true
         }
       ],
       "narrative": {
@@ -85,13 +89,15 @@
           "default": "Para pedagang sesekali meraba kantong dan memeriksa barang bawaan mereka."
         },
         "outcome": {
-          "default": "Kalian menjauh dari kerumunan dengan kantong yang lebih berat, tanpa sepengetahuan pemilik uang itu."
-        }
+          "default": "Kalian menjauh dari kerumunan dengan kantong yang lebih berat, tanpa sepengetahuan pemilik uang itu.",
+          "caught": "Teriakan pencuri terdengar. Para penjaga segera mengepung kalian."
+        },
+        "opportunity_crime": "Para pedagang mulai lebih waspada. Tangan-tangan yang mencurigakan tidak mudah luput dari perhatian."
       }
     },
     {
       "id": "trade",
-      "title": "Trade",
+      "title": "Jual Beli",
       "flavor": "",
       "variants": [
         {
@@ -154,7 +160,7 @@
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -165,6 +171,7 @@
             "03",
             "05",
             "06",
+            "07",
             "10"
           ],
           "time": "move"

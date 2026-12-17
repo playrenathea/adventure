@@ -27,6 +27,11 @@ class LogbookTest(unittest.TestCase):
     def test_training_loss(self):
         a=event(1,aid="duel",origin="09",dest="10",battle={"outcome":"LOSE","totals":[1,9]})
         self.assertNotIn("berakhir di",event_text(a,{},{}))
+    def test_caught(self):
+        a=event(1,aid="pickpocket",origin="04",dest="04",status="game_over",caught=True,rolls=[1])
+        text=event_text(a,{},{})
+        self.assertIn("tertangkap",text)
+        self.assertNotIn("kantong",text)
     def test_toll_without_loss(self):
         a=event(1,aid="toll",origin="11",dest="15")
         self.assertNotIn("meninggalkan",event_text(a,{},{}))
@@ -34,4 +39,4 @@ class LogbookTest(unittest.TestCase):
     def test_route_chain(self):
         es=[event(1,origin="01",dest="02"),event(2,origin="02",dest="05")]
         blocks=compose({"events":es,"start":{"location":"01"}},{},{})
-        self.assertEqual(len(blocks),1);self.assertIn("melalui Temple",blocks[0]["text"])
+        self.assertEqual(len(blocks),1);self.assertIn("melalui Kuil",blocks[0]["text"])

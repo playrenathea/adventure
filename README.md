@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.5.4 — Gameplay Clarity, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.6.0 — Village Redesign, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -29,3 +29,6 @@ Logbook is a read-only deterministic projection of committed Memory. It runs loc
 
 ## Gameplay communication
 Actual results and potential conditions share a decision renderer. Requirements, optional costs, candidate filters, outcome risks and follow-up costs are distinguished; no mechanic changes intended. See docs/gameplay-communication.md.
+
+## Village Redesign v0.6.0
+Indonesian village labels, directed routes, per-adventure activity limits derived from committed Memory, shared escalating theft challenge, optional resource exchanges, and opportunity states. Old saves retain known recorded events; unknown prior actions are not reconstructed. Forest destinations and combat rules outside the village remain unchanged. See `docs/village-redesign-v060.md`.

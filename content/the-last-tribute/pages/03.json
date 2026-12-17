@@ -1,12 +1,39 @@
 {
   "id": "03",
-  "title": "Tavern",
+  "title": "Kedai",
   "kind": "location",
   "narrative": "Kedai menjadi tempat pedagang, pengelana, dan petualang berkumpul. Mereka membicarakan perampok dan perjalanan yang semakin sulit melalui hutan.",
   "activities": [
     {
+      "id": "welcome",
+      "title": "Jamuan Selamat Datang",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "gain": {
+            "gold": 2,
+            "information": 1
+          },
+          "limit": 1
+        }
+      ],
+      "narrative": {
+        "opportunity": "Pemilik kedai mendengar rencana kalian menghadapi naga.",
+        "action": "“Minuman pertama gratis. Ini sedikit bekal untuk perjalanan kalian. Ada pula kabar dari hutan yang perlu kalian dengar.”",
+        "obstacle": {
+          "default": "Pemilik kedai kembali melayani para pengunjung."
+        },
+        "outcome": {
+          "default": "Kalian menerima sedikit emas dan kabar tentang perjalanan menuju hutan."
+        },
+        "opportunity_exhausted": "Pemilik kedai menyapa kalian kembali. Ia sudah menyisihkan bekal untuk perjalanan kalian."
+      }
+    },
+    {
       "id": "hire",
-      "title": "Hire Adventurers",
+      "title": "Menyewa Petualang",
       "flavor": "",
       "variants": [
         {
@@ -20,7 +47,8 @@
             "kind": "hire"
           },
           "recruit": {},
-          "random": true
+          "random": true,
+          "limit": 2
         }
       ],
       "narrative": {
@@ -33,12 +61,14 @@
         },
         "outcome": {
           "default": "Kesepakatan tercapai. Para petualang yang menerima tawaran bersiap mengikuti kalian."
-        }
+        },
+        "opportunity_revisited": "Petualang lain di dekat perapian mendengar tawaran kalian.",
+        "opportunity_exhausted": "Para petualang yang tersisa telah memiliki urusan sendiri."
       }
     },
     {
       "id": "gamble",
-      "title": "Gamble",
+      "title": "Berjudi",
       "flavor": "",
       "variants": [
         {
@@ -67,7 +97,7 @@
     },
     {
       "id": "drink",
-      "title": "Buy a Drink",
+      "title": "Mentraktir Minum",
       "flavor": "",
       "variants": [
         {
@@ -96,7 +126,7 @@
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -106,6 +136,8 @@
             "01",
             "04",
             "05",
+            "06",
+            "09",
             "10"
           ],
           "time": "move"

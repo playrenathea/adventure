@@ -1,12 +1,12 @@
 {
   "id": "02",
-  "title": "Temple",
+  "title": "Kuil",
   "kind": "location",
-  "narrative": "Seorang perempuan tua menyambut kalian di kuil. Ia merawat orang sakit dan menyediakan makanan bagi warga. Di dalam tersimpan kitab dan catatan para peziarah.",
+  "narrative": "Seorang penjaga kuil menyambut kalian di kuil. Ia merawat orang sakit dan menyediakan makanan bagi warga. Di dalam tersimpan kitab dan catatan para peziarah.",
   "activities": [
     {
       "id": "calling",
-      "title": "A Calling",
+      "title": "Panggilan Hati",
       "flavor": "Seorang penghuni kuil menawarkan diri.",
       "variants": [
         {
@@ -21,7 +21,8 @@
                 "role": "Magic"
               }
             }
-          ]
+          ],
+          "limit": 2
         },
         {
           "id": "v2",
@@ -35,7 +36,8 @@
                 "role": "Support"
               }
             }
-          ]
+          ],
+          "limit": 2
         }
       ],
       "narrative": {
@@ -48,12 +50,14 @@
         },
         "outcome": {
           "default": "Penghuni kuil itu bangkit dari altar dan bergabung dengan rombongan."
-        }
+        },
+        "opportunity_revisited": "Seorang penghuni kuil lain mendengar keberangkatan rekannya dan mempertimbangkan untuk ikut.",
+        "opportunity_exhausted": "Para penghuni kuil yang tersisa memilih tinggal untuk merawat warga."
       }
     },
     {
       "id": "study",
-      "title": "Study the Scriptures",
+      "title": "Mempelajari Kitab",
       "flavor": "",
       "variants": [
         {
@@ -67,13 +71,20 @@
               "when": [
                 {
                   "role": "Magic"
-                },
+                }
+              ],
+              "gain": {
+                "information": 1
+              }
+            },
+            {
+              "when": [
                 {
                   "role": "Support"
                 }
               ],
               "gain": {
-                "information": 2
+                "information": 1
               }
             }
           ]
@@ -86,12 +97,13 @@
         "outcome": {
           "default": "Di antara kisah dan perumpamaan, kalian menemukan petunjuk yang patut diingat.",
           "bonus": "Beberapa bagian yang sukar dipahami akhirnya terbaca. Kalian menemukan lebih banyak petunjuk di antara catatan peziarah."
-        }
+        },
+        "opportunity_revisited": "Bagian lain dari catatan para peziarah menarik perhatian kalian."
       }
     },
     {
       "id": "offering",
-      "title": "Make an Offering",
+      "title": "Memberi Persembahan",
       "flavor": "",
       "variants": [
         {
@@ -100,65 +112,25 @@
           "cost": {
             "gold": 3
           },
-          "deed": "good"
+          "deed": "good",
+          "limit": 1
         }
       ],
       "narrative": {
-        "opportunity": "Di serambi kuil, warga menunggu makanan dan perawatan. Perempuan tua penjaga kuil berpindah dari satu orang ke orang lain.",
-        "action": "Di dekat perempuan tua itu terdapat tempat untuk menyisihkan bekal bagi warga.",
+        "opportunity": "Di serambi kuil, warga menunggu makanan dan perawatan. Penjaga kuil berpindah dari satu orang ke orang lain.",
+        "action": "Di dekat penjaga kuil terdapat tempat untuk menyisihkan bekal bagi warga.",
         "obstacle": {
-          "default": "Perempuan tua itu membagi persediaan yang tersisa dengan hati-hati."
+          "default": "Penjaga kuil membagi persediaan yang tersisa dengan hati-hati."
         },
         "outcome": {
           "default": "Persembahan kalian diterima dengan syukur. Ada sedikit kelegaan di serambi kuil."
-        }
-      }
-    },
-    {
-      "id": "sacred",
-      "title": "Sacred Path",
-      "flavor": "Jalan lama para peziarah.",
-      "variants": [
-        {
-          "id": "v1",
-          "label": "",
-          "when": [
-            {
-              "size": [
-                "<=",
-                6
-              ]
-            },
-            {
-              "role": "Magic"
-            },
-            {
-              "role": "Support"
-            }
-          ],
-          "time": 0,
-          "gain": {
-            "information": 1
-          },
-          "move": [
-            "12"
-          ]
-        }
-      ],
-      "narrative": {
-        "opportunity": "Di belakang kuil, undakan batu menandai jalan ziarah yang telah lama ditinggalkan.",
-        "action": "Undakan tua itu mengarah ke hutan. Maukah kalian mengikuti jejak para peziarah?",
-        "obstacle": {
-          "default": "Sebagian undakan tertutup lumut. Tak terlihat lagi ke mana jalan itu berlanjut."
         },
-        "outcome": {
-          "default": "Jalur tua itu membawa kalian sampai ke persimpangan di dalam hutan."
-        }
+        "opportunity_exhausted": "Penjaga kuil telah menerima persembahan kalian."
       }
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -166,6 +138,8 @@
           "label": "Berangkat",
           "move": [
             "01",
+            "04",
+            "03",
             "05"
           ],
           "time": "move"

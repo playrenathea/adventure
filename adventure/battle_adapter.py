@@ -50,6 +50,8 @@ def accepts(player,enemy,kind,pos):
     s=ArenaState([list(player),list(enemy)])
     (e._apply_protect if kind=="Protect" else e._apply_silence)(s,pos)
     return s.status_at(pos)==(Status.PROTECTED if kind=="Protect" else Status.SILENCED)
-def detail(s,totals):
+def detail(s,totals,weapons=0):
     return {"totals":totals,"outcome":"WIN" if totals[0]>totals[1] else "LOSE" if totals[0]<totals[1] else "DRAW",
-            "teams":[[{"name":c.class_name.replace("Adventure NPC: ",""),"raw":e.effective_raw_power(s,(i,j)),"power":e.effective_power_at(s,(i,j)),"status":str(s.status_at((i,j)))} for j,c in enumerate(team)] for i,team in enumerate(s.arena)]}
+            "subtotal":[sum(e.effective_power_at(s,(i,j)) for j in range(len(team))) for i,team in enumerate(s.arena)],
+            "weapon_bonus":[3*weapons,0],
+            "teams":[[{"original_raw":c.raw_power,"name":c.class_name.replace("Adventure NPC: ",""),"raw":e.effective_raw_power(s,(i,j)),"power":e.effective_power_at(s,(i,j)),"status":str(s.status_at((i,j)))} for j,c in enumerate(team)] for i,team in enumerate(s.arena)]}

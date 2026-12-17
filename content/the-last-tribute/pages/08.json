@@ -1,12 +1,12 @@
 {
   "id": "08",
-  "title": "Hunter's Lodge",
+  "title": "Pondok Pemburu",
   "kind": "location",
   "narrative": "Tanduk dan busur tergantung di dinding. Para pemburu baru pulang dari hutan. Seorang pemburu membentangkan peta kasar di atas meja.",
   "activities": [
     {
       "id": "hunt",
-      "title": "On the Hunt",
+      "title": "Jejak Misterius",
       "flavor": "Jejak yang tak dikenal menghilang di tengah hutan.",
       "variants": [
         {
@@ -21,7 +21,8 @@
                 "role": "Agility"
               }
             }
-          ]
+          ],
+          "limit": 2
         },
         {
           "id": "v2",
@@ -35,7 +36,8 @@
                 "role": "Ranged"
               }
             }
-          ]
+          ],
+          "limit": 2
         }
       ],
       "narrative": {
@@ -48,50 +50,60 @@
         },
         "outcome": {
           "default": "Sang pemburu menyiapkan perlengkapannya dan bergabung dengan perjalanan kalian."
-        }
+        },
+        "opportunity_revisited": "Pemburu lain tertarik menelusuri jejak yang ditemukan rekannya.",
+        "opportunity_exhausted": "Para pemburu yang tersisa bersiap mencari bahan dan menjaga pondok."
       }
     },
     {
       "id": "scout",
-      "title": "Scout the Wilderness",
+      "title": "Mempelajari Peta",
       "flavor": "",
       "variants": [
         {
           "id": "v1",
           "label": "",
           "gain": {
-            "information": 5
+            "information": 4
           },
           "bonuses": [
             {
               "when": [
                 {
                   "role": "Agility"
-                },
+                }
+              ],
+              "gain": {
+                "information": 2
+              }
+            },
+            {
+              "when": [
                 {
                   "role": "Ranged"
                 }
               ],
               "gain": {
-                "information": 4
+                "information": 2
               }
             }
           ]
         }
       ],
       "narrative": {
-        "opportunity": "Peta kasar terbentang di atas meja. Para pemburu membandingkan jejak dan perubahan yang mereka temui di hutan.",
-        "action": "Para pemburu menunjukkan daerah di sekitar pondok yang layak diamati.",
+        "opportunity": "Peta-peta kasar terbentang di atas meja. Para pemburu menandai jejak, perubahan jalur, dan tempat yang sebaiknya dihindari.",
+        "action": "Kalian mempelajari tanda pada peta bersama para pemburu.",
         "obstacle": null,
         "outcome": {
-          "default": "Kalian kembali membawa pengamatan yang menambah pengetahuan tentang hutan.",
-          "bonus": "Jejak yang semula samar mulai membentuk gambaran lebih jelas tentang keadaan hutan."
-        }
+          "default": "Kalian mengingat petunjuk penting dari peta para pemburu.",
+          "bonus": "Tanda-tanda yang semula samar kini memberikan gambaran lebih jelas tentang keadaan hutan."
+        },
+        "opportunity_revisited": "Kalian memperhatikan bagian lain dari peta dan catatan para pemburu."
       }
     },
     {
       "id": "help-hunter",
-      "title": "Help a Hunter",
+      "title": "Merawat Pemburu",
       "flavor": "",
       "variants": [
         {
@@ -100,7 +112,8 @@
           "cost": {
             "potion": 2
           },
-          "deed": "good"
+          "deed": "good",
+          "limit": 1
         }
       ],
       "narrative": {
@@ -111,12 +124,13 @@
         },
         "outcome": {
           "default": "Salah seorang pemburu membuka balutan luka rekannya. Ramuan yang kalian berikan kini tersedia untuk perawatannya."
-        }
+        },
+        "opportunity_exhausted": "Pemburu yang terluka telah menerima ramuan kalian. Rekan-rekannya melanjutkan perawatan."
       }
     },
     {
       "id": "hidden",
-      "title": "Hidden Trail",
+      "title": "Jalur Rahasia",
       "flavor": "",
       "variants": [
         {
@@ -158,7 +172,7 @@
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -166,13 +180,15 @@
           "label": "Berangkat",
           "move": [
             "05",
-            "07"
+            "06",
+            "09",
+            "12"
           ],
           "time": "move"
         }
       ],
       "narrative": {
-        "opportunity": "Di depan pondok, jalan kembali terbentang menuju desa.",
+        "opportunity": "Di depan pondok, setapak menuju desa dan hutan terbentang.",
         "action": "Ke mana kalian hendak pergi?",
         "obstacle": null,
         "outcome": {
