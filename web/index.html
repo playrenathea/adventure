@@ -41,4 +41,27 @@
 .decision .blocked{color:#99372d;font-weight:700;font-size:14px}
 .decision-detail small{font-size:13px}
 .battle-outcome{font-size:14px}
+
+/* Onboarding & Party — reuse the paper, serif headings, card grid and sheet. */
+.setup-wide{width:100%}.setup-actions{display:grid;gap:6px;margin:18px 0 24px}.setup-actions small{text-align:center}
+.setup-tabs{margin:9px 0 4px}.setupbar .setup-tabs{margin-bottom:0}.setupbar{margin-bottom:14px}
+.head-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}.header .menu-access{background:transparent;border:0;color:#fff8e9;min-width:34px;min-height:36px;padding:0 4px;font-size:20px;line-height:1}
+.session-menu{display:grid;gap:8px;margin:12px 0}.session-menu button{text-align:left}
+.party-statistics{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0}
+.party-statistics summary{font:700 20px var(--serif);color:var(--ink);min-height:30px}
+.composition{margin:12px 0;color:var(--ink);font-size:13px}
+.composition-legend{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.composition-legend>span{display:inline-flex;gap:5px;align-items:center}.stat-key{display:inline-block;width:11px;height:11px;border-radius:2px}
+.class-track{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;margin:8px 0 14px}
+.class-track>span{height:8px;border-radius:2px}
+.stat-key.owned,.class-track .owned,.stat-track .owned{background:var(--green)}
+.stat-key.candidate,.class-track .candidate,.stat-track .candidate{background:#9b6c41}
+.stat-key.removed,.class-track .removed,.stat-track .removed{background:repeating-linear-gradient(135deg,var(--muted) 0 3px,var(--line) 3px 6px)}
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.stat-section{border-top:1px solid var(--line);padding-top:9px;min-width:0}.stat-section h3{font-size:17px;margin:0 0 7px}
+.stat-row{display:grid;grid-template-columns:65px minmax(0,1fr) 40px;align-items:center;gap:7px;min-height:23px}
+.stat-track{display:flex;overflow:hidden;height:9px;border-radius:3px;background:var(--surface)}
+.stat-track>span{height:100%;flex-shrink:0}.stat-count{text-align:right;font-variant-numeric:tabular-nums}
+.stat-note{font-size:12px;margin-top:12px}.party-cards{margin-top:5px}
+@media(max-width:520px){.stats-grid{grid-template-columns:1fr;gap:12px}.stat-row{grid-template-columns:65px minmax(0,1fr) 40px}.head-controls{gap:5px}.header .menu-access{min-width:30px}}
 </style></head><body><div id="loading" class="loading" role="status"><h1>The Last Tribute</h1><p>Menyiapkan Renathea Arena Core…</p><p class="muted">Playtest · menyiapkan permainan.</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
