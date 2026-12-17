@@ -13,7 +13,7 @@ VERSION="slice-0.1:f8ad96d"
 def req(test,msg):
     if not test:raise ValueError(msg)
 def viewcard(c):
-    return {"id":c.class_id,"name":c.class_name.replace("Adventure NPC: ",""),"pool":c.class_pool,"raw":c.raw_power,"roles":[str(r) for r in c.roles],"skills":[x.text for x in c.skills]}
+    return {"id":c.class_id,"name":c.class_name.replace("Adventure NPC: ",""),"pool":c.class_pool,"raw":c.raw_power,"roles":[str(r) for r in c.roles],"skills":[x.text for x in c.skills],"skill_types":[type(x).__name__.removesuffix("Skill") for x in c.skills]}
 def catalog():return [viewcard(c) for c in CAT.values()]
 def rng(s,n):
     req(n>0,"Tidak ada pilihan acak.")
