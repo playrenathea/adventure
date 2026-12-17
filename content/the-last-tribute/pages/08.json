@@ -6,7 +6,7 @@
   "activities": [
     {
       "id": "hunt",
-      "title": "Jejak Misterius",
+      "title": "Pemburu",
       "flavor": "Jejak yang tak dikenal menghilang di tengah hutan.",
       "variants": [
         {
@@ -57,7 +57,7 @@
     },
     {
       "id": "scout",
-      "title": "Mempelajari Peta",
+      "title": "Baca Peta",
       "flavor": "",
       "variants": [
         {
@@ -103,7 +103,7 @@
     },
     {
       "id": "help-hunter",
-      "title": "Merawat Pemburu",
+      "title": "Rawat Pemburu",
       "flavor": "",
       "variants": [
         {
@@ -130,7 +130,7 @@
     },
     {
       "id": "hidden",
-      "title": "Jalur Rahasia",
+      "title": "Jalan Pintas",
       "flavor": "",
       "variants": [
         {

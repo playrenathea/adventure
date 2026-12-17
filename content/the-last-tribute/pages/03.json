@@ -6,7 +6,7 @@
   "activities": [
     {
       "id": "welcome",
-      "title": "Jamuan Selamat Datang",
+      "title": "Selamat Datang",
       "flavor": "",
       "variants": [
         {
@@ -33,7 +33,7 @@
     },
     {
       "id": "hire",
-      "title": "Menyewa Petualang",
+      "title": "Sewa Petualang",
       "flavor": "",
       "variants": [
         {
@@ -97,7 +97,7 @@
     },
     {
       "id": "drink",
-      "title": "Mentraktir Minum",
+      "title": "Traktir Minuman",
       "flavor": "",
       "variants": [
         {

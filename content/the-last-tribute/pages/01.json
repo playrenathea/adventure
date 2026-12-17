@@ -6,7 +6,7 @@
   "activities": [
     {
       "id": "chief",
-      "title": "Tekad Kepala Desa",
+      "title": "Kepala Desa",
       "flavor": "Kepala desa ingin ikut bersama kalian.",
       "variants": [
         {
@@ -43,7 +43,7 @@
     },
     {
       "id": "farewell",
-      "title": "Bekal Keberangkatan",
+      "title": "Bekal dari Warga",
       "flavor": "Warga berkumpul untuk melepas rombongan.",
       "variants": [
         {

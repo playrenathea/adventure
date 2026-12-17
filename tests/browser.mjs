@@ -132,7 +132,7 @@ try {
     assert(await flavor.isVisible());assert((await flavor.innerText()).length>0);
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
   }
-  await page.evaluate(async()=>{let s=structuredClone(state());s.location="12";s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});await act("left-path");assert.doesNotMatch(await page.locator("#sheet").innerText(),/Lost Woods/);await page.locator('#sheet [data-action="close"]').click();
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="12";s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});await act("left-path");assert.doesNotMatch(await page.locator("#sheet").innerText(),/Hutan Gelap/);await page.locator('#sheet [data-action="close"]').click();assert.equal(await page.locator('[data-value="retreat"] h3').innerText(),"Kembali ke Desa");await act("retreat");assert.match(await page.locator("#consequence-preview").innerText(),/Kembali ke Desa/);await page.locator('#sheet [data-action="close"]').click();
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="13";s.status="active";s.inventory.potion=6;s.inventory.information=12;s.pending=null;s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});
   await openJournal();assert.match(await page.locator(".journey-label").innerText(),/Page 13\/30.*Forest/);await page.locator("#journal-back").click();
   await act("fight-spiders");assert.match(await page.locator("#sheet").innerText(),/Game Over/);
@@ -154,7 +154,7 @@ try {
   await page.locator('[data-action="pending-route"][data-value="0"]').click();await confirm();await page.waitForFunction('state().status==="segment_complete" && !busy');
   assert.equal(await page.evaluate(()=>state().location),"15");
   await confirm();await page.locator("#sheet").waitFor({state:"hidden"});
-  await openJournal();await page.locator(".logbook-prose").waitFor();assert.match(await page.locator(".logbook-prose").innerText(),/mencapai sungai/);await page.locator('[data-action="journal-mode"][data-value="history"]').click();assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Lost Woods → River/);await page.locator("#journal-back").click();
+  await openJournal();await page.locator(".logbook-prose").waitFor();assert.match(await page.locator(".logbook-prose").innerText(),/mencapai sungai/);await page.locator('[data-action="journal-mode"][data-value="history"]').click();assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Hutan Gelap → Tepi Sungai/);await page.locator("#journal-back").click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
@@ -162,7 +162,7 @@ try {
   assert.match(await page.locator("#sheet").innerText(),/Sisa kesempatan: 1/);
   await confirm();await page.waitForFunction('state().inventory.gold===2 && !busy');
   await confirm();
-  assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Jamuan Selamat Datang");
+  assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Selamat Datang");
   assert.equal(await page.locator('[data-value="welcome"] .time').getAttribute("aria-label"),"Terkunci");assert.equal(await page.locator('[data-value="welcome"] .activity-symbols').count(),0);assert.equal(await page.locator('.unavailable-activities [data-value="welcome"]').count(),1);
   await act("welcome");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
   await act("move");await choose("05");await confirm();await page.waitForFunction('state().location==="05" && !busy');
@@ -171,12 +171,12 @@ try {
   await confirm();await page.waitForFunction('state().inventory.information===2 && !busy');await confirm();
   await act("brew");await page.locator("#optional-choice").selectOption("paid");
   await confirm();await page.waitForFunction('state().inventory.information===1 && !busy');await confirm();
-  await page.reload();await page.getByRole("heading",{name:"Rumah Tabib",exact:true}).waitFor({timeout:60000});
+  await page.reload();await page.getByRole("heading",{name:"Toko Ramuan",exact:true}).waitFor({timeout:60000});
   assert(await page.evaluate('state().inventory.information===1'));
   await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
   const pickpocket=page.locator('[data-value="pickpocket"]');const pickpocketAvailable=await page.evaluate(()=>data.activities.find(a=>a.id==="pickpocket").variants.some(v=>v.available));assert.equal(await pickpocket.locator('[data-icon="dice"]').count(),pickpocketAvailable?1:0);assert.equal(await pickpocket.evaluate(el=>el.classList.contains("locked")),!pickpocketAvailable);await act("pickpocket");assert.match(await page.locator("#sheet").innerText(),/Percobaan 1: aman 2–6/);await page.locator('#sheet [data-action="close"]').click();
   await act("move");await choose("03");await confirm();await page.waitForFunction('state().location==="03" && !busy');
-  assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Jamuan Selamat Datang");
+  assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Selamat Datang");
   assert.equal(await page.locator('[data-value="welcome"] .time').getAttribute("aria-label"),"Terkunci");assert.equal(await page.locator('.unavailable-activities [data-value="welcome"]').count(),1);
   await act("welcome");assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));

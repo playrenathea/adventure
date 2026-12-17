@@ -1,12 +1,12 @@
 {
   "id": "12",
-  "title": "Crossroads",
+  "title": "Persimpangan",
   "kind": "location",
   "narrative": "Jalan dagang lama bercabang di tengah hutan. Tanda arah sudah lapuk dan beberapa setapak tertutup semak. Kalian harus memilih jalan sendiri.",
   "activities": [
     {
       "id": "left-path",
-      "title": "The Left Path",
+      "title": "Jalan Lama",
       "flavor": "",
       "variants": [
         {
@@ -30,7 +30,7 @@
     },
     {
       "id": "right-path",
-      "title": "The Right Path",
+      "title": "Jalan Setapak",
       "flavor": "",
       "variants": [
         {
@@ -62,7 +62,7 @@
     },
     {
       "id": "unmarked-trail",
-      "title": "Unmarked Trail",
+      "title": "Cari Jalan Lain",
       "flavor": "",
       "variants": [
         {
@@ -101,6 +101,29 @@
         },
         "outcome": {
           "default": "Kalian menelusuri petunjuk yang ditemukan."
+        }
+      }
+    },
+    {
+      "id": "retreat",
+      "title": "Kembali ke Desa",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "move": [
+            "10"
+          ],
+          "time": 1
+        }
+      ],
+      "narrative": {
+        "opportunity": "Jalan menuju desa masih terbuka.",
+        "action": "Kalian bisa kembali ke desa.",
+        "obstacle": null,
+        "outcome": {
+          "default": "Kalian kembali ke gerbang desa."
         }
       }
     }

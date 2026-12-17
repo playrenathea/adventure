@@ -1,12 +1,12 @@
 {
   "id": "14",
-  "title": "Witch's Cottage",
+  "title": "Pondok Penyihir",
   "kind": "location",
   "narrative": "Di tengah hutan berdiri sebuah pondok. Seorang perempuan sedang menjemur tanaman obat di depan pintu. Kalian menduga dialah penyihir jahat yang sering diceritakan warga desa. “Ada perlu apa?” tanyanya.",
   "activities": [
     {
       "id": "fight-witch",
-      "title": "Fight the Witch",
+      "title": "Lawan Penyihir",
       "flavor": "",
       "variants": [
         {
@@ -57,7 +57,7 @@
     },
     {
       "id": "bargain",
-      "title": "Bargain",
+      "title": "Negosiasi",
       "flavor": "",
       "variants": [
         {
@@ -190,7 +190,7 @@
     },
     {
       "id": "ritual",
-      "title": "Forbidden Ritual",
+      "title": "Ritual Terlarang",
       "flavor": "",
       "variants": [
         {
@@ -230,7 +230,7 @@
     },
     {
       "id": "find-river",
-      "title": "Find the River",
+      "title": "Cari Jalan ke Sungai",
       "flavor": "",
       "variants": [
         {
@@ -262,7 +262,7 @@
     },
     {
       "id": "retreat",
-      "title": "Retreat",
+      "title": "Kembali ke Hutan",
       "flavor": "",
       "variants": [
         {
@@ -280,7 +280,7 @@
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },
         "outcome": {
-          "default": "Kalian kembali ke Lost Woods."
+          "default": "Kalian kembali ke Hutan Gelap."
         }
       }
     }

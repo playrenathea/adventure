@@ -6,7 +6,7 @@
   "activities": [
     {
       "id": "calling",
-      "title": "Panggilan Hati",
+      "title": "Penghuni Kuil",
       "flavor": "Seorang penghuni kuil menawarkan diri.",
       "variants": [
         {
@@ -57,7 +57,7 @@
     },
     {
       "id": "study",
-      "title": "Mempelajari Kitab",
+      "title": "Baca Kitab",
       "flavor": "",
       "variants": [
         {
@@ -103,7 +103,7 @@
     },
     {
       "id": "offering",
-      "title": "Memberi Persembahan",
+      "title": "Donasi",
       "flavor": "",
       "variants": [
         {

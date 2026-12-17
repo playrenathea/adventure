@@ -1,12 +1,12 @@
 {
   "id": "09",
-  "title": "Lapangan Latihan",
+  "title": "Arena Latihan",
   "kind": "location",
   "narrative": "Para penjaga dan warga belajar menggunakan senjata. Beberapa petarung menghentikan latihan ketika melihat rombongan kalian.",
   "activities": [
     {
       "id": "more",
-      "title": "Satu Petualangan Lagi",
+      "title": "Veteran",
       "flavor": "",
       "variants": [
         {
