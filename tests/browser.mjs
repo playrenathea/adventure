@@ -36,8 +36,10 @@ try {
   assert.deepEqual(await page.evaluate(()=>state().party),party);
   assert.equal(await page.evaluate(()=>state().elapsed),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem(setupKey)),null);
-  await page.locator("#session-menu").click();page.once("dialog",d=>d.accept());
+  await page.locator("#session-menu").click();
   await page.locator('#sheet [data-action="restart"]').click();
+  assert.match(await page.locator("#sheet-title").innerText(),/Mulai Petualangan Baru/);
+  await page.locator('#sheet [data-action="restart-confirm"]').click();
   await page.locator("#random").waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem(key)),null);
   const deck=["P1 - Priestess","P1 - Sentinel","P1 - Adventurer","P1 - Witch","P1 - Fighter","P1 - Ranger","P1 - Fallen Guardian","P1 - Iron Guardian","P1 - Hermit"];
   await page.evaluate(async deck=>{setData(await rpc("new",{deck,seed:12}));tab="adventure";render()},deck);
@@ -82,9 +84,12 @@ try {
   await page.locator("#session-menu").click();
   assert.match(await page.locator("#sheet").innerText(),/Mulai Petualangan Baru/);
   const beforeRestart=await page.evaluate(()=>localStorage.getItem(key));
-  page.once("dialog",d=>d.dismiss());await page.locator('#sheet [data-action="restart"]').click();
+  await page.locator('#sheet [data-action="restart"]').click();
   assert.equal(await page.evaluate(()=>localStorage.getItem(key)),beforeRestart);
-  await page.locator('#sheet [data-action="close"]').click();
+  assert.equal(await page.locator('#sheet [data-action="restart-cancel"]').evaluate(el=>el===document.activeElement),true);
+  await page.locator('#sheet [data-action="restart-cancel"]').click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem(key)),beforeRestart);
+  assert.equal(await page.locator("#sheet").isVisible(),false);
   assert.match(await page.locator(".journey-label").innerText(),/Page 1\/30.*Village/);
   assert.match(await page.locator('[data-action="activity"][data-value="chief"] .summary').innerText(),/Recruit 1 dengan Law.*3 Information/s);
   await page.locator('[data-action="activity"][data-value="chief"]').click();
