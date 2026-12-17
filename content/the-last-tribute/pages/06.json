@@ -1,12 +1,12 @@
 {
   "id": "06",
-  "title": "Forge",
+  "title": "Bengkel Besi",
   "kind": "location",
   "narrative": "Bunyi palu terdengar dari bengkel. Pandai besi mengerjakan perkakas warga dan senjata para penjaga.",
   "activities": [
     {
       "id": "weapons",
-      "title": "Acquire Weapons",
+      "title": "Memperoleh Senjata",
       "flavor": "",
       "variants": [
         {
@@ -61,7 +61,7 @@
     },
     {
       "id": "blacksmith",
-      "title": "Help the Blacksmith",
+      "title": "Membantu Pandai Besi",
       "flavor": "",
       "variants": [
         {
@@ -85,19 +85,20 @@
         }
       ],
       "narrative": {
-        "opportunity": "Sebuah roda kereta yang rusak tergeletak di dekat tungku. Sang pandai besi sibuk berpindah dari satu pekerjaan ke pekerjaan lain.",
+        "opportunity": "Beberapa bilah senjata dan perkakas menunggu untuk diperbaiki. Sang pandai besi tampak kewalahan.",
         "action": "“Kalau kalian bisa memegang palu, jangan cuma berdiri di situ!”",
         "obstacle": {
           "default": "Ia menghela napas melihat pekerjaan yang masih menumpuk, lalu kembali mengayunkan palunya."
         },
         "outcome": {
-          "default": "Sang pandai besi memutar roda kereta yang telah diperbaiki. Ia mengangguk puas, lalu menyiapkan imbalan dan menyampaikan beberapa kabar."
-        }
+          "default": "Sang pandai besi memeriksa hasil pekerjaan kalian, lalu menyiapkan imbalan dan menyampaikan beberapa kabar."
+        },
+        "opportunity_revisited": "Masih ada senjata dan perkakas yang perlu dikerjakan. Sang pandai besi menyambut bantuan kalian."
       }
     },
     {
       "id": "steal",
-      "title": "Steal a Weapon",
+      "title": "Mencuri Senjata",
       "flavor": "",
       "variants": [
         {
@@ -117,7 +118,8 @@
           "gain": {
             "weapon": 1
           },
-          "deed": "bad"
+          "deed": "bad",
+          "crime": true
         }
       ],
       "narrative": {
@@ -127,13 +129,15 @@
           "default": "Sang pandai besi sesekali berbalik ke arah deretan senjatanya."
         },
         "outcome": {
-          "default": "Satu bilah senjata berpindah tangan tanpa sepengetahuan sang pembuat."
-        }
+          "default": "Satu bilah senjata berpindah tangan tanpa sepengetahuan sang pembuat.",
+          "caught": "Sang pandai besi memergoki kalian dan memanggil para penjaga."
+        },
+        "opportunity_crime": "Sang pandai besi lebih sering memeriksa deretan senjatanya. Kalian harus lebih berhati-hati."
       }
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -141,9 +145,10 @@
           "label": "Berangkat",
           "move": [
             "04",
+            "03",
             "07",
-            "09",
-            "10"
+            "08",
+            "09"
           ],
           "time": "move"
         }

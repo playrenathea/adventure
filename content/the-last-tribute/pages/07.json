@@ -1,12 +1,12 @@
 {
   "id": "07",
-  "title": "Farmland",
+  "title": "Ladang",
   "kind": "location",
   "narrative": "Kandang ternak kosong karena upeti. Para petani tetap menggarap ladang, meski tanpa ternak mereka harus bekerja lebih keras.",
   "activities": [
     {
       "id": "beyond",
-      "title": "Beyond the Fields",
+      "title": "Tekad Peternak",
       "flavor": "",
       "variants": [
         {
@@ -21,7 +21,8 @@
                 "role": "Melee"
               }
             }
-          ]
+          ],
+          "limit": 2
         },
         {
           "id": "v2",
@@ -35,7 +36,8 @@
                 "raw_min": 3
               }
             }
-          ]
+          ],
+          "limit": 2
         }
       ],
       "narrative": {
@@ -47,13 +49,15 @@
           "no_candidate": "“Dulu kandang ini tak pernah sunyi.”"
         },
         "outcome": {
-          "default": "Sang peternak bergabung dengan rombongan, membawa tekad untuk mengakhiri tuntutan naga."
-        }
+          "default": "Seorang warga bergabung dengan rombongan, membawa tekad untuk mengakhiri tuntutan naga."
+        },
+        "opportunity_revisited": "Seorang warga lain yang kehilangan ternaknya menghampiri kalian.",
+        "opportunity_exhausted": "Warga yang tersisa memilih tinggal untuk mengurus ladang."
       }
     },
     {
       "id": "farm",
-      "title": "Help the Farmers",
+      "title": "Membantu Petani",
       "flavor": "",
       "variants": [
         {
@@ -67,16 +71,30 @@
               "when": [
                 {
                   "role": "Melee"
-                },
+                }
+              ],
+              "gain": {
+                "gold": 1
+              }
+            },
+            {
+              "when": [
                 {
                   "raw_min": 3
-                },
+                }
+              ],
+              "gain": {
+                "gold": 1
+              }
+            },
+            {
+              "when": [
                 {
                   "skill": "Powerup"
                 }
               ],
               "gain": {
-                "gold": 3
+                "gold": 1
               }
             }
           ],
@@ -87,27 +105,32 @@
             "gain": {
               "gold": 1
             }
+          },
+          "optional_free": {
+            "information": 1
           }
         }
       ],
       "narrative": {
         "opportunity": "Tanpa ternak pembajak, para petani harus mengolah tanah dengan tenaga sendiri. Pekerjaan mereka masih jauh dari selesai.",
-        "action": "Masih banyak tanah yang harus diolah. Para petani bersedia memberi upah bagi yang membantu.",
+        "action": "Para petani menawarkan upah bagi yang membantu. Mereka juga bersedia bertukar kabar tentang keadaan desa.",
         "obstacle": null,
         "outcome": {
           "default": "Tanah yang tadinya keras kini lebih mudah diolah. Para petani membayar bantuan kalian."
-        }
+        },
+        "opportunity_revisited": "Masih banyak tanah yang harus diolah. Para petani kembali bekerja."
       }
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
           "id": "v1",
           "label": "Berangkat",
           "move": [
+            "04",
             "05",
             "06",
             "08",

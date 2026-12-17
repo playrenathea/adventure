@@ -1,12 +1,12 @@
 {
   "id": "05",
-  "title": "Potion Shop",
+  "title": "Rumah Tabib",
   "kind": "location",
   "narrative": "Rak kedai dipenuhi botol ramuan dan tanaman kering. Sang peracik memperoleh bahan dari pemburu dan memasok ramuan bagi kuil.",
   "activities": [
     {
       "id": "lead",
-      "title": "A Promising Lead",
+      "title": "Petunjuk Baru",
       "flavor": "",
       "variants": [
         {
@@ -20,25 +20,28 @@
           },
           "cost": {
             "information": 1
-          }
+          },
+          "limit": 2
         }
       ],
       "narrative": {
         "opportunity": "Di samping alu tergeletak sketsa tanaman yang telah lama dicari sang peracik. Ia bertanya apakah kalian pernah melihatnya.",
-        "action": "“Benarkah? Kalau begitu, aku ingin melihatnya dengan mata kepalaku sendiri!”",
+        "action": "“Benarkah? Aku ingin melihatnya dengan mata kepalaku sendiri!”",
         "obstacle": {
           "default": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya.",
           "insufficient_resources": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya.",
           "no_candidate": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya."
         },
         "outcome": {
-          "default": "Ia mengemasi keperluan perjalanan. Pencarian tanaman itu kini membawanya bersama kalian."
-        }
+          "default": "Seorang peracik mengemasi perlengkapannya dan bergabung dengan kalian."
+        },
+        "opportunity_revisited": "Seorang peracik lain tertarik pada petunjuk yang kalian bawa.",
+        "opportunity_exhausted": "Para peracik yang tersisa memilih mengurus persediaan ramuan."
       }
     },
     {
       "id": "brew",
-      "title": "Brew Potions",
+      "title": "Meracik Ramuan",
       "flavor": "",
       "variants": [
         {
@@ -69,21 +72,25 @@
             "gain": {
               "potion": 1
             }
+          },
+          "optional_free": {
+            "information": 1
           }
         }
       ],
       "narrative": {
         "opportunity": "Aroma akar dan daun kering memenuhi kedai. Beberapa bahan telah disiapkan di dekat alu.",
-        "action": "“Mari, bantu aku menyiapkan bahan-bahan ini.” Sang peracik menunjuk deretan wadah di meja.",
+        "action": "“Bantu aku menyiapkan bahan-bahan ini. Kita juga bisa bertukar pengetahuan tentang tanaman obat.”",
         "obstacle": null,
         "outcome": {
-          "default": "Ramuan yang telah selesai dituangkan ke dalam botol untuk perjalanan."
-        }
+          "default": "Ramuan yang selesai dituangkan ke dalam botol. Sang peracik berbagi kabar tentang tanaman obat."
+        },
+        "opportunity_revisited": "Bahan-bahan ramuan kembali disiapkan di dekat alu."
       }
     },
     {
       "id": "buy",
-      "title": "Buy Potions",
+      "title": "Membeli Ramuan",
       "flavor": "",
       "variants": [
         {
@@ -109,8 +116,50 @@
       }
     },
     {
+      "id": "herbalist",
+      "title": "Jalur Pencari Ramuan",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "size": [
+                "<=",
+                6
+              ]
+            },
+            {
+              "role": "Magic"
+            },
+            {
+              "role": "Support"
+            }
+          ],
+          "time": 0,
+          "gain": {
+            "information": 1
+          },
+          "move": [
+            "12"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sang peracik menunjukkan setapak yang biasa digunakan untuk mencari tanaman obat.",
+        "action": "“Jalan ini lebih singkat. Perhatikan tanda di antara tanaman, jangan sampai tersesat.”",
+        "obstacle": {
+          "default": "Jalur sempit itu hampir tertutup tanaman liar."
+        },
+        "outcome": {
+          "default": "Kalian mengikuti tanda sang peracik hingga tiba di persimpangan hutan."
+        }
+      }
+    },
+    {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {

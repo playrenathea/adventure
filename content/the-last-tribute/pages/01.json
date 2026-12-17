@@ -1,12 +1,12 @@
 {
   "id": "01",
-  "title": "Village Hall",
+  "title": "Balai Desa",
   "kind": "location",
   "narrative": "Setiap bulan desa menyerahkan ternak kepada sang naga. Kini kandang telah kosong, dan naga menuntut manusia. Kalian bersepakat mendatangi sarangnya sebelum seorang pun harus diserahkan.",
   "activities": [
     {
       "id": "chief",
-      "title": "The Chief's Resolve",
+      "title": "Tekad Kepala Desa",
       "flavor": "Kepala desa ingin ikut bersama kalian.",
       "variants": [
         {
@@ -25,7 +25,8 @@
           ],
           "gain": {
             "information": 3
-          }
+          },
+          "limit": 1
         }
       ],
       "narrative": {
@@ -36,12 +37,13 @@
         },
         "outcome": {
           "default": "Kepala desa mempercayakan urusan desa kepada warganya dan membagikan apa yang ia ketahui sebelum bergabung."
-        }
+        },
+        "opportunity_exhausted": "Kepala desa telah bergabung. Warga kini mengurus persiapan desa."
       }
     },
     {
       "id": "farewell",
-      "title": "Farewell Supplies",
+      "title": "Bekal Keberangkatan",
       "flavor": "Warga berkumpul untuk melepas rombongan.",
       "variants": [
         {
@@ -49,12 +51,9 @@
           "label": "",
           "when": [
             {
-              "elapsed": 4
-            },
-            {
-              "size": [
-                "==",
-                6
+              "elapsed": [
+                ">=",
+                4
               ]
             }
           ],
@@ -65,7 +64,8 @@
           },
           "move": [
             "10"
-          ]
+          ],
+          "limit": 1
         }
       ],
       "narrative": {
@@ -76,12 +76,13 @@
         },
         "outcome": {
           "default": "Dengan doa dan bekal dari warga, kalian berangkat menuju gerbang."
-        }
+        },
+        "opportunity_exhausted": "Warga telah memberikan bekal yang dapat mereka sisihkan."
       }
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -89,9 +90,9 @@
           "label": "Berangkat",
           "move": [
             "02",
-            "03",
             "04",
-            "09"
+            "03",
+            "05"
           ],
           "time": 0
         }

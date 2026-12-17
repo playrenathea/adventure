@@ -1,12 +1,12 @@
 {
   "id": "10",
-  "title": "Village Gate",
+  "title": "Gerbang Desa",
   "kind": "location",
   "narrative": "Para penjaga memeriksa persediaan yang dibawa keluar desa. Di luar pagar, jalan menuju hutan terbentang.",
   "activities": [
     {
       "id": "fellow",
-      "title": "A Fellow Adventurer",
+      "title": "Teman Seperjalanan",
       "flavor": "",
       "variants": [
         {
@@ -22,12 +22,13 @@
           "time": 0,
           "move": [
             "12"
-          ]
+          ],
+          "limit": 1
         }
       ],
       "narrative": {
-        "opportunity": "Seorang pengembara memeriksa bekalnya di dekat gerbang. Tujuannya tampak searah dengan perjalanan kalian.",
-        "action": "“Kalau kita menuju arah yang sama, mengapa tidak berjalan bersama?”",
+        "opportunity": "Seorang pengembara memeriksa petanya. Ia mendengar kalian hendak menghadapi naga dan berniat menyertai perjalanan itu.",
+        "action": "“Aku tahu jalan menuju hutan. Izinkan aku ikut menghadapi naga bersama kalian.”",
         "obstacle": {
           "default": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
           "time_requirement": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
@@ -35,12 +36,13 @@
         },
         "outcome": {
           "default": "Pengembara itu bergabung dan kalian melanjutkan perjalanan menuju persimpangan hutan."
-        }
+        },
+        "opportunity_exhausted": "Pengembara itu telah bergabung dengan rombongan kalian."
       }
     },
     {
       "id": "guardian",
-      "title": "A Guardian's Duty",
+      "title": "Tugas Sang Penjaga",
       "flavor": "",
       "variants": [
         {
@@ -55,7 +57,8 @@
                 "role": "Tank"
               }
             }
-          ]
+          ],
+          "limit": 2
         },
         {
           "id": "v2",
@@ -69,7 +72,8 @@
                 "skill": "Protect"
               }
             }
-          ]
+          ],
+          "limit": 2
         }
       ],
       "narrative": {
@@ -82,12 +86,14 @@
         },
         "outcome": {
           "default": "Sang penjaga bergabung, siap menjaga kawan-kawan seperjalanan."
-        }
+        },
+        "opportunity_revisited": "Penjaga lain memperhatikan rombongan dan menawarkan bantuan.",
+        "opportunity_exhausted": "Para penjaga yang tersisa kembali menjalankan tugas mereka."
       }
     },
     {
       "id": "guard",
-      "title": "Guard Duty",
+      "title": "Berjaga",
       "flavor": "",
       "variants": [
         {
@@ -141,7 +147,7 @@
     },
     {
       "id": "escort",
-      "title": "Escort to the River",
+      "title": "Pengawalan ke Sungai",
       "flavor": "",
       "variants": [
         {
@@ -216,7 +222,7 @@
     },
     {
       "id": "move",
-      "title": "Move On",
+      "title": "Lanjutkan Perjalanan",
       "flavor": "",
       "variants": [
         {
@@ -224,6 +230,8 @@
           "label": "Berangkat",
           "move": [
             "04",
+            "03",
+            "09",
             "12"
           ],
           "time": "move"
