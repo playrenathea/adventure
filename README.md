@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.7.1 — HUD & Activity Hierarchy, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.8.0 — Story & Resource Experience, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -38,3 +38,6 @@ Progressive prologue, nine-Class shuffle and composition preview, deterministic 
 
 ## v0.7.1 — HUD & Activity Hierarchy
 Party HUD displays the current count only; fractions remain in onboarding and Party detail. Activity titles omit tracker fractions and performed marks. Remaining opportunities are shown in activity detail; exhausted activities retain their locked state and narrative. No game-rule changes.
+
+## v0.8.0 — Story & Resource Experience
+Two primary tabs, Story and Resources, preserve scroll and state. Journal retains journey tracker. Compact Time text and muted zero resources. Available activities (Move On last) precede unavailable activities. Semantic SVG overview groups challenge, reward, conditional, cost and terminal risk; details retain full numeric rules. Existing icons unchanged; new angel/devil/skull-and-crossbones, dice, recruit and travel icons follow the original registry. No engine or location-data change.
