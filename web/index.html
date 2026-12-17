@@ -74,19 +74,22 @@
 .primary-nav button[aria-current="page"]{background:var(--accent);color:var(--green);font-weight:700}
 body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .available-activities,.unavailable-activities{display:grid;gap:0}
-.available-activities .activity-row,.unavailable-activities .activity-row{border:0;border-bottom:1px solid var(--line);border-radius:0;box-shadow:none;background:transparent;padding:16px 2px;margin:0}
-.available-activities .activity-row:last-child,.unavailable-activities .activity-row:last-child{border-bottom:0}
-.unavailable-activities{margin-top:23px;padding-left:12px;border-left:2px solid var(--line);border-top:1px solid var(--line)}
-.unavailable-label{color:var(--muted);font-size:12px;font-weight:600;margin:10px 0 2px}
-.unavailable-activities .activity-row{opacity:.72}
-.activity-row .time{flex-shrink:0}.activity-row .flavor{margin:6px 0 8px}
-.activity-symbols{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-top:4px}
-.symbol-group{display:inline-flex;align-items:center;gap:5px;min-height:20px}.symbol-group+.symbol-group{border-left:1px solid var(--line);padding-left:9px}
-.symbol-mark{font-size:13px;font-weight:700;color:var(--muted)}.activity-symbol{display:inline-flex;align-items:center;color:var(--muted)}
+.available-activities .activity-row,.unavailable-activities .activity-row{border:0;border-radius:0;box-shadow:none;background:transparent;padding:14px 0;margin:0}
+.unavailable-activities{margin-top:20px;padding-top:12px;border:0;border-top:1px solid var(--line)}
+.unavailable-label{color:var(--muted);font-size:12px;font-weight:600;margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}
+.unavailable-activities .activity-row{opacity:1}
+.unavailable-activities .activity-row h3,.unavailable-activities .activity-row .flavor,.unavailable-activities .activity-row .time{color:var(--muted)}
+.unavailable-activities .activity-row:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.activity-row .time{flex-shrink:0}.activity-row .flavor{margin:6px 0 0}
+.activity-row .summary:empty{display:none}
+.activity-symbols{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin-top:7px}
+.activity-symbol{display:inline-flex;align-items:center;color:var(--muted)}
 .activity-symbol .ico{width:18px;height:18px;margin:0;vertical-align:middle}
 .symbol-gold{color:#96702e}.symbol-information{color:#526f8c}.symbol-potion{color:#53765b}.symbol-weapon,.symbol-battle{color:#76534a}.symbol-recruit{color:#687842}.symbol-good{color:#245a89}.symbol-bad,.symbol-terminal{color:#99372d}.symbol-travel{color:var(--green)}
-.symbol-risk{border-left-color:#99372d!important}.symbol-risk .activity-symbol{color:#99372d}.symbol-cost .activity-symbol{color:#76534a}
+.relevant-inventory{display:flex;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:9px 0 11px;margin-bottom:8px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.relevant-label{font-weight:600;width:100%}.relevant-item{display:inline-flex;align-items:center;gap:4px}.relevant-item .ico{width:16px;height:16px}
+.resources-page .party-access{min-height:36px;padding:5px 9px}.resources-page .row.section h2{margin:0}
 .resource-detail{margin:14px 0 24px}.resource-detail-row{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:42px;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;text-align:left}.resource-detail-row span{display:flex;align-items:center;gap:8px}
 .journal .journey{background:var(--surface);color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:5px;margin:10px 0}.journal .journey-label{color:var(--ink)}.journal .journey-region .current{background:var(--green)}
-@media(max-width:360px){.header .head-controls{gap:1px}.header .journal-access{min-width:28px}.header .menu-access{min-width:27px}.header .head-time{font-size:12px}.activity-symbols{gap:5px 8px}.symbol-group+.symbol-group{padding-left:6px}}
+@media(max-width:360px){.header .head-controls{gap:1px}.header .journal-access{min-width:28px}.header .menu-access{min-width:27px}.header .head-time{font-size:12px}.activity-symbols{gap:8px}}
 </style></head><body><div id="loading" class="loading" role="status"><h1>The Last Tribute</h1><p>Menyiapkan Renathea Arena Core…</p><p class="muted">Playtest · menyiapkan permainan.</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Story</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>

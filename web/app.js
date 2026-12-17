@@ -113,7 +113,18 @@ function decision(v,aid,detail=false){
  if(v.dice_route){rows.push('<div class="action-text"><strong>Lempar dadu</strong> · '+Object.entries(v.dice_route).map(([id,ns])=>esc(diceLabel(id,aid))+": "+ns.join(", ")).join(" · ")+'</div>');if(detail&&v.dice_choice)rows.push('<small>Pilih salah satu hasil dadu atau tetap di sini</small>')}
  const routes=v.followup||v.battle_results?.WIN?.followup;if(routes)rows.push('<div class="action-text"><strong>Jalan keluar:</strong> '+routes.map(x=>esc(destinationLabel(x.destination,"exit","13"))+" · "+(amt(x.cost)?esc(rewardText(x.cost)):"tanpa biaya")).join(" / ")+'</div>');
  if(detail&&c.rush_offer)rows.push('<div class="action-text">Bayar 1 Information untuk RUSH'+(v.can_rush?"":" · kurang 1 Information")+'</div>');
- return '<div class="decision '+(detail?"decision-detail":"decision-overview")+'">'+rows.join("")+'</div>';
+ return '<div class="decision '+(detail?"decision-detail":"decision-overview")+'">'+(detail?relevantInventory(v,s):"")+rows.join("")+'</div>';
+}
+function relevantInventory(v,s){
+ const keys=new Set(),add=o=>Object.entries(o||{}).forEach(([k,n])=>{if(n&&Object.hasOwn(s.inventory,k))keys.add(k)});
+ const c=v.communication||{};add(v.cost);add(c.base_gain||v.gain);for(const b of c.bonuses||[])add(b.gain);
+ add(v.optional_free);add(v.optional?.cost);add(v.optional?.gain);add(v.repeat?.cost);if(v.repeat?.reward&&Object.hasOwn(s.inventory,v.repeat.reward))keys.add(v.repeat.reward);
+ for(const e of v.exchange||[])add(e.delta);if(c.rush_offer||v.can_rush)keys.add("information");
+ if(v.selection?.kind==="toll")keys.add("gold");if(v.selection?.weapon_loss)keys.add("weapon");
+ if(v.battle){keys.add("potion");keys.add("weapon");if(v.battle==="training")keys.add("information")}
+ for(const o of Object.values(v.battle_results||{})){add(o.gain);add(o.cost);for(const b of o.bonuses||[])add(b.gain);for(const r of o.followup||[])add(r.cost)}
+ for(const r of v.followup||[])add(r.cost);
+ return keys.size?'<div class="relevant-inventory"><span class="relevant-label">Bekal saat ini</span>'+Object.keys(s.inventory).filter(k=>keys.has(k)).map(k=>'<span class="relevant-item">'+ico(k)+esc(resourceLabel(k))+' <b>'+s.inventory[k]+'</b></span>').join("")+'</div>':"";
 }
 // Overview is a semantic summary of the engine-provided options, never a second rules engine.
 const activityIconNames={gold:"Gold",information:"Information",potion:"Potion",weapon:"Weapon",recruit:"Recruit",travel:"Perjalanan",battle:"Battle",dice:"Dice Challenge",good:"Good Deed",bad:"Bad Deed",terminal:"Risiko Game Over",party:"Anggota Party",rush:"RUSH",loss:"Kehilangan anggota"};
@@ -124,7 +135,7 @@ function activitySymbols(variants){
  const deed=(g,k)=>{if(k==="good"||k==="bad")add(g,k)};
  for(const v of variants){
   const c=v.communication||{};
-  amounts("gain",c.base_gain||v.gain);
+  amounts(v.crime_attempt?"conditional":"gain",c.base_gain||v.gain);
   if(v.recruit)add(v.random||v.repeat||v.battle?"conditional":"gain","recruit");
   deed(v.crime_attempt||v.battle?"conditional":"gain",v.deed);
   amounts("cost",v.cost);
@@ -155,16 +166,13 @@ function activitySymbols(variants){
  for(const k of groups.gain)groups.conditional.delete(k);
  return Object.fromEntries(Object.entries(groups).map(([g,ks])=>[g,[...ks]]));
 }
-function overview(vs,aid){
- const groups=activitySymbols(vs),labels={challenge:"Tantangan",gain:"Reward",conditional:"Kemungkinan reward",cost:"Biaya / pengorbanan",risk:"Risiko"};
- const marks={challenge:"",gain:"+",conditional:"?",cost:"−",risk:""};
- const html=Object.entries(groups).filter(([,ks])=>ks.length).map(([g,ks])=>'<span class="symbol-group symbol-'+g+'" data-kind="'+g+'" role="group" aria-label="'+labels[g]+'">'+(marks[g]?'<span class="symbol-mark" aria-hidden="true">'+marks[g]+'</span>':'')+ks.map(k=>'<span class="activity-symbol symbol-'+k+'" data-icon="'+k+'" role="img" aria-label="'+esc(labels[g]+": "+activityIconNames[k])+'" title="'+esc(labels[g]+": "+activityIconNames[k])+'">'+ico(k)+'</span>').join("")+'</span>').join("");
- return html?'<div class="activity-symbols">'+html+'</div>':"";
+function overview(vs){
+ const groups=activitySymbols(vs),keys=[...new Set([...groups.challenge,...groups.gain,...groups.conditional,...groups.risk])];
+ return keys.length?'<div class="activity-symbols">'+keys.map(k=>'<span class="activity-symbol symbol-'+k+'" data-icon="'+k+'" role="img" aria-label="'+esc(activityIconNames[k])+'" title="'+esc(activityIconNames[k])+'">'+ico(k)+'</span>').join("")+'</div>':"";
 }
 function activityRow(a,available){
  const vs=available?a.variants.filter(v=>v.available):a.variants;
- const rush=vs.every(v=>v.time===0);
- return '<div class="activity-row '+(!available?'locked':'')+'" role="button" tabindex="0" data-action="activity" data-value="'+esc(a.id)+'"><div class="row"><h3>'+esc(a.title)+'</h3><span class="time" aria-label="'+(available?(rush?'RUSH':'Buka aktivitas'):'Terkunci')+'">'+(!available?ico("lock"):(rush?ico("rush"):"")+' ›')+'</span></div><p class="flavor">'+esc(opportunity(a,narr(a.id)))+'</p><div class="summary">'+overview(vs,a.id)+'</div></div>';
+ return '<div class="activity-row '+(!available?'locked':'')+'" role="button" tabindex="0" data-action="activity" data-value="'+esc(a.id)+'"><div class="row"><h3>'+esc(a.title)+'</h3><span class="time" aria-label="'+(available?'Buka aktivitas':'Terkunci')+'">'+(available?'›':ico("lock"))+'</span></div><p class="flavor">'+esc(opportunity(a,narr(a.id)))+'</p>'+(available&&a.id!=="move"?'<div class="summary">'+overview(vs)+'</div>':"")+'</div>';
 }
 function activityList(activities){
  const active=activities.filter(a=>a.variants.some(v=>v.available)),locked=activities.filter(a=>!a.variants.some(v=>v.available));
@@ -206,7 +214,7 @@ function clearSetup(){try{localStorage.removeItem(setupKey)}catch(e){}}
 function setupTabs(){return '<div class="journal-switch setup-tabs"><button data-action="setup-tab" data-value="cards" aria-pressed="'+(setupView==="cards")+'">Kartu</button><button data-action="setup-tab" data-value="stats" aria-pressed="'+(setupView==="stats")+'">Statistik</button></div>'}
 function renderSetup(){
  $("adventure-floating").hidden=true;$("primary-nav").hidden=true;main.classList.remove("detail-view");data=null;tab="adventure";adventureScroll=0;partyScroll=0;journalScroll=0;journalReturn="adventure";journalMember="";journalMode="logbook";main.classList.remove("hidden");$("header").classList.add("hidden");
- const intro='<p class="eyebrow">Renathea Adventure · playtest v0.8.0</p>';
+ const intro='<p class="eyebrow">Renathea Adventure · playtest v0.8.1</p>';
  if(setupStage==="prologue"){
  main.innerHTML=intro+'<section class="story"><h1>The Last Tribute</h1><p>Setiap bulan desa menyerahkan ternak kepada sang naga. Kini kandang telah kosong, dan naga menuntut manusia.</p><p>Di antara warga dan pengelana, masih ada mereka yang bersedia menghadapi sang naga.</p></section><button id="random" class="primary setup-wide" data-action="shuffle-nine">Kocok 9 Class</button><p class="muted">Sembilan Class akan menjadi calon anggota rombonganmu.</p>';
  return}
@@ -234,8 +242,8 @@ function requestRestart(){modal={type:"restart-confirm"};show("Mulai Petualangan
 function newAdventure(){if(modal?.type!=="restart-confirm")return;try{localStorage.removeItem(key);localStorage.removeItem(setupKey)}catch(e){alert("Progres tidak dapat dihapus.");return}deck.clear();setupStage="prologue";setupView="cards";setupSeed=null;setupPreview=null;advanced=false;close();renderSetup();window.scrollTo(0,0)}
 function partyContent(s){return '<section class="party-cards">'+grid(s.party)+'</section><details class="party-statistics section"><summary>Statistik komposisi</summary>'+compositionMarkup(partyGroups(s))+'</details><h2 class="section">Recruitment Pool · '+s.pool.length+'</h2>'+(s.pool.length?grid(s.pool):'<p class="muted">Tidak ada kandidat tersisa.</p>')+(s.removed.length?'<h2 class="section">Kartu ditinggalkan · '+s.removed.length+'</h2>'+grid(s.removed):"")+deedsPanel(s)}
 function openParty(){if(!data||sheet.open)return;const s=state();modal={type:"party"};show("Party · "+s.party.length+"/9",partyContent(s),null);sheet.scrollTop=0}
-function resourcesPage(s){return '<section class="resources-page"><p class="eyebrow">The Last Tribute</p><h1>Resources</h1><section class="resource-detail"><h2>Bekal</h2>'+Object.entries(s.inventory).map(([k,v])=>'<button class="resource-detail-row" data-action="help" data-value="'+k+'"><span>'+ico(k)+' '+esc(resourceLabel(k))+'</span><b>'+v+'</b></button>').join("")+'</section><h2 class="section">Party · '+s.party.length+'/9</h2>'+partyContent(s)+'</section>'}
-function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="journal-open">Journey Journal</button><button data-action="session-guide">Panduan bermain</button><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.8.0</p>',null);sheet.scrollTop=0}
+function resourcesPage(s){return '<section class="resources-page"><p class="eyebrow">The Last Tribute</p><h1>Resources</h1><section class="resource-detail"><h2>Bekal</h2>'+Object.entries(s.inventory).map(([k,v])=>'<button class="resource-detail-row" data-action="help" data-value="'+k+'"><span>'+ico(k)+' '+esc(resourceLabel(k))+'</span><b>'+v+'</b></button>').join("")+'</section><div class="row section"><h2>Party · '+s.party.length+'/9</h2><button id="party-open" class="party-access '+alignment(s)+'" data-action="party-open" aria-haspopup="dialog" aria-label="Buka detail Party '+s.party.length+' anggota">Detail ›</button></div>'+partyContent(s)+'</section>'}
+function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="journal-open">Journey Journal</button><button data-action="session-guide">Panduan bermain</button><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.8.1</p>',null);sheet.scrollTop=0}
 function openSessionGuide(){modal={type:"menu-guide"};show("Panduan bermain",'<p>Role membuka kesempatan dalam aktivitas. Skill dan Raw Power membantu dalam Battle.</p><p>Party terdiri dari Class yang sudah bergabung. Recruitment Pool berisi kandidat yang belum bergabung.</p><div class="session-menu">'+Object.keys(help).map(k=>'<button data-action="help" data-value="'+esc(k)+'">'+esc(help[k][0])+'</button>').join("")+'</div>',null);sheet.scrollTop=0}
 let adventureScroll=0;
 const alignment=s=>s.deeds.good===s.deeds.bad?"neutral":s.deeds.good?"good":"bad";
@@ -312,7 +320,7 @@ function journey(s){
  const region=regions.find(r=>p>=r.start&&p<=r.end);
  return '<section class="journey" aria-label="Posisi perjalanan, halaman '+p+' dari rencana 30 halaman; '+visited().size+' lokasi dikunjungi'+(s.debug?', Uji Battle':'')+'"><div class="journey-label"><span>Perjalanan</span><b>Page '+p+'/30 · '+esc(region?.label||"")+'</b></div><div class="journey-track" aria-hidden="true">'+regions.map(r=>'<div class="journey-group '+(r.start>15?'future':'')+'" style="flex:'+(r.end-r.start+1)+'"><div class="journey-region">'+Array.from({length:r.end-r.start+1},(_,i)=>'<span class="'+(r.start+i===p?'current':visited().has(String(r.start+i).padStart(2,'0'))?'visited':'unvisited')+'"></span>').join("")+'</div><span class="region-name">'+(r.start===15?'':r.label)+'</span></div>').join("")+'</div></section>';
 }
-function render(){let s=state();$("adventure-floating").hidden=tab!=="journal";$("primary-nav").hidden=tab==="journal";$("story-tab").setAttribute("aria-current",tab==="adventure"?"page":"false");$("resources-tab").setAttribute("aria-current",tab==="resources"?"page":"false");main.classList.toggle("detail-view",tab==="journal");$("header").classList.remove("hidden");main.classList.remove("hidden");$("header").innerHTML='<div class="headrow"><span class="eyebrow">The Last Tribute</span><div class="head-controls"><button class="head-time" data-action="help" data-value="time" aria-label="Time '+s.elapsed+' dari 15, lihat penjelasan">'+'Time '+s.elapsed+'/15</button><button id="journal-open" class="journal-access" data-action="journal-open" aria-label="Buka Journey Journal" '+(tab==="journal"?'aria-current="page" disabled':'')+'>'+ico('bookmark')+'</button><button id="session-menu" class="menu-access" data-action="session-menu" aria-label="Menu permainan">☰</button></div></div><div class="inventory">'+Object.entries(s.inventory).map(([k,v])=>'<button class="resource-button '+(v===0?'resource-zero':'')+'" data-action="help" data-value="'+k+'" aria-label="'+esc(resourceLabel(k))+' '+v+', lihat penjelasan"><b>'+ico(k)+v+'</b><span>'+esc(k==='information'?'Info':resourceLabel(k))+'</span></button>').join("")+'<button id="party-open" class="resource-button party-access '+alignment(s)+'" data-action="party-open" aria-label="Party '+s.party.length+' anggota, efek Potion '+esc(potionEffects(s))+', buka detail" '+'aria-haspopup="dialog"'+ '><b>'+ico('party')+s.party.length+'</b><span>Party ›</span>'+(alignment(s)==="neutral"?"":'<span class="party-alignment">'+(alignment(s)==="good"?"Protect":"Silence")+'</span>')+'</button></div>';
+function render(){let s=state();$("adventure-floating").hidden=tab!=="journal";$("primary-nav").hidden=tab==="journal";$("story-tab").setAttribute("aria-current",tab==="adventure"?"page":"false");$("resources-tab").setAttribute("aria-current",tab==="resources"?"page":"false");main.classList.toggle("detail-view",tab==="journal");$("header").classList.remove("hidden");main.classList.remove("hidden");$("header").innerHTML='<div class="headrow"><span class="eyebrow">The Last Tribute</span><div class="head-controls"><button class="head-time" data-action="help" data-value="time" aria-label="Time '+s.elapsed+' dari 15, lihat penjelasan">'+'Time '+s.elapsed+'/15</button><button id="session-menu" class="menu-access" data-action="session-menu" aria-label="Menu permainan">☰</button></div></div>';
 if(tab==="journal"){drawJournal();return}
 if(tab==="resources"){main.innerHTML=resourcesPage(s);return}
 main.innerHTML='<section class="story"><p class="eyebrow">'+(s.debug?"Uji Battle":s.location==="15"?"The River":s.location<="10"?"The Village":"The Forest")+'</p><h1>'+esc(data.location)+(revisited(s)?'<span class="page-memory" title="Pernah dikunjungi" aria-label="Pernah dikunjungi">'+ico('bookmark')+'</span>':'')+'</h1><p>'+esc(data.story)+'</p></section>'+(s.status!=="active"?feedback():"");
