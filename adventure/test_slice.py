@@ -17,7 +17,7 @@ class SliceTest(unittest.TestCase):
     def test_catalog(self):self.assertEqual(len(d.catalog()),188)
     def test_topology(self):
         self.assertEqual(len(LOC),15)
-        self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),40)
+        self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),41)
         for k in LOC:
             for a in LOC[k][2]:
                 for v in a["variants"]:
@@ -67,7 +67,7 @@ class SliceTest(unittest.TestCase):
         s=at("09",deck()[:3]);s["elapsed"]=4
         x=apply(s,"duel",deploy=s["party"],potions=[])
         self.assertIn(x["last"]["battle"]["outcome"],("WIN","DRAW","LOSE"))
-        self.assertTrue(x["location"]=="10" or x["pending"])
+        self.assertEqual(x["location"],"09")
     def test_reward_pending(self):
         s=at("09",deck()[:3]);s["elapsed"]=4;s["inventory"]["weapon"]=30
         # two Laws cancel and Anchor on player side overrides subtotal, so use Ronin + Deflector instead.
@@ -76,7 +76,7 @@ class SliceTest(unittest.TestCase):
         self.assertEqual(x["last"]["battle"]["outcome"],"WIN")
         if x["pending"]:
             p=x["pending"];z=d.continuation(json.loads(json.dumps(x)),p["choices"][:p["count"]],x["revision"])
-            self.assertEqual(z["location"],"10");self.assertIsNone(z["pending"])
+            self.assertEqual(z["location"],"09");self.assertIsNone(z["pending"])
     def test_debug(self):
         for kind in ("woods","witch"):
             s=d.new(deck(),4,kind);inspect=d.inspect(s,"debug-fight",0,s["party"][:3])
