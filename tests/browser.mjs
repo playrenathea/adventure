@@ -111,7 +111,7 @@ try {
   assert.equal(await page.evaluate(()=>localStorage.getItem(key)),beforeRestart);
   assert.equal(await page.locator("#sheet").isVisible(),false);
   await openJournal();assert.match(await page.locator(".journey-label").innerText(),/Page 1\/30.*Village/);assert.equal(await page.locator(".journey-track .current").count(),1);await page.locator("#journal-back").click();
-  assert.equal(await page.locator('[data-value="chief"] .summary [data-icon="recruit"]').count(),1);assert.equal(await page.locator('[data-value="chief"] .summary [data-icon="information"]').count(),1);assert.doesNotMatch(await page.locator('[data-value="chief"] .summary').innerText(),/\d/);
+  assert.equal(await page.locator('[data-value="chief"].locked').count(),1);assert.equal(await page.locator('[data-value="chief"] .activity-symbols').count(),0);assert.equal(await page.locator('[data-value="chief"] .time').getAttribute("aria-label"),"Terkunci");assert((await page.locator('[data-value="chief"] .flavor').innerText()).trim().length>0);
   await page.locator('[data-action="activity"][data-value="chief"]').click();
   assert.equal(await page.locator("#sheet .requirements").count(),0);
   assert.match(await page.locator("#sheet .reward-group").innerText(),/Reward.*Recruit 1 dengan Law.*3 Information.*Syarat/s);
