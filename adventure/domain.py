@@ -35,9 +35,20 @@ def new(deck,seed,debug=None):
         s["location"]="13" if debug=="woods" else "14";s["inventory"].update(potion=3,weapon=1);s["party"]+=s["pool"][:3];s["pool"]=s["pool"][3:]
     return validate(memory_ready(s,partial=False))
 def memory_ready(s,partial=True):
-    if "memory" in s:return s
+    if "memory" in s and "activity_seed" in s["memory"]:return s
     out=copy.deepcopy(s)
-    out["memory"]={"version":1,"partial":partial,"start":{"location":s["location"],"elapsed":s["elapsed"],"party":list(s["party"])},"events":[]}
+    if "memory" not in out:
+        out["memory"]={"version":1,"partial":partial,"start":{"location":s["location"],"elapsed":s["elapsed"],"party":list(s["party"])},"events":[]}
+    # Preserve evidence of committed actions in the current visit of legacy
+    # saves, without inventing earlier history. The seed survives movement.
+    current={}
+    for e in out["memory"]["events"]:
+        if e.get("kind")=="activity" and e.get("origin")==s["location"]:
+            aid=e.get("activity_id")
+            current[aid]=current.get(aid,0)+1
+        if e.get("origin")!=e.get("destination"):current={}
+    missing={aid:n-current.get(aid,0) for aid,n in s["visit"]["attempts"].items() if n>current.get(aid,0)}
+    out["memory"]["activity_seed"]={s["location"]:missing} if missing else {}
     return out
 def record_event(before,out,kind,aid=None):
     last=out.get("last") or {}
@@ -76,11 +87,13 @@ def activity_count(s,aid):
     # Memory is persistent; never count a pending continuation twice.
     events=(s.get("memory") or {}).get("events",[])
     known=sum(e.get("kind")=="activity" and e.get("origin")==s["location"] and e.get("activity_id")==aid for e in events)
-    # For a partial legacy save, the current visit may predate its memory.
-    return max(known,s["visit"]["attempts"].get(aid,0))
+    seed=(s.get("memory") or {}).get("activity_seed",{}).get(s["location"],{}).get(aid,0)
+    return max(known+seed,s["visit"]["attempts"].get(aid,0))
 def crime_count(s):
     # Only recorded thefts are known; old partial saves have no fabricated past.
-    return sum(e.get("kind")=="activity" and (e.get("origin"),e.get("activity_id")) in (("04","pickpocket"),("06","steal")) for e in (s.get("memory") or {}).get("events",[]))
+    m=s.get("memory") or {}
+    keys=(("04","pickpocket"),("06","steal"))
+    return sum(e.get("kind")=="activity" and (e.get("origin"),e.get("activity_id")) in keys for e in m.get("events",[]))+sum(m.get("activity_seed",{}).get(loc,{}).get(aid,0) for loc,aid in keys)
 def elapsed_check(s,value):
     if isinstance(value,list):
         op,n=value

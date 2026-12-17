@@ -70,3 +70,6 @@ class VillageRedesign(unittest.TestCase):
         s=at("03");del s["memory"];s["visit"]["attempts"]["welcome"]=1
         self.assertFalse(opt(s,"welcome")["available"])
         self.assertNotIn("memory",s)
+        x=apply(s,"move",destination="01")
+        x=apply(x,"move",destination="03")
+        self.assertFalse(opt(x,"welcome")["available"])

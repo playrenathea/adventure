@@ -244,7 +244,7 @@ function consequence(m){
  if(v.selection){const x=v.selection,n=i.selection.length;if(n<x.min||n>x.max){valid=false;issues.push("Pilih "+(x.min===x.max?x.min:x.min+"–"+x.max)+" anggota "+(x.kind==="toll"?"yang ikut":"yang ditinggalkan")+".");}if(x.kind==="toll"){add(cost,{gold:n*x.gold_per});if(n){notes.push("Party: "+s.party.length+" → "+n);const removed=s.party.filter(id=>!i.selection.includes(id));if(removed.length)notes.push("Ditinggalkan: "+removed.map(cardName).join(", "))}}else{if(x.weapon_loss)add(cost,{weapon:x.weapon_loss});notes.push("Kartu ditinggalkan: "+n+" / "+x.max+(n?" · "+i.selection.map(cardName).join(", "):""))}}
  if(v.recruit&&!v.repeat){if(v.random)notes.push("1 kartu acak bergabung");else if(i.recruit.length===1)notes.push(cardName(i.recruit[0])+" bergabung");else {valid=false;issues.push("Pilih 1 anggota yang akan direkrut.");}}
  if(v.battle){add(cost,{potion:m.potions.length});notes.push("Hasil Battle, bonus, dan konsekuensi kemenangan/kekalahan belum diketahui.")}
- if(v.deed)notes.push(v.deed==="good"?"Good Deed":"Bad Deed");
+ if(v.deed)notes.push((v.deed==="good"?"Good Deed":"Bad Deed")+(v.crime_attempt?" jika berhasil":""));
  if(v.dice_route)notes.push("Tujuan ditentukan hasil dadu"+(v.dice_choice?" dan pilihan kalian":""));
  else if(v.followup)notes.push("Lanjutkan ke Exit the Woods; pilihan berikutnya mungkin membutuhkan Information.");
  else if(v.move&&!v.battle&&i.destination)notes.push("Tujuan: "+destinationLabel(i.destination,m.a.id));
