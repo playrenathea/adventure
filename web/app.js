@@ -270,7 +270,7 @@ function deedsPanel(s){return '<section class="deeds-panel"><h2>Deeds</h2>'+["go
 let journalScroll=0,journalMember="";
 function drawJournal(){main.innerHTML=renderJournal();$("journal-member").onchange=journalFilter}
 function memberName(id){const identity=state().identities?.[id];return cardName(id)+(identity?" ("+identityLabel(identity)+")":"")}
-function memberMarkup(id){const identity=state().identities?.[id];return '<span class="member-name">'+esc(cardName(id))+'</span>'+(identity?' <span class="member-origin">('+esc(identityLabel(identity))+')</span>':'')}
+function memberMarkup(id){const identity=state().identities?.[id];return '<span class="member-ref"><span class="member-name">'+esc(cardName(id))+'</span>'+(identity?' <span class="member-origin">('+esc(identityLabel(identity))+')</span>':'')+'</span>'}
 function memberList(ids){return ids.map(memberMarkup).join(", ")}
 function exitLabel(aid){return aid==="toll"?"Ditinggalkan":"Keluar dari rombongan"}
 function eventRow(e){
