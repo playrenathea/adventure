@@ -2,7 +2,7 @@
   "id": "10",
   "title": "Gerbang Desa",
   "kind": "location",
-  "narrative": "Para penjaga memeriksa persediaan yang dibawa keluar desa. Di luar pagar, jalan menuju hutan terbentang.",
+  "narrative": "Para penjaga memeriksa persediaan yang dibawa keluar desa. Di luar pagar, jalan menuju hutan terbentang. “Siapkan rombongan dan bekal kalian selagi masih di desa. Jangan sampai kalian baru menyesal setelah masuk ke hutan,” pesan seorang penjaga.",
   "activities": [
     {
       "id": "fellow",
@@ -207,7 +207,7 @@
         }
       ],
       "narrative": {
-        "opportunity": "Beberapa pengelana mengaku mengenal jalan lama menuju sungai, jauh dari jalur yang biasa dilalui warga.",
+        "opportunity": "Beberapa pengelana mengaku mengenal jalan lama menuju sungai, jauh dari jalur yang biasa dilalui warga. Perjalanan itu mungkin lebih singkat, tetapi belum tentu lebih aman.",
         "action": "Para pengelana menawarkan beberapa cara menempuh jalan lama. Kalian dapat merundingkan biaya perjalanan.",
         "obstacle": {
           "default": "Para pengelana memeriksa bawaan mereka sambil membicarakan keadaan jalan yang akan ditempuh.",
