@@ -3,6 +3,7 @@
   "title": "Pondok Penyihir",
   "kind": "location",
   "narrative": "Di tengah hutan berdiri sebuah pondok. Seorang perempuan sedang menjemur tanaman obat di depan pintu. Kalian menduga dialah penyihir jahat yang sering diceritakan warga desa. “Ada perlu apa?” tanyanya.",
+  "rewind": {"hint": "Sang penyihir menawarkan cara mengubah takdir.", "warning": "“Aku bisa mengembalikan kalian ke masa lalu. Tapi begitu waktunya berubah, tak ada jalan kembali ke kehidupan kalian sekarang.”"},
   "activities": [
     {
       "id": "fight-witch",

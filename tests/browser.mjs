@@ -10,7 +10,7 @@ try {
   await page.locator("#random").waitFor({timeout:60000});
   assert.equal(await page.locator("#catalog").count(),0);
   assert.match(await page.locator("main .story").innerText(),/Lima belas jam lagi.*naga akan terbang menuju desa/s);
-  assert.match(await page.locator("main .story").innerText(),/Meski demikian, beberapa warga dan pengelana bersedia mencoba\. Siapakah mereka\?/);
+  assert.match(await page.locator("main .story").innerText(),/Meski demikian, beberapa warga dan pengelana bersedia mencoba\.\s+Seperti apakah mereka\?/);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.locator("#random").click();
   assert.equal(await page.locator("#setup-selection .card").count(),9);
@@ -163,14 +163,14 @@ try {
   const deploy=page.locator('#sheet [data-action="deploy"]');
   for(let i=0;i<3;i++)await deploy.nth(i).click();
   assert.match(await page.locator("#sheet").innerText(),/Maks. 3 anggota/);
-  await confirm();await page.locator('[data-action="back-deploy"]').waitFor();
+  await page.locator('[data-action="choose-potion"]').click();await page.locator('[data-action="back-deploy"]').waitFor();
   assert.match(await page.locator("#sheet").innerText(),/Efek yang diizinkan/);
   const potion=page.locator('#sheet [data-action="potion"]:enabled').first();
   if(await potion.count())await potion.click();
   await page.locator('[data-action="back-deploy"]').click();
   await page.waitForFunction(()=>modal?.stage==="deploy"&&!busy);
   assert.equal(await page.locator('#sheet [data-action="deploy"][aria-pressed="true"]').count(),3);
-  await confirm();await page.locator('[data-action="back-deploy"]').waitFor();
+  await page.locator('[data-action="choose-potion"]').click();await page.locator('[data-action="back-deploy"]').waitFor();
   assert.equal(await page.locator('#sheet [data-action="unpot"]').count(),0);
   assert.equal(await page.evaluate(()=>JSON.stringify(state())),beforeBattle);
   await page.locator('#sheet [data-action="close"]').click();assert.doesNotMatch(await page.locator('[data-action="activity"][data-value="sleeping-brew"] .summary').innerText(),/12 Information|6 Potion|tanpa biaya/);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="terminal"]').count(),1);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="battle"]').count(),1);await act("sleeping-brew");assert.match(await page.locator("#consequence-preview").innerText(),/Potion.*−6/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
@@ -241,6 +241,39 @@ try {
   assert.match(await page.locator(".epilogue").innerText(),/Too Late/);
   assert.match(await page.locator(".epilogue").innerText(),/Seandainya kalian mengetahui semua ini sebelum berangkat/);
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  // Rewind is a deliberate location-only action; choose a completed checkpoint.
+  await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;let x=await rpc("commit",{state:s,aid:"move",index:0,inputs:{destination:"02"},revision:s.revision});x=await rpc("commit",{state:x.state,aid:"study",index:0,inputs:{},revision:x.state.revision});setData(x);tab="adventure";render()},deck);
+  await page.locator('[data-action="rewind-open"]').click();
+  assert.match(await page.locator("#sheet").innerText(),/tidak bisa kembali/i);
+  await page.locator('[data-action="rewind-select"]').first().click();
+  await page.locator('[data-action="rewind-confirm"]').click();
+  await page.waitForFunction(()=>state().memory.rewind_used&&!busy);
+  assert.equal(await page.evaluate(()=>state().inventory.information),0);
+  assert.deepEqual(await page.evaluate(()=>state().deeds),{good:true,bad:true});
+  await confirm();
+  assert(await page.locator('[data-action="rewind-open"]').isDisabled());
+  await page.reload();await page.locator('[data-action="rewind-open"]').waitFor({timeout:60000});
+  assert(await page.locator('[data-action="rewind-open"]').isDisabled());
+  // Direct Battle, loss recap, reload before and after accepting mandatory retry.
+  await page.evaluate(async()=>{const ids=["Anchor","Arbitrator","Immortal","Ronin","Deflector","Blue Mage","Bard","Proctor","Technomancer"].map(n=>cards.find(c=>c.name===n).id);let s=(await rpc("new",{deck:ids,seed:42})).state;s.location="13";s.party=ids.slice(0,3);s.pool=ids.slice(3);s.inventory.potion=2;setData(await rpc("screen",{state:s}));tab="adventure";render()});
+  await act("fight-spiders");await page.locator('[data-action="deploy"]').first().click();
+  assert.match(await page.locator(".battle-resources").innerText(),/2 Potion/);
+  assert.doesNotMatch(await page.locator("#consequence-preview").innerText(),/Weapon: \+/);
+  await confirm();await page.locator('[data-action="retry-accept"]').waitFor();
+  assert.match(await page.locator("#sheet").innerText(),/Kalah/);
+  await page.reload();await page.locator('[data-action="retry-accept"]').waitFor({timeout:60000});
+  await page.locator('[data-action="retry-accept"]').click();
+  await page.locator('[data-action="deploy"]').first().waitFor();
+  await page.reload();await page.locator('[data-action="deploy"]').first().waitFor({timeout:60000});
+  assert.equal(await page.locator('#sheet [data-action="close"]').count(),0);
+  await page.locator('[data-action="deploy"]').first().click();
+  await page.locator('[data-action="choose-potion"]').click();
+  await page.locator('[data-action="back-deploy"]').waitFor();
+  assert(await page.locator(".status-effect .ico-protect,.status-effect .ico-silence").count()>0);
+  assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await page.locator('[data-action="back-deploy"]').click();await page.waitForFunction(()=>modal?.stage==="deploy"&&!busy);
+  await confirm();await page.waitForFunction(()=>state().status==="game_over"&&!busy);
+  assert.equal(await page.evaluate(()=>state().elapsed),2);
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
