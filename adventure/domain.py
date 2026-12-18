@@ -3,6 +3,8 @@ State snapshot is immutable to callers; commit copies, validates, resolves, retu
 Based on Batch 02 state contract; no arbitrary client-supplied effects.
 """
 import copy,json,operator
+from dataclasses import replace
+from functools import lru_cache
 from hashlib import sha256
 from renathea.arena_core.parser import load_class_catalog
 from adventure.content import LOC,TRAINING,NEXT,MANIFEST,PAGES
@@ -15,6 +17,58 @@ def req(test,msg):
 def viewcard(c):
     return {"id":c.class_id,"name":c.class_name.replace("Adventure NPC: ",""),"pool":c.class_pool,"raw":c.raw_power,"roles":[str(r) for r in c.roles],"skills":[x.text for x in c.skills],"skill_types":[type(x).__name__.removesuffix("Skill") for x in c.skills]}
 def catalog():return [viewcard(c) for c in CAT.values()]
+
+# Special items reference immutable official skills; no custom engine rules.
+SPECIAL={
+    "potion":{"title":"Ramuan Spesial","price":7,"count":5,"types":{"Law","Passive","Copy"},"roles":("Magic","Support"),"location":"05","activities":("lead","brew","buy")},
+    "weapon":{"title":"Senjata Spesial","price":6,"count":9,"types":{"Powerup","Silence","Protect"},"roles":("Melee","Tank","Agility"),"location":"06","activities":("weapons","blacksmith")},
+}
+SKILLS={f"{cid}:{i}":skill for cid,c in CAT.items() for i,skill in enumerate(c.skills)}
+def skill_key(skill):return replace(skill,text="")
+def skill_view(key):
+    skill=SKILLS[key]
+    return {"id":key,"type":str(skill.skill_type),"text":skill.text}
+@lru_cache(maxsize=256)
+def special_catalog(deck,seed,kind):
+    rules=SPECIAL[kind]
+    seen={skill_key(skill) for cid in deck for skill in CAT[cid].skills}
+    candidates=[]
+    for key,skill in SKILLS.items():
+        if str(skill.skill_type) not in rules["types"] or skill_key(skill) in seen:continue
+        seen.add(skill_key(skill));candidates.append(key)
+    # Independent of encounter RNG; opening a shop never changes a roll.
+    candidates.sort(key=lambda key:sha256(f"{seed}:{kind}:{key}".encode()).digest())
+    return tuple(candidates[:rules["count"]])
+def special_choices(s,kind):
+    return special_catalog(tuple(s["deck"]),s.get("special_seed",":".join(s["deck"])),kind)
+def special_item(s,kind):return s.get("special",{}).get(kind)
+def party_class(s,cid):
+    c=CAT[cid];item=special_item(s,"weapon")
+    if item and item["target"]==cid and cid in s["party"]:
+        return replace(c,skills=(*c.skills,SKILLS[item["id"]]))
+    return c
+def item_view(s,kind):
+    item=special_item(s,kind)
+    if not item:return None
+    return {**item,**skill_view(item["id"]),"lost":kind=="weapon" and item["target"] not in s["party"]}
+def special_qualifications(s,kind):
+    rules=SPECIAL[kind]
+    checks=[communication_check(s,{"role":r}) for r in rules["roles"]]
+    done=any(e.get("kind")=="activity" and e.get("origin")==rules["location"] and e.get("activity_id") in rules["activities"] and not e.get("caught") for e in s.get("memory",{}).get("events",[]))
+    if s["location"]==rules["location"]:
+        done=done or any(s["visit"]["successes"].get(a,0) for a in rules["activities"])
+    checks.append({"text":"Sudah berhasil melakukan 1 aktivitas lain di sini (bukan mencuri atau berpindah)","met":done,"actual":""})
+    return checks
+def apply_special_potion(s,p,en,pos):
+    item=special_item(s,"potion")
+    if pos is None:return None
+    req(item and not item.get("used"),"Ramuan Spesial tidak tersedia.")
+    req(isinstance(pos,(list,tuple)) and len(pos)==2 and type(pos[0])==int and pos[0] in (0,1) and type(pos[1])==int and 0<=pos[1]<len((p,en)[pos[0]]),"Target Ramuan Spesial tidak valid.")
+    team=(p,en)[pos[0]];c=team[pos[1]];skill=SKILLS[item["id"]]
+    req(skill_key(skill) not in {skill_key(x) for x in c.skills},"Target sudah memiliki skill ini.")
+    team[pos[1]]=replace(c,skills=(*c.skills,skill))
+    return {**skill_view(item["id"]),"side":pos[0],"target":c.class_id if pos[0]==0 else viewcard(c)["name"],"index":pos[1]}
+
 def rng(s,n):
     req(n>0,"Tidak ada pilihan acak.")
     limit=(2**32//n)*n
@@ -30,6 +84,7 @@ def new(deck,seed,debug=None):
     for i in range(8,0,-1):
         j=rng(s,i+1);d[i],d[j]=d[j],d[i]
     s["party"],s["pool"]=d[:3],d[3:]
+    s["special_seed"]=int(seed)&0xffffffff
     s["identities"]={i:"Companion" for i in s["party"]}
     if debug:
         s["location"]="13" if debug=="woods" else "14";s["inventory"].update(potion=3,weapon=1);s["party"]+=s["pool"][:3];s["pool"]=s["pool"][3:]
@@ -89,6 +144,7 @@ def record_event(before,out,kind,aid=None):
         if last.get("deed"):event["deed"]=last["deed"]
         if last.get("caught"):event["caught"]=True
         if "crime_attempt" in last:event["crime_attempt"]=last["crime_attempt"]
+    if last.get("special"):event["special"]=copy.deepcopy(last["special"])
     if last.get("retry"):event["retry"]=True
     if kind=="rewind":event["deeds"]=["good","bad"]
     save_checkpoint(before,out["memory"])
@@ -106,6 +162,10 @@ def validate(s):
     req(s["status"]!="active" or (s["elapsed"]<15 and s["party"]),"Active state tidak valid.")
     req(s["status"]=="active" or s["pending"] is None,"Terminal pending.")
     req(type(s["revision"])==int and s["revision"]>=0 and type(s["rng"])==int and 0<=s["rng"]<2**32,"Save tidak valid.")
+    for kind,item in s.get("special",{}).items():
+        req(kind in SPECIAL and isinstance(item,dict) and item.get("id") in special_choices(s,kind),"Item spesial tidak valid.")
+        if kind=="weapon":req(item.get("target") in s["party"]+s["removed"],"Pemilik Senjata Spesial tidak valid.")
+        else:req(type(item.get("used"))==bool,"Status Ramuan Spesial tidak valid.")
     return s
 def match(c,f):
     if "all" in f:return all(match(c,x) for x in f["all"])
@@ -139,7 +199,7 @@ def cond(s,f):
         op,n=f["size"];return {"==":operator.eq,"<=":operator.le,">=":operator.ge}[op](len(s["party"]),n)
     if "elapsed" in f:return elapsed_check(s,f["elapsed"])
     if "not" in f:return not cond(s,f["not"])
-    return any(match(CAT[i],f) for i in s["party"])
+    return any(match(party_class(s,i),f) for i in s["party"])
 def label(f):
     if "deed" in f:return f["deed"].title()+" Deed"
     if "success" in f:return "Sudah berhasil melakukan aktivitas di sini"
@@ -185,8 +245,14 @@ def amounts(v):return ", ".join(f"{n} {k.title()}" for k,n in v.items() if n)
 def affordable(s,c):return all(s["inventory"][k]>=v for k,v in c.items())
 def eligible(s,f):return [i for i in s["pool"] if match(CAT[i],f)]
 def options(s,v,aid=None):
+    special=None
+    if kind:=v.get("special"):
+        checks=special_qualifications(s,kind);free=all(c["met"] for c in checks)
+        v={**v,"cost":{} if free else {"gold":SPECIAL[kind]["price"]}}
+        special={"kind":kind,"title":SPECIAL[kind]["title"],"free":free,"checks":checks,"price":SPECIAL[kind]["price"],"choices":[skill_view(key) for key in special_choices(s,kind)]}
     condition_checks=[{"condition":label(f),"met":cond(s,f),"failure":("Party sudah memiliki "+label(f["not"])) if "not" in f else ("Syarat belum terpenuhi: "+label(f))} for f in v.get("when",[])]
     reason=[c["failure"] for c in condition_checks if not c["met"]]
+    if special and special_item(s,special["kind"]):reason.append("Jatah item spesial sudah digunakan.")
     if v.get("once") and s["visit"]["attempts"].get(aid,0):reason.append("Hanya 1 kali per kunjungan.")
     count_used=activity_count(s,aid)
     limit=v.get("limit")
@@ -230,7 +296,7 @@ def options(s,v,aid=None):
     t=v.get("time",1)
     can_rush=t=="move" and not s["visit"]["attempts"] and s["inventory"]["information"]>=1
     if t=="move":t=0 if s["visit"]["attempts"] else 1
-    return {"tracker":{"used":count_used,"limit":limit},"crime_attempt":crime,"optional_free":v.get("optional_free"),"communication":{"checks":[{**communication_check(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[communication_check(s,f) for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"candidate_check":{"text":communication_label(s,v["recruit"],True),"met":bool(choices),"actual":f"{len(choices)} kandidat sesuai dari {len(s['pool'])} cadangan"} if "recruit" in v else None,"once_check":{"text":"Sekali per kunjungan","met":not bool(s["visit"]["attempts"].get(aid,0)),"actual":"Sudah dilakukan" if s["visit"]["attempts"].get(aid,0) else ""} if v.get("once") else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
+    return {"special":special,"tracker":{"used":count_used,"limit":limit},"crime_attempt":crime,"optional_free":v.get("optional_free"),"communication":{"checks":[{**communication_check(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[communication_check(s,f) for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"candidate_check":{"text":communication_label(s,v["recruit"],True),"met":bool(choices),"actual":f"{len(choices)} kandidat sesuai dari {len(s['pool'])} cadangan"} if "recruit" in v else None,"once_check":{"text":"Sekali per kunjungan","met":not bool(s["visit"]["attempts"].get(aid,0)),"actual":"Sudah dilakukan" if s["visit"]["attempts"].get(aid,0) else ""} if v.get("once") else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
 def activities(s):
     if s["status"]!="active" or s["pending"]:return []
     if s["debug"]:return [{"id":"debug-fight","title":"Debug battle","flavor":"Fixture terpisah, bukan perjalanan normal.","variants":[dict(label="",battle=s["debug"])]}]
@@ -246,7 +312,7 @@ def screen(s):
     out=[]
     for a in activities(s):
         out.append({**a,"variants":[options(s,v,a["id"]) for v in a["variants"]]})
-    return {"state":s,"location":name,"story":story,"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
+    return {"state":s,"location":name,"story":story,"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"special":{k:item_view(s,k) for k in SPECIAL},"party_cards":{cid:viewcard(party_class(s,cid)) for cid in s["party"]},"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
 def take(s,cost):
     req(affordable(s,cost),"Resource tidak cukup.")
     for k,n in cost.items():s["inventory"][k]-=n
@@ -275,7 +341,7 @@ def allowed(s):
     return ["Protect"] if g and not b else ["Silence"] if b and not g else ["Protect","Silence"]
 def formation(s,kind,deploy):
     req(1<=len(deploy)<=3 and len(set(deploy))==len(deploy) and set(deploy)<=set(s["party"]),"DEPLOY 1–3 kartu unik.")
-    p=[CAT[i] for i in deploy];en=enemy_for(kind,[CAT[i] for i in s["party"]],p);return p,en
+    p=[party_class(s,i) for i in deploy];en=enemy_for(kind,[party_class(s,i) for i in s["party"]],p);return p,en
 def retry_activity(s):
     p=s["pending"];a=next(a for a in LOC[s["location"]][2] if a["id"]==p["aid"])
     v=options(s,a["variants"][p["index"]],a["id"])
@@ -298,15 +364,18 @@ def retry_decision(s,accept,revision):
         return validate(out)
     out["pending"]=None;out["status"]="game_over"
     return record_event(s,out,"retry_declined",p["aid"])
-def inspect(s,aid,index,deploy=None):
+def inspect(s,aid,index,deploy=None,special_target=None):
     a,o,_=battle_context(s,aid,index);req(o["available"] and o["battle"],"Battle tidak tersedia.")
     kind=o["battle"];en=ROSTERS[kind]
     if not deploy:return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":[]}
     p,en=formation(s,kind,deploy)
+    item=special_item(s,"potion")
+    possible=[(i,j) for i,team in enumerate((p,en)) for j,c in enumerate(team) if item and not item["used"] and skill_key(SKILLS[item["id"]]) not in {skill_key(x) for x in c.skills}]
+    apply_special_potion(s,p,en,special_target)
     targets=[]
     for i,team in enumerate([p,en]):
         for j,c in enumerate(team):
-            targets.append({"pos":[i,j],"card":viewcard(c),"allowed":[k for k in allowed(s) if accepts(p,en,k,(i,j))]})
+            targets.append({"pos":[i,j],"card":viewcard(c),"special_allowed":(i,j) in possible,"allowed":[k for k in allowed(s) if accepts(p,en,k,(i,j))]})
     return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":targets}
 def commit(s,aid,index,inputs,revision):
     s=memory_ready(s)
@@ -348,9 +417,16 @@ def commit(s,aid,index,inputs,revision):
             req(rate["max"] is None or n<=rate["max"],"Melebihi batas kurs.")
             for k,d in rate["delta"].items():exchange[k]+=n*d
         req(all(s["inventory"][k]+n>=0 for k,n in exchange.items()) and any(exchange.values()),"Transaksi tidak terjangkau/tidak mengubah inventory.")
-    p=en=None;pot=[]
+    special_purchase=None
+    if o.get("special"):
+        kind=o["special"]["kind"];key=inputs.get("special_skill")
+        req(key in special_choices(s,kind),"Pilih skill yang tersedia.")
+        special_purchase={"id":key,"used":False} if kind=="potion" else {"id":key,"target":inputs.get("special_owner")}
+        if kind=="weapon":req(special_purchase["target"] in s["party"],"Pilih anggota Party.")
+    p=en=None;pot=[];special_potion=None
     if o["battle"]:
         p,en=formation(s,o["battle"],inputs.get("deploy",[]))
+        special_potion=apply_special_potion(s,p,en,inputs.get("special_target"))
         pot=inputs.get("potions",[]);req(len(pot)<=s["inventory"]["potion"],"Potion tidak cukup.")
         used=set()
         for effect,pos in pot:
@@ -373,6 +449,10 @@ def commit(s,aid,index,inputs,revision):
             out["status"]="game_over"
             return record_event(s,out,"activity",aid)
     take(out,cost);add(out,gain)
+    if special_purchase:
+        out.setdefault("special",{})[o["special"]["kind"]]=special_purchase
+        out["last"]["special"]={"kind":o["special"]["kind"],**skill_view(special_purchase["id"]),**special_purchase}
+    if special_potion:out["special"]["potion"]["used"]=True
     if removed:remove_cards(out,removed);out["last"]["removed"]=removed
     if weapon_loss:out["inventory"]["weapon"]-=weapon_loss;out["last"]["weapon_loss"]=weapon_loss
     out["visit"]["attempts"][aid]=out["visit"]["attempts"].get(aid,0)+1
@@ -397,6 +477,7 @@ def commit(s,aid,index,inputs,revision):
     if o["battle"]:
         arena,totals=battle(p,en,out["inventory"]["weapon"],[(k,tuple(pos)) for k,pos in pot]);result=detail(arena,totals,out["inventory"]["weapon"]);out["last"]["battle"]=result
         out["last"]["battle_evidence"]={"participants":list(inputs.get("deploy",[])),"potions":[{"effect":k,"side":pos[0],"target":inputs["deploy"][pos[1]] if pos[0]==0 else result["teams"][1][pos[1]]["name"],"index":pos[1]} for k,pos in pot]}
+        if special_potion:out["last"]["battle_evidence"]["special_potion"]=special_potion
         success=result["outcome"]=="WIN"
         if s["debug"]:out["status"]="debug_complete";return record_event(s,out,"activity",aid)
         if o["battle"]=="training":
@@ -456,7 +537,7 @@ def dispatch(payload):
         return json.dumps({"premise":"" if s["debug"] else MANIFEST["narrative_metadata"]["premise"],"start":label(m["start"]["location"]),"start_time":m["start"]["elapsed"],"members":[member(i,ids,names) for i in m["start"]["party"]],"partial":m["partial"],"blocks":compose(m,ids,names),"location":label(s["location"]),"status":s["status"],"elapsed":s["elapsed"],"party_count":len(s["party"]),"removed_count":len(s["removed"])})
     if cmd=="rewind":return json.dumps(screen(rewind(s,p["target"],p["revision"])))
     if cmd=="retry_decision":return json.dumps(screen(retry_decision(s,p["accept"],p["revision"])))
-    if cmd=="inspect":return json.dumps(inspect(s,p["aid"],p["index"],p.get("deploy")))
+    if cmd=="inspect":return json.dumps(inspect(s,p["aid"],p["index"],p.get("deploy"),p.get("special_target")))
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))
     raise ValueError("Command tidak dikenal.")

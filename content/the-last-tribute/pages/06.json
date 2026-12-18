@@ -60,6 +60,31 @@
       }
     },
     {
+      "id": "special-weapon",
+      "title": "Senjata Spesial",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "special": "weapon",
+          "limit": 1
+        }
+      ],
+      "narrative": {
+        "opportunity": "Beberapa senjata hasil tempa istimewa tersimpan terpisah dari pesanan warga.",
+        "action": "“Ini hasil tempa terbaikku. Pilih satu yang cocok dengan petarung kalian.”",
+        "action_free": "“Rombongan kalian punya petarung yang beragam. Senjata ini tak akan sia-sia di tangan kalian. Ambillah satu.”",
+        "obstacle": {
+          "default": "“Senjata semacam ini tak mudah dibuat. Harganya sepadan.”"
+        },
+        "outcome": {
+          "default": "Pandai besi menyerahkan senjata pilihan kepada pemilik barunya."
+        },
+        "opportunity_exhausted": "Pandai besi sudah menyerahkan satu senjata istimewa kepada rombongan kalian."
+      }
+    },
+    {
       "id": "blacksmith",
       "title": "Bantu Pandai Besi",
       "flavor": "",

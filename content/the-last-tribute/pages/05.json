@@ -117,6 +117,31 @@
       }
     },
     {
+      "id": "special-potion",
+      "title": "Ramuan Spesial",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "special": "potion",
+          "limit": 1
+        }
+      ],
+      "narrative": {
+        "opportunity": "Di rak paling atas, tersimpan beberapa bahan langka yang belum diracik.",
+        "action": "“Bahannya terbatas. Aku bisa membuat salah satu dari lima ramuan ini.”",
+        "action_free": "“Kalian rupanya paham meracik ramuan. Bantu aku mengolah bahan ini; tak perlu membayar.”",
+        "obstacle": {
+          "default": "“Bahan-bahan ini sulit dicari. Aku tak bisa menjual ramuannya lebih murah.”"
+        },
+        "outcome": {
+          "default": "Tabib menyerahkan sebotol ramuan khusus."
+        },
+        "opportunity_exhausted": "Bahan langka yang disiapkan untuk kalian telah digunakan."
+      }
+    },
+    {
       "id": "herbalist",
       "title": "Jalan Pintas",
       "flavor": "",

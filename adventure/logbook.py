@@ -53,12 +53,17 @@ def event_text(e,identities,names):
         for pot in potions:
             target=member(pot["target"],identities,names) if pot["side"]==0 else pot["target"]
             text+=" "+sentence("Kami menggunakan ramuan "+("perlindungan" if pot["effect"]=="Protect" else "pembungkam")+" pada "+target)
+        if pot:=b.get("special_potion"):
+            target=member(pot["target"],identities,names) if pot["side"]==0 else pot["target"]
+            text+=" "+sentence("Kami menggunakan Ramuan Spesial ("+pot["text"]+") pada "+target)
         outcome=b.get("outcome")
         text+=" "+({"WIN":"Pertarungan berhasil dimenangkan.","DRAW":"Pertarungan berakhir tanpa pemenang.","LOSE":"Kami kalah dalam pertarungan."}.get(outcome,"Pertarungan berakhir."))
         if e.get("retry"):text="Kami menolak tumbang. "+text
         if len(b.get("totals",[]))==2:text+=" Skor "+str(b["totals"][0])+" : "+str(b["totals"][1])+"."
         if aid=="fight-bandits" and e.get("deed")=="good":text+=" Kami berhasil melindungi seorang tawanan."
         if aid=="duel" and outcome=="LOSE":text+=" Para petarung membantu kami dengan bekal dan nasihat."
+    elif item:=e.get("special"):
+        text=sentence("Kami memperoleh "+("Ramuan Spesial" if item["kind"]=="potion" else "Senjata Spesial")+" ("+item["text"]+")"+(" untuk "+member(item["target"],identities,names) if item["kind"]=="weapon" else ""))
     elif aid=="ritual":text="Kami melakukan ritual terlarang."
     elif aid=="toll":text="Kami membayar penyamun agar dapat melintas."
     elif aid=="escape":text="Kami berusaha keluar dari sarang laba-laba."
