@@ -219,12 +219,12 @@
       ],
       "narrative": {
         "opportunity": "Garis-garis mantra melingkari lilin di lantai.",
-        "action": "“Aku tahu cara memanggil seorang sekutu. Tapi cara ini berbahaya.”",
+        "action": "“Aku tahu cara memanggil siluman. Tapi cara ini berbahaya.”",
         "obstacle": {
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },
         "outcome": {
-          "default": "Lingkaran mantra menyala. Seorang sekutu muncul, tetapi dua rekan kalian tak kembali."
+          "default": "Lingkaran mantra menyala. Seekor siluman muncul, tetapi dua rekan kalian tak kembali."
         }
       }
     },
@@ -286,3 +286,4 @@
     }
   ]
 }
+
