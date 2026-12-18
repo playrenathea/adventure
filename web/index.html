@@ -120,9 +120,20 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .resource-strip .resource-detail-row small{font-size:11px;white-space:nowrap}
 .resource-strip .resource-zero{color:var(--muted);opacity:.62}
 .resource-strip .resource-zero:focus-visible{opacity:1}
-.ownership{font-size:12px;font-weight:650;margin:2px 0 6px;color:var(--green)}
-.ownership.not-owned{color:var(--muted)}
-.full-deck .card:has(.not-owned){background:#f1ebe0}
+/* Shared identity hierarchy; state colours reuse the statistics palette. */
+.card .name{color:var(--story)}
+.card .identity{color:var(--muted);font-size:12px;line-height:1.4;font-weight:500}
+.card .role,.card .skill,.card .rp{color:var(--green)}
+.card .membership{display:flex;align-items:center;gap:3px;margin:2px 0 5px}
+.card .membership .ico{flex:none;margin:0;width:14px;height:14px}
+.card .membership.owned .ico{color:var(--green)}
+.full-deck .card.member-candidate,.full-deck .card.member-removed{background:#eee8db;border-color:#cbbfae}
+.full-deck .card.member-candidate .rp,.full-deck .card.member-candidate .name,.full-deck .card.member-candidate .role,.full-deck .card.member-candidate .skill,
+.full-deck .card.member-removed .rp,.full-deck .card.member-removed .name,.full-deck .card.member-removed .role,.full-deck .card.member-removed .skill{color:#716756}
+.full-deck .card.member-candidate .membership{color:#716756}
+.full-deck .card.member-removed .membership{color:#963b35}
+.member-name{font-weight:650;color:var(--ink)}
+.member-origin{font-size:.9em;font-weight:400;color:var(--muted)}
 .deeds-panel{border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
 .deeds-panel h2,.journal h2{font:700 17px var(--sans);margin:0 0 7px}
 .deed-row .ico{width:19px;height:19px}
