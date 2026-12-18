@@ -145,10 +145,10 @@ def communication_check(s,f):
     if not met:
         if "size" in f:actual=f"Sekarang {len(s['party'])}"
         elif "elapsed" in f:actual=f"Sekarang {s['elapsed']}"+(" · terlewat" if isinstance(f["elapsed"],int) and s["elapsed"]>f["elapsed"] else "")
-        elif "not" in f:actual="Sudah punya"
+        elif "not" in f:actual="Punya"
         elif "success" in f:actual="Belum berhasil"
         elif "raw_min" in f:actual="Raw Power tertinggi: "+str(max((CAT[i].raw_power for i in s["party"]),default=0))
-        else:actual="Belum punya"
+        else:actual="Tidak punya"
     return {"text":communication_label(s,f),"met":met,"actual":actual}
 def amounts(v):return ", ".join(f"{n} {k.title()}" for k,n in v.items() if n)
 def affordable(s,c):return all(s["inventory"][k]>=v for k,v in c.items())
@@ -397,3 +397,4 @@ def dispatch(payload):
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))
     raise ValueError("Command tidak dikenal.")
+
