@@ -2,7 +2,7 @@
   "id": "05",
   "title": "Toko Ramuan",
   "kind": "location",
-  "narrative": "Rak kedai dipenuhi botol ramuan dan tanaman kering. Sang peracik memperoleh bahan dari pemburu dan memasok ramuan bagi kuil.",
+  "narrative": "Aroma tanaman obat tercium begitu kalian memasuki toko. Di antara rak yang dipenuhi botol ramuan, para tabib sibuk meracik obat dan menyiapkan pesanan untuk kuil. Beberapa ikat tanaman yang baru dipetik tergeletak di atas meja.",
   "activities": [
     {
       "id": "lead",
@@ -25,18 +25,18 @@
         }
       ],
       "narrative": {
-        "opportunity": "Di samping alu tergeletak sketsa tanaman yang telah lama dicari sang peracik. Ia bertanya apakah kalian pernah melihatnya.",
-        "action": "“Benarkah? Aku ingin melihatnya dengan mata kepalaku sendiri!”",
+        "opportunity": "Di atas meja terbentang sketsa tanaman yang konon tumbuh jauh di dalam hutan. Seorang tabib telah lama mencarinya.",
+        "action": "Kalian berbagi informasi mengenai hutan. “Kalau kalian memang akan melewati daerah itu, boleh aku ikut mencari tanaman ini?”",
         "obstacle": {
-          "default": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya.",
-          "insufficient_resources": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya.",
-          "no_candidate": "Pinggiran sketsa itu dipenuhi catatan dari pencarian sebelumnya."
+          "default": "“Aku belum tahu di mana harus mencarinya. Hutan terlalu luas untuk dijelajahi tanpa petunjuk.”",
+          "insufficient_resources": "“Aku belum tahu di mana harus mencarinya. Hutan terlalu luas untuk dijelajahi tanpa petunjuk.”",
+          "no_candidate": "“Aku belum tahu di mana harus mencarinya. Hutan terlalu luas untuk dijelajahi tanpa petunjuk.”"
         },
         "outcome": {
-          "default": "Seorang peracik mengemasi perlengkapannya dan bergabung dengan kalian."
+          "default": "Tabib itu mengemasi perlengkapannya dan bergabung dengan kalian."
         },
-        "opportunity_revisited": "Seorang peracik lain tertarik pada petunjuk yang kalian bawa.",
-        "opportunity_exhausted": "Para peracik yang tersisa memilih mengurus persediaan ramuan."
+        "opportunity_revisited": "Seorang tabib lain tertarik pada informasi yang kalian bawa.",
+        "opportunity_exhausted": "Para tabib yang tersisa memilih tinggal untuk menyiapkan ramuan bagi warga."
       }
     },
     {
@@ -79,13 +79,14 @@
         }
       ],
       "narrative": {
-        "opportunity": "Aroma akar dan daun kering memenuhi kedai. Beberapa bahan telah disiapkan di dekat alu.",
+        "opportunity": "Aroma akar dan daun kering memenuhi toko. Beberapa bahan telah disiapkan di dekat alu.",
         "action": "“Bantu aku menyiapkan bahan-bahan ini. Kita juga bisa bertukar pengetahuan tentang tanaman obat.”",
         "obstacle": null,
         "outcome": {
-          "default": "Ramuan yang selesai dituangkan ke dalam botol. Sang peracik berbagi kabar tentang tanaman obat."
+          "default": "Tabib membagikan sebagian ramuan yang berhasil kalian buat.",
+          "bonus": "Berkat pengetahuan dan keterampilan anggota rombongan, kalian berhasil memanfaatkan bahan-bahan yang sebelumnya sulit diolah."
         },
-        "opportunity_revisited": "Bahan-bahan ramuan kembali disiapkan di dekat alu."
+        "opportunity_revisited": "Tabib kembali menyiapkan bahan-bahan untuk diracik."
       }
     },
     {
@@ -105,13 +106,13 @@
         }
       ],
       "narrative": {
-        "opportunity": "Botol-botol ramuan berjajar di rak.",
-        "action": "“Periksa baik-baik sebelum memilih. Botolnya jangan sampai pecah di jalan.”",
+        "opportunity": "Beberapa botol ramuan siap pakai berjajar di rak penjualan.",
+        "action": "“Ramuan ini akan berguna dalam perjalanan kalian. Hati-hati, jangan sampai botolnya pecah.”",
         "obstacle": {
-          "default": "Di bawah cahaya jendela, cairan dalam botol-botol itu menampakkan beragam warna."
+          "default": "“Aku juga harus membeli bahan-bahan untuk membuatnya. Maaf, aku tidak bisa menurunkan harganya lagi.”"
         },
         "outcome": {
-          "default": "Ia membungkus botol-botol pilihan kalian agar aman dibawa."
+          "default": "Tabib membungkus botol-botol ramuan agar aman dibawa."
         }
       }
     },
@@ -147,13 +148,13 @@
         }
       ],
       "narrative": {
-        "opportunity": "Sang peracik menunjukkan setapak yang biasa digunakan untuk mencari tanaman obat.",
-        "action": "“Jalan ini lebih singkat. Perhatikan tanda di antara tanaman, jangan sampai tersesat.”",
+        "opportunity": "Di belakang toko terdapat jalan kecil yang biasa digunakan para tabib untuk mencari tanaman obat.",
+        "action": "“Kami biasa lewat sini saat mencari bahan ramuan. Kalau kalian mengenali tanaman di sepanjang jalan, kalian bisa sampai ke hutan lebih cepat.”",
         "obstacle": {
-          "default": "Jalur sempit itu hampir tertutup tanaman liar."
+          "default": "Jalan itu sempit dan sulit dikenali di antara tanaman liar."
         },
         "outcome": {
-          "default": "Kalian mengikuti tanda sang peracik hingga tiba di persimpangan hutan."
+          "default": "Dengan mengikuti tanda-tanda di antara tanaman, kalian berhasil mencapai persimpangan hutan."
         }
       }
     },
@@ -175,11 +176,11 @@
         }
       ],
       "narrative": {
-        "opportunity": "Dari ambang pintu kedai, tercium samar aroma tanaman kering.",
-        "action": "Ke mana kalian hendak melanjutkan perjalanan?",
+        "opportunity": "Seorang tabib sedang memeriksa persediaan tanaman obat.",
+        "action": "“Para pemburu sering membawakan kami tanaman dari hutan. Kalau ingin tahu lebih banyak tentang daerah itu, coba temui mereka.”",
         "obstacle": null,
         "outcome": {
-          "default": "Kalian meninggalkan kedai ramuan."
+          "default": "Kalian meninggalkan toko ramuan."
         }
       }
     }

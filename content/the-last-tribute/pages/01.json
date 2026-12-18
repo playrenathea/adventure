@@ -2,7 +2,7 @@
   "id": "01",
   "title": "Balai Desa",
   "kind": "location",
-  "narrative": "Kepala desa menyambut kedatangan kalian. Ia menyarankan kalian berkeliling desa untuk mencari teman seperjalanan dan mengumpulkan bekal. Beberapa warga ingin membantu, sementara kepala desa sendiri tampak sedang mempertimbangkan sesuatu.",
+  "narrative": "Balai desa dipenuhi warga yang datang membawa berbagai urusan. Di tengah kesibukannya, kepala desa menyambut kalian dan menyarankan agar kalian mencari teman seperjalanan serta mengumpulkan bekal.",
   "activities": [
     {
       "id": "chief",
