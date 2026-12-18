@@ -99,4 +99,63 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .story.location-intro p{margin:0}
 .unavailable-activities{background:#f2ece1;padding:12px 10px 4px;border-radius:0 0 6px 6px}
 .unavailable-activities .activity-row:active{background:#e8dfd1}
-</style></head><body><div id="loading" class="loading" role="status"><h1>The Last Tribute</h1><p>Menyiapkan Renathea Arena Core…</p><p class="muted">Playtest · menyiapkan permainan.</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Story</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
+
+/* v0.9.0 — editorial hierarchy, shared card tabs and compact mechanical details */
+.header .location-title{font-size:clamp(23px,6vw,30px)}
+.view-tabs{display:flex;align-items:stretch;border-bottom:1px solid var(--line);margin:12px 0 16px;gap:4px}
+.view-tabs button{flex:1;min-width:0;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:14px;padding:9px 5px;margin-bottom:-1px}
+.view-tabs button[aria-pressed="true"]{color:var(--green);border-bottom-color:var(--green);font-weight:700}
+.setupbar{position:static;border:0;padding:0;margin:0}
+.setupbar .row{justify-content:flex-end}
+.setupbar .view-tabs{margin-top:4px}
+.reroll-card{position:relative;min-width:0;display:flex}
+.reroll-card .card{width:100%}
+.reroll-one,.reroll-all{display:inline-flex;align-items:center;justify-content:center;background:transparent;color:var(--green);padding:5px;border:0;min-width:44px;min-height:44px}
+.reroll-one{position:absolute;top:1px;right:1px}
+.reroll-one .ico,.reroll-all .ico{width:22px;height:22px;margin:0}
+.reroll-card .rp{padding-right:40px}
+.resource-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:0 0 20px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
+.resource-strip .resource-detail-row{flex-direction:column;justify-content:center;gap:2px;padding:6px 0;border:0;min-height:58px;font-size:14px}
+.resource-strip .resource-detail-row span{font-size:22px;gap:4px;line-height:1.2}
+.resource-strip .resource-detail-row small{font-size:11px;white-space:nowrap}
+.resource-strip .resource-zero{color:var(--muted);opacity:.62}
+.resource-strip .resource-zero:focus-visible{opacity:1}
+.ownership{font-size:12px;font-weight:650;margin:2px 0 6px;color:var(--green)}
+.ownership.not-owned{color:var(--muted)}
+.full-deck .card:has(.not-owned){background:#f1ebe0}
+.deeds-panel{border-top:1px solid var(--line);padding-top:12px;margin-top:24px}
+.deeds-panel h2,.journal h2{font:700 17px var(--sans);margin:0 0 7px}
+.deed-row .ico{width:19px;height:19px}
+.primary-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px}
+.primary-nav .ico{width:19px;height:19px;margin:0}
+.unavailable-activities .activity-symbol{opacity:.64}
+.journal-entry{position:relative;margin-left:6px;border:0;border-left:1px solid var(--line);padding:6px 0 22px 19px}
+.journal-entry:before{content:"";position:absolute;top:11px;left:-4px;width:7px;height:7px;border-radius:50%;background:var(--green)}
+.journal-entry h3{font:700 16px/1.35 var(--sans);margin:2px 0 6px}
+.journal-delta{color:var(--green);font-weight:650}
+.journal-meta{color:var(--muted)}
+.sheet .sheethead h2{font:700 23px/1.2 var(--serif)}
+.sheet h3,.sheet .score,.sheet .card .rp,.sheet .card .name,.sheet .feedback h3{font-family:var(--sans)}
+.sheet .narrative{font:17px/1.6 var(--serif);margin:4px 0 18px}
+.sheet .decision-detail{gap:14px;margin:12px 0 18px}
+.sheet .reward-heading{font-size:13px;font-weight:600;color:var(--muted)}
+.sheet .reward-unit strong,.sheet .reward-list strong{font-weight:700;color:var(--ink)}
+.sheet .condition-group{margin-top:4px}
+.sheet .condition-unmet .condition-text,.sheet .condition-unmet .condition-actual{color:#99372d;font-weight:650}
+.sheet .condition-met .condition-text,.sheet .condition-met .condition-actual,.sheet .condition-met .condition-mark{color:#52745a;font-weight:400}
+.sheet .condition-item{grid-template-columns:16px minmax(0,1fr) auto;align-items:start}
+.sheet .consequence{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;padding:10px 0 0;margin-top:14px}
+.sheet .consequence.danger{color:#99372d;background:#f9e7de;padding:10px}
+.sheet .consequence-resource{grid-template-columns:1fr auto;border:0;padding:2px 0}
+.sheet .consequence-title{font-size:12px}
+.sheetfoot:empty{display:none}
+.sheethead button{border:0;background:transparent;padding:4px 10px;font-size:23px}
+.sheet .option:not(.selected){background:transparent}
+.sheet .decision-variant{display:block;border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+@media(max-width:380px){.resource-strip .resource-detail-row small{font-size:10px}.header .location-title{font-size:23px}.sheet .condition-item{grid-template-columns:16px minmax(0,1fr)}.sheet .condition-actual{grid-column:2;text-align:left;max-width:none}}
+.sheet .blocked-options{border-top:1px solid var(--line);padding-top:10px;margin:14px 0;color:var(--muted);font-size:13px}
+.sheet .blocked-options .decision-detail{color:var(--ink)}
+.deed-row.unowned .ico-good{color:#245a89;opacity:.75}
+.deed-row.unowned .ico-bad{color:#963b35;opacity:.75}
+.sheetfoot .ico-travel{margin-left:8px;margin-right:0}
+</style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Story</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">History</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>

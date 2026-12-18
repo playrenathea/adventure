@@ -2,7 +2,7 @@
   "schema_version": 1,
   "format": "slice-compatible",
   "id": "the-last-tribute",
-  "version": "0.8.2",
+  "version": "0.9.0",
   "locale": "id-ID",
   "start_page": "01",
   "pages": [
@@ -39,3 +39,4 @@
     "premise": "Setiap bulan desa menyerahkan ternak kepada sang naga. Kini kandang telah kosong, dan naga menuntut manusia. Kalian bersepakat mendatangi sarangnya sebelum seorang pun harus diserahkan."
   }
 }
+

@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.8.2 — Language Audit, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.9.0 — Editorial Experience, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -50,3 +50,11 @@ Short, natural Indonesian location/activity titles; recruitment opportunities na
 
 ### Editorial UI refinement
 In-play sticky header displays the current location in serif typography, preserves Time, menu and the revisit bookmark, and removes duplicate location/region headings from the story panel. Inspectable locked activities use a slightly darker parchment surface; the single divider and muted readable text remain. No content, route, rule, or save changes.
+
+
+## v0.9.0 — Editorial Experience
+- Desa Naga onboarding: unique nine-card draw, whole-deck and single-slot reroll, three deterministic Relawan, reload-safe draft.
+- Story, Resources, and History use persistent primary navigation. Resources prioritizes four supplies, current Party, shared composition/Full Deck tabs, and Deeds. Activity History displays only recorded events; the internal Memory and Logbook projection remain compatible.
+- Indonesian identity labels are mapped at the presentation layer to preserve old saves and existing internal origin identifiers. Witch recruitment and ritual narrative use Penyihir and Siluman.
+- Available actions prioritize outcome, cost, and choices; locked actions show potential benefits and unmet/fulfilled requirements. No duplicated current inventory in activity sheets. Icon meanings are shared across views.
+- No change to resource amounts, activity rules, routes, time limits, battle resolution, or save version.
