@@ -2,7 +2,7 @@
   "id": "03",
   "title": "Kedai",
   "kind": "location",
-  "narrative": "Kedai menjadi tempat pedagang, pengelana, dan petualang berkumpul. Mereka membicarakan perampok dan perjalanan yang semakin sulit melalui hutan.",
+  "narrative": "Kedai ramai oleh pedagang, pengelana, dan petualang. Di sela suara gelas dan tawa para pengunjung, terdengar percakapan tentang perampok dan para petualang yang tak kunjung kembali dari hutan.",
   "activities": [
     {
       "id": "welcome",
@@ -21,14 +21,14 @@
       ],
       "narrative": {
         "opportunity": "Pemilik kedai mendengar rencana kalian menghadapi naga.",
-        "action": "“Minuman pertama gratis. Ini sedikit bekal untuk perjalanan kalian. Ada pula kabar dari hutan yang perlu kalian dengar.”",
+        "action": "“Minuman pertama gratis. Sudah lama kami menunggu seseorang yang berani menghadapi naga. Ini sedikit bekal untuk perjalanan kalian.”",
         "obstacle": {
           "default": "Pemilik kedai kembali melayani para pengunjung."
         },
         "outcome": {
           "default": "Kalian menerima sedikit emas dan kabar tentang perjalanan menuju hutan."
         },
-        "opportunity_exhausted": "Pemilik kedai menyapa kalian kembali. Ia sudah menyisihkan bekal untuk perjalanan kalian."
+        "opportunity_exhausted": "Pemilik kedai menyapa kalian kembali dari balik meja."
       }
     },
     {
@@ -144,8 +144,8 @@
         }
       ],
       "narrative": {
-        "opportunity": "Di luar kedai, suara percakapan bercampur dengan langkah orang-orang yang berlalu.",
-        "action": "Ke mana kalian hendak pergi?",
+        "opportunity": "Pemilik kedai memberikan beberapa saran saat kalian bersiap pergi.",
+        "action": "“Biasanya para petualang mencari perlengkapan di pasar, membeli ramuan dari tabib, dan memeriksa senjata mereka di bengkel. Ada juga yang mampir ke arena latihan. Kalau sudah siap, kalian bisa langsung menuju gerbang atau menemui kepala desa dulu.”",
         "obstacle": null,
         "outcome": {
           "default": "Riuh kedai perlahan menjauh."
