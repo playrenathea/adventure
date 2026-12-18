@@ -17,7 +17,7 @@ class SliceTest(unittest.TestCase):
     def test_catalog(self):self.assertEqual(len(d.catalog()),188)
     def test_topology(self):
         self.assertEqual(len(LOC),15)
-        self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),41)
+        self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),43)
         for k in LOC:
             for a in LOC[k][2]:
                 for v in a["variants"]:

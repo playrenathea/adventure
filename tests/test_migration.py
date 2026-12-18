@@ -12,8 +12,8 @@ class MigrationTest(unittest.TestCase):
     def test_narrative_coverage(self):
         n=narrative_pack()["locations"]
         self.assertEqual(len(PAGES),15)
-        self.assertEqual(sum(len(a[2]) for a in list(LOC.values())[:10]),41)
-        self.assertEqual(sum(len(a["variants"]) for _,_,acts in list(LOC.values())[:10] for a in acts),46)
+        self.assertEqual(sum(len(a[2]) for a in list(LOC.values())[:10]),43)
+        self.assertEqual(sum(len(a["variants"]) for _,_,acts in list(LOC.values())[:10] for a in acts),48)
         for i,p in PAGES.items():
             for a in p["activities"]:
                 self.assertEqual(a["narrative"],n[i]["activities"][a["id"]])

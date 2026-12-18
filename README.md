@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.10.0 — Second Chances, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.11.0 — Special Equipment, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -80,3 +80,9 @@ In-play sticky header displays the current location in serif typography, preserv
 ## v0.10.0 — Second Chances
 
 Battle preparation displays Weapon and Potion, supports direct Battle, and uses consistent Protect/Silence symbols. A terminal defeat offers Menolak Tumbang once per encounter (1 Time, spent Potion not refunded; only when time permits). Once accepted, the battle must be resolved. Memutar Takdir is offered only in Kuil and Pondok Penyihir, once per run, restoring an earlier completed checkpoint and granting both Deeds. Old saves retain their activity history; rewind checkpoints become available from newly recorded actions, not reconstructed history.
+
+## v0.11.0 — Special Equipment
+
+- Ramuan Spesial: 5 distinct official Law/Passive/Copy options, 7 Gold or qualified free acquisition, single use on either side of a battle.
+- Senjata Spesial: 9 distinct official Powerup/Silence/Protect options, 6 Gold or qualified free acquisition, attached to one party member; no ordinary Weapon bonus.
+- Catalog stable per run; both acquisitions one per active timeline, with state restored by rewind. Existing Arena Core remains unchanged.

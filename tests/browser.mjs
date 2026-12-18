@@ -274,6 +274,40 @@ try {
   await page.locator('[data-action="back-deploy"]').click();await page.waitForFunction(()=>modal?.stage==="deploy"&&!busy);
   await confirm();await page.waitForFunction(()=>state().status==="game_over"&&!busy);
   assert.equal(await page.evaluate(()=>state().elapsed),2);
+  // Special items: stable catalog, explicit purchase/owner, mobile modal, save,
+  // optional enemy-target potion with zero ordinary Potion.
+  await page.evaluate(async()=>{const ids=["Anchor","Arbitrator","Immortal","Ronin","Deflector","Blue Mage","Bard","Proctor","Technomancer"].map(n=>cards.find(c=>c.name===n).id);let s=(await rpc("new",{deck:ids,seed:42})).state;s.location="05";s.party=ids.slice(0,3);s.pool=ids.slice(3);s.inventory.gold=13;setData(await rpc("screen",{state:s}));tab="adventure";render()});
+  await act("special-potion");
+  assert.equal(await page.locator(".special-option").count(),5);
+  assert(await page.locator('#sheet [data-action="confirm"]').isDisabled());
+  const offer=await page.locator(".special-option").allTextContents();
+  await page.locator('#sheet [data-action="close"]').click();await act("special-potion");
+  assert.deepEqual(await page.locator(".special-option").allTextContents(),offer);
+  await page.locator(".special-option").first().click();
+  assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await confirm();await page.waitForFunction(()=>state().special?.potion&&!busy);
+  assert.equal(await page.evaluate(()=>state().inventory.gold),6);await confirm();
+  await page.evaluate(async()=>{let s=state();s.location="06";setData(await rpc("screen",{state:s}));render()});
+  await act("special-weapon");assert.equal(await page.locator(".special-option").count(),9);
+  await page.locator(".special-option").first().click();
+  assert(await page.locator('#sheet [data-action="confirm"]').isDisabled());
+  await page.locator('[data-action="special-owner"]').first().click();await confirm();
+  await page.waitForFunction(()=>state().special?.weapon&&!busy);
+  assert.equal(await page.evaluate(()=>state().inventory.gold),0);await confirm();
+  await page.reload();await page.locator('h1.location-title').waitFor({timeout:60000});
+  await page.locator("#resources-tab").click();assert.match(await page.locator(".special-inventory").innerText(),/Ramuan Spesial.*Senjata Spesial/s);
+  await page.locator("#story-tab").click();
+  await page.evaluate(async()=>{let s=state();s.location="13";setData(await rpc("screen",{state:s}));render()});
+  await act("fight-spiders");await page.locator('[data-action="deploy"]').first().click();
+  assert.match(await page.locator(".battle-resources").innerText(),/1 Ramuan Spesial/);
+  assert(await page.locator('[data-action="choose-potion"]').isEnabled());
+  await page.locator('[data-action="choose-potion"]').click();
+  await page.locator('[data-action="special-target"][data-value="1,0"]').waitFor();
+  await page.locator('[data-action="special-target"][data-value="1,0"]').click();
+  await page.waitForFunction(()=>modal?.inputs.special_target?.join()==="1,0"&&!busy);
+  assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await confirm();await page.waitForFunction(()=>state().special.potion.used&&!busy);
+  assert.equal(await page.evaluate(()=>state().last.battle_evidence.special_potion.side),1);
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
