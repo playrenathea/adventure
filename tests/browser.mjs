@@ -156,6 +156,7 @@ try {
   const potion=page.locator('#sheet [data-action="potion"]:enabled').first();
   if(await potion.count())await potion.click();
   await page.locator('[data-action="back-deploy"]').click();
+  await page.waitForFunction(()=>modal?.stage==="deploy"&&!busy);
   assert.equal(await page.locator('#sheet [data-action="deploy"][aria-pressed="true"]').count(),3);
   await confirm();await page.locator('[data-action="back-deploy"]').waitFor();
   assert.equal(await page.locator('#sheet [data-action="unpot"]').count(),0);
