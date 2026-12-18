@@ -88,5 +88,5 @@ class SliceTest(unittest.TestCase):
         x=apply(s,"escort");self.assertIn(x["location"],("11","15"));self.assertIn(x["status"],("active","segment_complete"))
     def test_checkpoint(self):
         s=at("10");x=apply(s,"move",destination="12")
-        self.assertEqual(x["status"],"active");self.assertEqual(len(d.activities(x)),3)
+        self.assertEqual(x["status"],"active");self.assertEqual({a["id"] for a in d.activities(x)},{"left-path","right-path","unmarked-trail","retreat"})
 if __name__=="__main__":unittest.main()

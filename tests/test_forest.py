@@ -10,6 +10,12 @@ class ForestTest(unittest.TestCase):
         with self.assertRaises(ValueError):apply(s,"right-path",destination="14")
         x=apply(s,"left-path",destination="13")
         self.assertEqual((x["location"],x["elapsed"]),("13",1))
+    def test_crossroads_retreat(self):
+        s=at("12");s["inventory"]["information"]=4
+        x=apply(s,"retreat",destination="10")
+        self.assertEqual((x["location"],x["elapsed"]),("10",1))
+        self.assertEqual(x["inventory"],s["inventory"])
+        self.assertEqual(x["party"],s["party"])
     def test_dice(self):
         s=at("12");s["inventory"]["information"]=12
         x=apply(s,"unmarked-trail",count=3)

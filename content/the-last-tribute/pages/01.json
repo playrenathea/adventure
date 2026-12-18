@@ -2,11 +2,11 @@
   "id": "01",
   "title": "Balai Desa",
   "kind": "location",
-  "narrative": "Setiap bulan desa menyerahkan ternak kepada sang naga. Kini kandang telah kosong, dan naga menuntut manusia. Kalian bersepakat mendatangi sarangnya sebelum seorang pun harus diserahkan.",
+  "narrative": "Balai desa dipenuhi warga yang datang membawa berbagai urusan. Di tengah kesibukannya, kepala desa menyambut kalian dan menyarankan agar kalian mencari teman seperjalanan serta mengumpulkan bekal.",
   "activities": [
     {
       "id": "chief",
-      "title": "Tekad Kepala Desa",
+      "title": "Kepala Desa",
       "flavor": "Kepala desa ingin ikut bersama kalian.",
       "variants": [
         {
@@ -30,20 +30,20 @@
         }
       ],
       "narrative": {
-        "opportunity": "Kepala desa membolak-balik daftar nama warganya. Tak satu pun nama di sana terasa pantas menjadi upeti berikutnya.",
-        "action": "“Selama ini mereka yang menanggung akibat keputusanku. Kali ini, aku ingin ikut bersama kalian.”",
+        "opportunity": "Kepala desa membolak-balik daftar nama warga. “Tidak ada yang pantas dikorbankan. Bahkan para pencuri di pasar itu.”",
         "obstacle": {
-          "default": "Ia menutup daftar itu sejenak. Masih banyak yang harus dipertimbangkannya sebelum meninggalkan desa."
+          "default": "“Kita perlu rombongan yang siap menghadapi naga dan segera berangkat menuju pegunungan.”"
         },
+        "action": "“Kurasa kalian sudah cukup siap. Kalau begitu, aku ikut!”",
         "outcome": {
-          "default": "Kepala desa mempercayakan urusan desa kepada warganya dan membagikan apa yang ia ketahui sebelum bergabung."
+          "default": "Kepala desa menitipkan urusan desa kepada warga dan membagikan beberapa informasi sebelum bergabung dengan kalian."
         },
-        "opportunity_exhausted": "Kepala desa telah bergabung. Warga kini mengurus persiapan desa."
+        "opportunity_exhausted": "Warga mengambil alih tugas kepala desa selama ia pergi."
       }
     },
     {
       "id": "farewell",
-      "title": "Bekal Keberangkatan",
+      "title": "Bekal dari Warga",
       "flavor": "Warga berkumpul untuk melepas rombongan.",
       "variants": [
         {
@@ -70,14 +70,14 @@
       ],
       "narrative": {
         "opportunity": "Di depan balai, warga mulai membungkus bekal. Masing-masing menyumbangkan apa yang masih bisa mereka sisihkan.",
-        "action": "“Bawalah ini. Semoga kalian semua kembali dengan selamat.”",
         "obstacle": {
-          "default": "Seorang warga mengikat bungkusan dengan tali. Yang lain masih memilah persediaan mereka."
+          "default": "“Keliling desa dulu saja. Nanti kembali ke sini kalau bekalnya sudah siap.”"
         },
+        "action": "“Bekalnya sudah siap! Kami antar kalian sampai ke gerbang.”",
         "outcome": {
-          "default": "Dengan doa dan bekal dari warga, kalian berangkat menuju gerbang."
+          "default": "Warga memberikan bekal dan mengantar kalian ke gerbang desa."
         },
-        "opportunity_exhausted": "Warga telah memberikan bekal yang dapat mereka sisihkan."
+        "opportunity_exhausted": "Warga sudah memberikan semua bantuan yang bisa mereka siapkan."
       }
     },
     {
@@ -98,8 +98,8 @@
         }
       ],
       "narrative": {
-        "opportunity": "Dari balai, jalan-jalan desa bercabang ke segala arah.",
-        "action": "Ke mana kalian hendak mencari kawan dan bekal?",
+        "opportunity": "Seorang warga memberikan beberapa arahan sebelum kalian pergi.",
+        "action": "“Banyak petualang singgah di kedai. Coba ajak beberapa dari mereka. Kalian juga bisa mencari informasi di kuil, membeli bekal di pasar, atau meminta bantuan tabib.”",
         "obstacle": null,
         "outcome": {
           "default": "Kalian meninggalkan balai."

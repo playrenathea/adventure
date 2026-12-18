@@ -6,7 +6,7 @@
   "activities": [
     {
       "id": "fellow",
-      "title": "Teman Seperjalanan",
+      "title": "Pengelana",
       "flavor": "",
       "variants": [
         {
@@ -42,7 +42,7 @@
     },
     {
       "id": "guardian",
-      "title": "Tugas Sang Penjaga",
+      "title": "Penjaga",
       "flavor": "",
       "variants": [
         {
@@ -93,7 +93,7 @@
     },
     {
       "id": "guard",
-      "title": "Berjaga",
+      "title": "Bantu Penjaga",
       "flavor": "",
       "variants": [
         {
@@ -147,7 +147,7 @@
     },
     {
       "id": "escort",
-      "title": "Pengawalan ke Sungai",
+      "title": "Sewa Pemandu",
       "flavor": "",
       "variants": [
         {

@@ -2,11 +2,11 @@
   "id": "02",
   "title": "Kuil",
   "kind": "location",
-  "narrative": "Seorang penjaga kuil menyambut kalian di kuil. Ia merawat orang sakit dan menyediakan makanan bagi warga. Di dalam tersimpan kitab dan catatan para peziarah.",
+  "narrative": "Di sudut desa terdapat sebuah kuil. Selain menjadi tempat berdoa, kuil ini juga menjadi tempat bagi warga yang sakit, kelaparan, atau membutuhkan pertolongan.",
   "activities": [
     {
       "id": "calling",
-      "title": "Panggilan Hati",
+      "title": "Penghuni Kuil",
       "flavor": "Seorang penghuni kuil menawarkan diri.",
       "variants": [
         {
@@ -41,23 +41,23 @@
         }
       ],
       "narrative": {
-        "opportunity": "Seorang penghuni kuil mengangkat wajah dari altar ketika kalian melintas.",
-        "action": "“Sudah lama aku memohon agar desa ini dibebaskan. Barangkali kini giliranku untuk berbuat sesuatu.”",
+        "opportunity": "Seorang penghuni kuil berdoa di depan altar, memohon agar desa dibebaskan dari ancaman naga.",
+        "action": "“Aku pernah bernazar untuk melakukan sesuatu bagi desa ini. Mungkin sekarang saatnya. Boleh aku ikut?”",
         "obstacle": {
-          "default": "“Lindungilah mereka yang akan menempuh jalan berbahaya,” bisiknya di hadapan altar.",
-          "party_requirement": "“Lindungilah mereka yang akan menempuh jalan berbahaya,” bisiknya di hadapan altar.",
-          "no_candidate": "“Lindungilah mereka yang akan menempuh jalan berbahaya,” bisiknya di hadapan altar."
+          "default": "“Semoga berkah selalu menyertai kalian.” Penghuni kuil itu mendoakan keselamatan kalian.",
+          "party_requirement": "“Semoga berkah selalu menyertai kalian.” Penghuni kuil itu mendoakan keselamatan kalian.",
+          "no_candidate": "“Semoga berkah selalu menyertai kalian.” Penghuni kuil itu mendoakan keselamatan kalian."
         },
         "outcome": {
-          "default": "Penghuni kuil itu bangkit dari altar dan bergabung dengan rombongan."
+          "default": "Penghuni kuil itu berpamitan kepada rekan-rekannya dan bergabung dengan kalian."
         },
-        "opportunity_revisited": "Seorang penghuni kuil lain mendengar keberangkatan rekannya dan mempertimbangkan untuk ikut.",
-        "opportunity_exhausted": "Para penghuni kuil yang tersisa memilih tinggal untuk merawat warga."
+        "opportunity_revisited": "Melihat rekannya ikut bersama kalian, seorang penghuni kuil lainnya juga ingin membantu.",
+        "opportunity_exhausted": "Penghuni kuil yang tersisa memilih tinggal untuk merawat warga."
       }
     },
     {
       "id": "study",
-      "title": "Mempelajari Kitab",
+      "title": "Baca Kitab",
       "flavor": "",
       "variants": [
         {
@@ -91,19 +91,19 @@
         }
       ],
       "narrative": {
-        "opportunity": "Di sebuah ruangan yang sunyi, kitab-kitab tua menyimpan kisah peziarah yang pernah mendaki pegunungan.",
-        "action": "Kitab-kitab itu terbuka untuk dipelajari. Beberapa tulisan di dalamnya sulit dipahami.",
+        "opportunity": "Di sebuah ruangan yang sunyi, tersimpan kitab-kitab tua dan catatan perjalanan para peziarah.",
+        "action": "Kalian mulai membaca kitab-kitab tersebut. Beberapa tulisan di dalamnya cukup sulit dipahami.",
         "obstacle": null,
         "outcome": {
-          "default": "Di antara kisah dan perumpamaan, kalian menemukan petunjuk yang patut diingat.",
-          "bonus": "Beberapa bagian yang sukar dipahami akhirnya terbaca. Kalian menemukan lebih banyak petunjuk di antara catatan peziarah."
+          "default": "Di antara kisah dan catatan para peziarah, kalian menemukan beberapa informasi yang berguna.",
+          "bonus": "Kalian berhasil memahami beberapa tulisan yang sulit dan menemukan informasi tambahan."
         },
-        "opportunity_revisited": "Bagian lain dari catatan para peziarah menarik perhatian kalian."
+        "opportunity_revisited": "Masih ada beberapa kitab dan catatan yang belum kalian baca."
       }
     },
     {
       "id": "offering",
-      "title": "Memberi Persembahan",
+      "title": "Donasi",
       "flavor": "",
       "variants": [
         {
@@ -117,15 +117,15 @@
         }
       ],
       "narrative": {
-        "opportunity": "Di serambi kuil, warga menunggu makanan dan perawatan. Penjaga kuil berpindah dari satu orang ke orang lain.",
-        "action": "Di dekat penjaga kuil terdapat tempat untuk menyisihkan bekal bagi warga.",
+        "opportunity": "Beberapa penghuni kuil sedang membagikan makanan dan merawat warga yang sakit. Persediaan mereka mulai menipis.",
         "obstacle": {
-          "default": "Penjaga kuil membagi persediaan yang tersisa dengan hati-hati."
+          "default": "Penghuni kuil membagi persediaan yang tersisa dengan hati-hati."
         },
+        "action": "Kalian bisa menyisihkan sebagian emas untuk membantu mereka.",
         "outcome": {
-          "default": "Persembahan kalian diterima dengan syukur. Ada sedikit kelegaan di serambi kuil."
+          "default": "Penghuni kuil berterima kasih atas bantuan kalian."
         },
-        "opportunity_exhausted": "Penjaga kuil telah menerima persembahan kalian."
+        "opportunity_exhausted": "Penghuni kuil sedang menggunakan bantuan yang kalian berikan."
       }
     },
     {
@@ -146,11 +146,11 @@
         }
       ],
       "narrative": {
-        "opportunity": "Jalan dari serambi kuil kembali menuju permukiman.",
-        "action": "Ke mana kalian hendak melanjutkan perjalanan?",
+        "opportunity": "Seorang penghuni kuil mengantar kalian ke halaman depan.",
+        "action": "“Tabib sering membantu kami merawat warga yang sakit. Para pedagang di pasar juga banyak membantu kami. Cobalah temui mereka.”",
         "obstacle": null,
         "outcome": {
-          "default": "Kalian meninggalkan kuil."
+          "default": "Kalian berpamitan dan meninggalkan kuil."
         }
       }
     }

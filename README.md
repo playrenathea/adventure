@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.8.1 — Immersive Story, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.8.2 — Language Audit, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -44,3 +44,6 @@ Two primary tabs, Story and Resources, preserve scroll and state. Journal retain
 
 ## v0.8.1 — Immersive Story
 Approved refinement: header shows title, Time and session menu only (Journal via menu). Resources retains inventory, Party and Deeds and a detail sheet. Available activity cues use one flat deduplicated set of outcome/event icons; no cost-only icons, markers or groups. Locked activities retain title, narrative, lock and inspectable requirements; a single horizontal divider separates them, no internal or vertical dividers. Activity sheets show relevant current resources, including locked/optional costs and battle resources. No rules, narrative, save or engine changes.
+
+## v0.8.2 — Language Audit
+Short, natural Indonesian location/activity titles; recruitment opportunities named by character, direct verbs for actions, clear route names. Existing narrative unchanged except one renamed location reference and minimal prose for the new Crossroads return route. New `12:retreat` returns to Gerbang Desa for 1 Time (same as the other fixed Crossroads routes). Existing IDs, resource effects and mechanics preserved. Story rewrite remains separate editorial exploration.

@@ -6,7 +6,7 @@
   "activities": [
     {
       "id": "beyond",
-      "title": "Tekad Peternak",
+      "title": "Peternak",
       "flavor": "",
       "variants": [
         {
@@ -57,7 +57,7 @@
     },
     {
       "id": "farm",
-      "title": "Membantu Petani",
+      "title": "Bantu Petani",
       "flavor": "",
       "variants": [
         {

@@ -1,12 +1,12 @@
 {
   "id": "06",
-  "title": "Bengkel Besi",
+  "title": "Bengkel Senjata",
   "kind": "location",
   "narrative": "Bunyi palu terdengar dari bengkel. Pandai besi mengerjakan perkakas warga dan senjata para penjaga.",
   "activities": [
     {
       "id": "weapons",
-      "title": "Memperoleh Senjata",
+      "title": "Beli Senjata",
       "flavor": "",
       "variants": [
         {
@@ -61,7 +61,7 @@
     },
     {
       "id": "blacksmith",
-      "title": "Membantu Pandai Besi",
+      "title": "Bantu Pandai Besi",
       "flavor": "",
       "variants": [
         {
@@ -98,7 +98,7 @@
     },
     {
       "id": "steal",
-      "title": "Mencuri Senjata",
+      "title": "Curi Senjata",
       "flavor": "",
       "variants": [
         {

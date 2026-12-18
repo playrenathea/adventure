@@ -1,12 +1,12 @@
 {
   "id": "13",
-  "title": "Lost Woods",
+  "title": "Hutan Gelap",
   "kind": "location",
   "narrative": "Jaring laba-laba membentang di antara pepohonan. Barang bawaan pengelana terdahulu berserakan di bawahnya. Seekor laba-laba raksasa muncul bersama anak-anaknya dan menghalangi jalan kalian.",
   "activities": [
     {
       "id": "fight-spiders",
-      "title": "Fight the Spiders",
+      "title": "Lawan Laba-laba",
       "flavor": "",
       "variants": [
         {
@@ -53,7 +53,7 @@
     },
     {
       "id": "escape",
-      "title": "Escape",
+      "title": "Kabur",
       "flavor": "",
       "variants": [
         {
@@ -101,7 +101,7 @@
     },
     {
       "id": "sleeping-brew",
-      "title": "Sleeping Brew",
+      "title": "Ramuan Tidur",
       "flavor": "",
       "variants": [
         {
