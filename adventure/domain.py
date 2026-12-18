@@ -5,7 +5,7 @@ Based on Batch 02 state contract; no arbitrary client-supplied effects.
 import copy,json,operator
 from hashlib import sha256
 from renathea.arena_core.parser import load_class_catalog
-from adventure.content import LOC,TRAINING,NEXT,MANIFEST
+from adventure.content import LOC,TRAINING,NEXT,MANIFEST,PAGES
 from adventure.battle_adapter import ROSTERS,enemy_for,battle,accepts,detail
 CAT={c.class_id:c for p in (1,2) for c in load_class_catalog(f"data/classes/pool{p}.json")}
 RES=("gold","information","potion","weapon")
@@ -35,10 +35,14 @@ def new(deck,seed,debug=None):
         s["location"]="13" if debug=="woods" else "14";s["inventory"].update(potion=3,weapon=1);s["party"]+=s["pool"][:3];s["pool"]=s["pool"][3:]
     return validate(memory_ready(s,partial=False))
 def memory_ready(s,partial=True):
-    if "memory" in s and "activity_seed" in s["memory"]:return s
+    if "memory" in s and "activity_seed" in s["memory"] and "checkpoints" in s["memory"]:return s
     out=copy.deepcopy(s)
     if "memory" not in out:
         out["memory"]={"version":1,"partial":partial,"start":{"location":s["location"],"elapsed":s["elapsed"],"party":list(s["party"])},"events":[]}
+    if "checkpoints" not in out["memory"]:
+        out["memory"]["checkpoints"]={}
+        out["memory"]["rewind_used"]=False
+    if "activity_seed" in out["memory"]:return out
     # Preserve evidence of committed actions in the current visit of legacy
     # saves, without inventing earlier history. The seed survives movement.
     current={}
@@ -50,6 +54,29 @@ def memory_ready(s,partial=True):
     missing={aid:n-current.get(aid,0) for aid,n in s["visit"]["attempts"].items() if n>current.get(aid,0)}
     out["memory"]["activity_seed"]={s["location"]:missing} if missing else {}
     return out
+def snapshot(s):
+    return copy.deepcopy({k:v for k,v in s.items() if k!="memory"})
+def stable(s):
+    return s["status"]=="active" and not s["pending"] and not s["debug"]
+def save_checkpoint(s,m):
+    if stable(s) and not m.get("rewind_used"):
+        m["checkpoints"][str(s["revision"])]=snapshot(s)
+def rewind_choices(s):
+    if not stable(s) or s["location"] not in ("02","14") or s["memory"].get("rewind_used"):return []
+    return [{"revision":int(r),"location":x["location"],"elapsed":x["elapsed"],"inventory":x["inventory"],"party":x["party"],"deeds":x["deeds"],"title":(x.get("last") or {}).get("title","Awal perjalanan")} for r,x in sorted(s["memory"]["checkpoints"].items(),key=lambda item:int(item[0]),reverse=True) if int(r)<s["revision"]]
+def rewind(s,target,revision):
+    s=memory_ready(s);validate(s)
+    req(revision==s["revision"] and type(target)==int and target in [c["revision"] for c in rewind_choices(s)],"Titik takdir tidak tersedia.")
+    m=copy.deepcopy(s["memory"]);out=copy.deepcopy(m["checkpoints"][str(target)])
+    m["events"]=[e for e in m["events"] if e["revision"]<=target]
+    m["checkpoints"]={};m["rewind_used"]=True
+    out["memory"]=m;out["revision"]=s["revision"]+1
+    out["deeds"]={"good":True,"bad":True}
+    out["last"]={"title":"Memutar Takdir","activity_id":"rewind","origin":out["location"],"messages":["Takdir telah berubah. Kalian kembali ke masa lalu."],"time":0}
+    # The abandoned timeline is not part of active history. Record the anomaly
+    # at the restored location, not as travel or a negative resource transaction.
+    before=copy.deepcopy(out);before["deeds"]=copy.deepcopy(s["memory"]["checkpoints"][str(target)]["deeds"])
+    return record_event(before,out,"rewind","rewind")
 def record_event(before,out,kind,aid=None):
     last=out.get("last") or {}
     event={"kind":kind,"revision":out["revision"],"origin":before["location"],"destination":out["location"],"elapsed_before":before["elapsed"],"elapsed":out["elapsed"],"activity_id":aid or last.get("activity_id"),"title":last.get("title",""),"status":out["status"],"pending":bool(out["pending"]),"delta":{k:out["inventory"][k]-before["inventory"][k] for k in RES},"recruited":[i for i in out["party"] if i in before["pool"]],"removed":[i for i in out["removed"] if i not in before["removed"]],"deeds":[k for k in ("good","bad") if out["deeds"][k] and not before["deeds"][k]]}
@@ -62,7 +89,11 @@ def record_event(before,out,kind,aid=None):
         if last.get("deed"):event["deed"]=last["deed"]
         if last.get("caught"):event["caught"]=True
         if "crime_attempt" in last:event["crime_attempt"]=last["crime_attempt"]
+    if last.get("retry"):event["retry"]=True
+    if kind=="rewind":event["deeds"]=["good","bad"]
+    save_checkpoint(before,out["memory"])
     out["memory"]["events"].append(event)
+    save_checkpoint(out,out["memory"])
     return validate(out)
 def validate(s):
     req(s.get("version")==VERSION,"Save dari versi berbeda.")
@@ -215,7 +246,7 @@ def screen(s):
     out=[]
     for a in activities(s):
         out.append({**a,"variants":[options(s,v,a["id"]) for v in a["variants"]]})
-    return {"state":s,"location":name,"story":story,"activities":out,"locations":{k:v[0] for k,v in LOC.items()}}
+    return {"state":s,"location":name,"story":story,"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
 def take(s,cost):
     req(affordable(s,cost),"Resource tidak cukup.")
     for k,n in cost.items():s["inventory"][k]-=n
@@ -245,8 +276,30 @@ def allowed(s):
 def formation(s,kind,deploy):
     req(1<=len(deploy)<=3 and len(set(deploy))==len(deploy) and set(deploy)<=set(s["party"]),"DEPLOY 1–3 kartu unik.")
     p=[CAT[i] for i in deploy];en=enemy_for(kind,[CAT[i] for i in s["party"]],p);return p,en
+def retry_activity(s):
+    p=s["pending"];a=next(a for a in LOC[s["location"]][2] if a["id"]==p["aid"])
+    v=options(s,a["variants"][p["index"]],a["id"])
+    v.update(available=True,reasons=[],time=1)
+    v["communication"]["once_check"]=None
+    return {**a,"variants":[v]}
+def battle_context(s,aid,index):
+    p=s.get("pending")
+    if p and p["kind"]=="retry":
+        req(p.get("accepted") and aid==p["aid"] and index==0,"Selesaikan pilihan Menolak Tumbang.")
+        a=retry_activity(s);return a,a["variants"][0],True
+    a=get_activity(s,aid);req(type(index)==int and 0<=index<len(a["variants"]),"Opsi tidak valid.")
+    return a,options(s,a["variants"][index],aid),False
+def retry_decision(s,accept,revision):
+    s=memory_ready(s);validate(s)
+    p=s.get("pending");req(revision==s["revision"] and p and p["kind"]=="retry" and not p.get("accepted") and type(accept)==bool,"Pilihan tidak tersedia.")
+    out=copy.deepcopy(s);out["revision"]+=1
+    if accept:
+        out["pending"]["accepted"]=True
+        return validate(out)
+    out["pending"]=None;out["status"]="game_over"
+    return record_event(s,out,"retry_declined",p["aid"])
 def inspect(s,aid,index,deploy=None):
-    a=get_activity(s,aid);v=a["variants"][index];o=options(s,v,aid);req(o["available"] and o["battle"],"Battle tidak tersedia.")
+    a,o,_=battle_context(s,aid,index);req(o["available"] and o["battle"],"Battle tidak tersedia.")
     kind=o["battle"];en=ROSTERS[kind]
     if not deploy:return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":[]}
     p,en=formation(s,kind,deploy)
@@ -257,10 +310,12 @@ def inspect(s,aid,index,deploy=None):
     return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":targets}
 def commit(s,aid,index,inputs,revision):
     s=memory_ready(s)
-    validate(s);req(revision==s["revision"] and s["status"]=="active" and not s["pending"],"State sudah berubah.")
-    a=get_activity(s,aid);req(type(index)==int and 0<=index<len(a["variants"]),"Opsi tidak valid.")
-    v=a["variants"][index];o=options(s,v,aid);req(o["available"],"; ".join(o["reasons"]))
+    validate(s);req(revision==s["revision"] and s["status"]=="active","State sudah berubah.")
+    a,o,retrying=battle_context(s,aid,index);req(o["available"],"; ".join(o["reasons"]))
     out=copy.deepcopy(s);cost=dict(o["cost"]);gain=dict(o["gain"]);t=o["time"]
+    if retrying:
+        out["pending"]=None
+        out["visit"].setdefault("retry_used",{})[aid]=True
     if inputs.get("rush"):
         req(o["can_rush"],"RUSH tidak tersedia.");t=0;cost["information"]=cost.get("information",0)+1
     if inputs.get("bonus"):
@@ -305,6 +360,7 @@ def commit(s,aid,index,inputs,revision):
     req(affordable(s,cost),"Resource tidak cukup.")
     out["revision"]+=1;out["elapsed"]+=t
     out["last"]={"activity_id":aid,"origin":s["location"],"title":a["title"],"messages":[],"cost":cost,"gain":gain,"time":t}
+    if retrying:out["last"]["retry"]=True
     if out["elapsed"]>=15:
         out["status"]="game_over";out["last"]={"title":"Waktu habis","messages":["Kalian terlambat mencapai tujuan."],"time":t,"origin":s["location"],"activity_id":aid};return record_event(s,out,"timeout",aid)
     if o["crime_attempt"] is not None:
@@ -330,7 +386,7 @@ def commit(s,aid,index,inputs,revision):
         if not o["random"]:recruit(out,picked)
         out["last"]["recruited"]=picked
         labels={"chief":"Village Chief","calling":"Temple Resident","hire":"Adventurer","catch":"Thief","lead":"Apothecary","beyond":"Farmer","hunt":"Hunter","more":"Instructor","fellow":"Traveller","guardian":"Guardian"}
-        out.setdefault("identities",{}).update({i:v.get("identity",labels.get(aid,"Companion")) for i in picked})
+        out.setdefault("identities",{}).update({i:a["variants"][index].get("identity",labels.get(aid,"Companion")) for i in picked})
     if o["repeat"] and o["repeat"]["kind"]=="dice":
         rolls=[rng(out,6)+1 for _ in range(count)];r=o["repeat"];n=min(sum(rolls),r["cap"]);add(out,{r["reward"]:n});out["last"]["rolls"]=rolls;out["last"]["gain"][r["reward"]]=n
     if o["dice_route"]:
@@ -350,7 +406,11 @@ def commit(s,aid,index,inputs,revision):
                 ids=eligible(out,TRAINING);n=min(max(0,6-len(out["party"])),len(ids))
                 if n:out["pending"]={"kind":"recruit","choices":ids,"count":n,"destination":destination};destination=None
         rule=(o.get("battle_results") or {}).get(result["outcome"],{})
-        if rule.get("terminal"):out["status"]="game_over"
+        if rule.get("terminal"):
+            if result["outcome"]=="LOSE" and not retrying and not s["visit"].get("retry_used",{}).get(aid) and out["elapsed"]<14:
+                out["pending"]={"kind":"retry","title":"Menolak Tumbang","aid":aid,"index":index,"accepted":False}
+                return record_event(s,out,"activity",aid)
+            out["status"]="game_over"
         def reward(g):
             add(out,g)
             for k,n in g.items():out["last"]["gain"][k]=out["last"]["gain"].get(k,0)+n
@@ -373,6 +433,7 @@ def continuation(s,ids,revision):
     s=memory_ready(s)
     validate(s);req(s["status"]=="active" and revision==s["revision"] and s["pending"],"Tidak ada pilihan lanjutan.")
     p=s["pending"]
+    req(p["kind"] in ("route","recruit"),"Selesaikan pilihan Menolak Tumbang.")
     if p["kind"]=="route":
         req(len(ids)==1 and type(ids[0])==int and 0<=ids[0]<len(p["choices"]),"Pilih rute yang tersedia.")
         route=p["choices"][ids[0]];out=copy.deepcopy(s);out["revision"]+=1;out["pending"]=None;take(out,route.get("cost",{}))
@@ -393,6 +454,8 @@ def dispatch(payload):
         from adventure.logbook import compose, member, label
         m=memory_ready(s)["memory"];ids=s.get("identities",{});names={c["id"]:c["name"] for c in catalog()}
         return json.dumps({"premise":"" if s["debug"] else MANIFEST["narrative_metadata"]["premise"],"start":label(m["start"]["location"]),"start_time":m["start"]["elapsed"],"members":[member(i,ids,names) for i in m["start"]["party"]],"partial":m["partial"],"blocks":compose(m,ids,names),"location":label(s["location"]),"status":s["status"],"elapsed":s["elapsed"],"party_count":len(s["party"]),"removed_count":len(s["removed"])})
+    if cmd=="rewind":return json.dumps(screen(rewind(s,p["target"],p["revision"])))
+    if cmd=="retry_decision":return json.dumps(screen(retry_decision(s,p["accept"],p["revision"])))
     if cmd=="inspect":return json.dumps(inspect(s,p["aid"],p["index"],p.get("deploy")))
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))

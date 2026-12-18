@@ -6,7 +6,7 @@ ENEMIES={"fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fi
 def join(xs):
     return ", ".join(xs[:-1])+" dan "+xs[-1] if len(xs)>1 else next(iter(xs),"")
 def label(i):return LOC.get(i,(i,))[0]
-def region(i):return "The Village" if i<="10" else "The Forest" if i<="14" else "The River"
+def region(i):return "Desa" if i<="10" else "Hutan" if i<="14" else "Sungai"
 def member(i,identities,names):
     name=names.get(i,i)
     origin=ORIGINS.get(identities.get(i))
@@ -38,6 +38,8 @@ def event_text(e,identities,names):
     recruited=[member(i,identities,names) for i in e.get("recruited",[])]
     removed=[member(i,identities,names) for i in e.get("removed",[])]
     if e.get("caught"):return "Kami tertangkap mencuri. Perjalanan kami berakhir di sini."
+    if kind=="rewind":return "Kami memutar takdir. Perjalanan setelah titik ini sirna."
+    if kind=="retry_declined":return "Kami tidak sanggup melanjutkan pertarungan."
     if kind=="timeout":return "Waktu kami telah habis. Sang naga kembali menuju desa."
     if kind=="route":return "Kami memilih tetap di tempat." if origin==dest else "Kami melanjutkan perjalanan menuju "+label(dest)+"."
     if kind=="recruit":return sentence(join(recruited)+" bergabung dengan kami") if recruited else "Pilihan perekrutan selesai."
@@ -53,7 +55,8 @@ def event_text(e,identities,names):
             text+=" "+sentence("Kami menggunakan ramuan "+("perlindungan" if pot["effect"]=="Protect" else "pembungkam")+" pada "+target)
         outcome=b.get("outcome")
         text+=" "+({"WIN":"Pertarungan berhasil dimenangkan.","DRAW":"Pertarungan berakhir tanpa pemenang.","LOSE":"Kami kalah dalam pertarungan."}.get(outcome,"Pertarungan berakhir."))
-        if outcome=="WIN" and len(b.get("totals",[]))==2:text+=" Skor "+str(b["totals"][0])+" : "+str(b["totals"][1])+"."
+        if e.get("retry"):text="Kami menolak tumbang. "+text
+        if len(b.get("totals",[]))==2:text+=" Skor "+str(b["totals"][0])+" : "+str(b["totals"][1])+"."
         if aid=="fight-bandits" and e.get("deed")=="good":text+=" Kami berhasil melindungi seorang tawanan."
         if aid=="duel" and outcome=="LOSE":text+=" Para petarung membantu kami dengan bekal dan nasihat."
     elif aid=="ritual":text="Kami melakukan ritual terlarang."
@@ -100,7 +103,7 @@ def compose(memory,identities,names):
             if region(origin)!=region(dest):flush_moves()
             continue
         flush_moves()
-        major=bool(e.get("battle") or e.get("removed") or e["kind"]=="timeout")
+        major=bool(e.get("battle") or e.get("removed") or e["kind"] in ("timeout","rewind","retry_declined"))
         text=event_text(e,identities,names)
         if dest!=origin and e["kind"]!="route":
             text+=" Kami "+("kembali ke " if dest in visited else "tiba di ")+label(dest)+"."

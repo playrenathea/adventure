@@ -2,7 +2,7 @@
   "schema_version": 1,
   "format": "slice-compatible",
   "id": "the-last-tribute",
-  "version": "0.9.3",
+  "version": "0.10.0",
   "locale": "id-ID",
   "start_page": "01",
   "pages": [
@@ -36,7 +36,7 @@
     "status": "draft-for-review",
     "source": "The Last Tribute v0.9r1; adventure/content.py, vertical slice 0.1",
     "revision": 5,
-    "premise": "Tiap bulan desa ini menyerahkan ternak kepada seekor naga. Kini kandang telah kosong, dan Naga menuntut manusia. Lima belas jam lagi, naga akan terbang menuju desa. Jika ingin menghentikannya, mereka harus mendatangi sarangnya sebelum seluruh desa berada dalam bahaya. Tak banyak yang yakin usaha ini akan berhasil. Meski demikian, beberapa warga dan pengelana bersedia mencoba. Siapakah mereka?"
+    "premise": "Tiap bulan desa ini menyerahkan ternak kepada seekor naga. Kini kandang telah kosong, dan Naga menuntut manusia. Lima belas jam lagi, naga akan terbang menuju desa. Jika ingin menghentikannya, mereka harus mendatangi sarangnya sebelum seluruh desa berada dalam bahaya. Tak banyak yang yakin usaha ini akan berhasil. Meski demikian, beberapa warga dan pengelana bersedia mencoba. Seperti apakah mereka?"
   }
 }
 
