@@ -128,21 +128,23 @@ try {
   assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);
   await page.locator('#sheet [data-action="close"]').click();
   const act=async aid=>{await page.locator('[data-action="activity"][data-value="'+aid+'"]').click();await page.locator('#sheet').waitFor({state:'visible'});await page.waitForFunction(()=>!busy)};
-  const choose=loc=>page.locator('[data-action="destination"][data-value="'+loc+'"]').click();
+  const choose=loc=>page.locator('[data-action="direct-route"][data-value="'+loc+'"]').click();
   const confirm=()=>page.locator('#sheet [data-action="confirm"]').click();
-  await page.locator('[data-action="activity"][data-value="move"]').focus();await page.keyboard.press("Enter");await choose("02");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').getAttribute("aria-pressed"),"true");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').evaluate(el=>el===document.activeElement),true);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH · Time 0\/15/);assert.match(await page.locator("#consequence-preview").innerText(),/Kuil/);await confirm();await page.waitForFunction('state().location==="02" && !busy');assert.equal(await page.locator("#header h1.location-title").innerText(),"Kuil");
-  assert.equal(await page.locator(".activity-row .condition-list").count(),0);assert.equal(await page.locator(".activity-row .action-cost,.activity-row .action-text").count(),0);assert.equal(await page.locator('[data-value="study"] .summary [data-icon="information"]').count(),1);assert.doesNotMatch(await page.locator('[data-value="study"] .summary').innerText(),/\d/);await act("study");assert.match(await page.locator("#sheet").innerText(),/Additional Reward:\s*1 Information/);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);await page.locator('#sheet [data-action="close"]').click();await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
+  assert.equal(await page.locator('[data-value="move"] .summary [data-icon="travel"]').count(),1);
+  assert.equal(await page.locator('[data-value="move"] .row .ico-travel').count(),0);
+  await page.locator('[data-action="activity"][data-value="move"]').focus();await page.keyboard.press("Enter");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);assert.equal(await page.locator("#sheet .sheet-divider").count(),1);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH · Time 0\/15/);assert.match(await page.locator('[data-action="direct-route"][data-value="02"]').innerText(),/Kuil/);await choose("02");await page.waitForFunction('state().location==="02" && !busy');assert.equal(await page.locator("#header h1.location-title").innerText(),"Kuil");
+  assert.equal(await page.locator(".activity-row .condition-list").count(),0);assert.equal(await page.locator(".activity-row .action-cost,.activity-row .action-text").count(),0);assert.equal(await page.locator('[data-value="study"] .summary [data-icon="information"]').count(),1);assert.doesNotMatch(await page.locator('[data-value="study"] .summary').innerText(),/\d/);await act("study");assert.match(await page.locator("#consequence-preview").innerText(),/Information.*\+[345]/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);await page.locator('#sheet [data-action="close"]').click();await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Kuil",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
   await openJournal();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Penghuni Kuil.*Witch/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);await page.locator("#story-tab").click();assert(await page.locator('[data-value="calling"]').isVisible());
-  await act("move");await choose("01");await confirm();await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);
-  await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
+  await act("move");await choose("01");await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);
+  await act("move");await choose("04");await page.waitForFunction('state().location==="04" && !busy');
   for(const aid of ["catch","pickpocket","trade","move"]){
     const flavor=page.locator('[data-action="activity"][data-value="'+aid+'"] .flavor');
     assert(await flavor.isVisible());assert((await flavor.innerText()).length>0);
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
   }
-  await page.evaluate(async()=>{let s=structuredClone(state());s.location="12";s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});await act("left-path");assert.doesNotMatch(await page.locator("#sheet").innerText(),/Hutan Gelap/);await page.locator('#sheet [data-action="close"]').click();assert.equal(await page.locator('[data-value="retreat"] h3').innerText(),"Kembali ke Desa");await act("retreat");assert.match(await page.locator("#consequence-preview").innerText(),/Kembali ke Desa/);await page.locator('#sheet [data-action="close"]').click();
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="12";s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});await act("left-path");assert.doesNotMatch(await page.locator("#sheet").innerText(),/Hutan Gelap/);await page.locator('#sheet [data-action="close"]').click();assert.equal(await page.locator('[data-value="retreat"] h3').innerText(),"Kembali ke Desa");await act("retreat");assert.match(await page.locator("#sheet .route-actions").innerText(),/Kembali ke Desa/);await page.locator('#sheet [data-action="close"]').click();
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="13";s.status="active";s.inventory.potion=6;s.inventory.information=12;s.pending=null;s.visit={attempts:{},successes:{}};setData(await rpc("screen",{state:s}))});
   await openJournal();assert.equal(await page.locator("#header .location-title").innerText(),"Hutan Gelap");await page.locator("#story-tab").click();
   await act("fight-spiders");assert.match(await page.locator("#sheet").innerText(),/Game Over/);
@@ -160,15 +162,23 @@ try {
   await confirm();await page.locator('[data-action="back-deploy"]').waitFor();
   assert.equal(await page.locator('#sheet [data-action="unpot"]').count(),0);
   assert.equal(await page.evaluate(()=>JSON.stringify(state())),beforeBattle);
-  await page.locator('#sheet [data-action="close"]').click();assert.doesNotMatch(await page.locator('[data-action="activity"][data-value="sleeping-brew"] .summary').innerText(),/12 Information|6 Potion|tanpa biaya/);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="terminal"]').count(),1);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="battle"]').count(),1);await act("sleeping-brew");assert.match(await page.locator("#sheet").innerText(),/Biaya:.*6 Potion/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
+  await page.locator('#sheet [data-action="close"]').click();assert.doesNotMatch(await page.locator('[data-action="activity"][data-value="sleeping-brew"] .summary').innerText(),/12 Information|6 Potion|tanpa biaya/);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="terminal"]').count(),1);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="battle"]').count(),1);await act("sleeping-brew");assert.match(await page.locator("#consequence-preview").innerText(),/Potion.*−6/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
   await page.reload();await page.locator("#sheet-title").filter({hasText:"Exit the Woods"}).waitFor({timeout:60000});
-  await page.locator('[data-action="pending-route"][data-value="0"]').click();await confirm();await page.waitForFunction('state().status==="segment_complete" && !busy');
+  await page.locator('[data-action="pending-route"][data-value="0"]').click();await page.waitForFunction('state().status==="segment_complete" && !busy');
   assert.equal(await page.evaluate(()=>state().location),"15");
   await confirm();await page.locator("#sheet").waitFor({state:"hidden"});
   await openJournal();await page.locator("#journal-member").selectOption("");assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Hutan Gelap → Tepi Sungai/);await page.locator("#story-tab").click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
+  await page.evaluate(async()=>{let s=structuredClone(state());s.inventory.gold=6;setData(await rpc("screen",{state:s}))});
+  await act("hire");assert.equal(await page.locator('#sheet input[type="number"]').count(),0);
+  await page.locator('[data-action="step"][data-value="count:1"]').click();
+  assert.match(await page.locator("#consequence-preview").innerText(),/Gold.*−4.*2 kartu acak/s);
+  await page.locator('[data-action="step"][data-value="count:-1"]').click();
+  assert.match(await page.locator("#consequence-preview").innerText(),/Gold.*−2.*1 kartu acak/s);
+  await page.locator('#sheet [data-action="close"]').click();
+  await page.evaluate(async()=>{let s=structuredClone(state());s.inventory.gold=0;setData(await rpc("screen",{state:s}))});
   await act("welcome");
   assert.equal(await page.locator("#sheet .condition-list").count(),0);
   await confirm();await page.waitForFunction('state().inventory.gold===2 && !busy');
@@ -176,17 +186,26 @@ try {
   assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Selamat Datang");
   assert.equal(await page.locator('[data-value="welcome"] .time').getAttribute("aria-label"),"Terkunci");assert.equal(await page.locator('[data-value="welcome"] .activity-symbols').count(),1);assert.equal(await page.locator('.unavailable-activities [data-value="welcome"]').count(),1);
   await act("welcome");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
-  await act("move");await choose("05");await confirm();await page.waitForFunction('state().location==="05" && !busy');
-  await act("brew");await page.locator("#optional-choice").selectOption("free");
+  await act("move");await choose("05");await page.waitForFunction('state().location==="05" && !busy');
+  await act("brew");await page.locator('[data-action="optional"][data-value="free"]').click();
   assert.match(await page.locator("#consequence-preview").innerText(),/Information.*\+1/s);
   await confirm();await page.waitForFunction('state().inventory.information===2 && !busy');await confirm();
-  await act("brew");await page.locator("#optional-choice").selectOption("paid");
+  await act("brew");await page.locator('[data-action="optional"][data-value="paid"]').click();
   await confirm();await page.waitForFunction('state().inventory.information===1 && !busy');await confirm();
   await page.reload();await page.getByRole("heading",{name:"Toko Ramuan",exact:true}).waitFor({timeout:60000});
   assert(await page.evaluate('state().inventory.information===1'));
-  await act("move");await choose("04");await confirm();await page.waitForFunction('state().location==="04" && !busy');
+  await act("move");await choose("04");await page.waitForFunction('state().location==="04" && !busy');
+  await act("trade");assert.equal(await page.locator('#sheet input[type="number"]').count(),0);
+  assert.equal(await page.locator('#sheet [data-action="confirm"]').isDisabled(),true);
+  await page.locator('[data-action="step"][data-value="0:1"]').click();
+  assert.match(await page.locator("#consequence-preview").innerText(),/Gold.*−2.*Potion.*\+1/s);
+  await page.locator('[data-action="step"][data-value="1:1"]').click();
+  assert.equal(await page.locator('#sheet [data-action="confirm"]').isDisabled(),true);
+  await page.locator('[data-action="step"][data-value="1:-1"]').click();
+  assert.equal(await page.locator('#sheet [data-action="confirm"]').isDisabled(),false);
+  await page.locator('#sheet [data-action="close"]').click();
   const pickpocket=page.locator('[data-value="pickpocket"]');const pickpocketAvailable=await page.evaluate(()=>data.activities.find(a=>a.id==="pickpocket").variants.some(v=>v.available));assert.equal(await pickpocket.locator('[data-icon="dice"]').count(),1);assert.equal(await pickpocket.evaluate(el=>el.classList.contains("locked")),!pickpocketAvailable);await act("pickpocket");assert.match(await page.locator("#sheet").innerText(),/Percobaan 1: aman 2–6/);await page.locator('#sheet [data-action="close"]').click();
-  await act("move");await choose("03");await confirm();await page.waitForFunction('state().location==="03" && !busy');
+  await act("move");await choose("03");await page.waitForFunction('state().location==="03" && !busy');
   assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Selamat Datang");
   assert.equal(await page.locator('[data-value="welcome"] .time').getAttribute("aria-label"),"Terkunci");assert.equal(await page.locator('.unavailable-activities [data-value="welcome"]').count(),1);
   await act("welcome");assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
@@ -195,4 +214,5 @@ try {
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
 } finally {await browser.close()}
+
 
