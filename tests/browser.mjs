@@ -48,14 +48,25 @@ try {
   assert.equal(await page.locator("#header .inventory").count(),0);
   assert.equal(await page.locator("#header #party-open").count(),0);
   assert.equal(await page.locator("#header button").count(),2);
+  assert.equal(await page.locator("#header h1.location-title").innerText(),"Balai Desa");
+  assert.equal(await page.locator(".story h1,.story .eyebrow").count(),0);
+  assert.equal(await page.locator(".location-intro p").count(),1);
+  assert.equal(await page.locator("#header").evaluate(e=>getComputedStyle(e).position),"sticky");
+  await page.setViewportSize({width,height:420});
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
+  assert(await page.evaluate(()=>window.scrollY>0&&Math.abs(document.querySelector("#header").getBoundingClientRect().top)<1));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await page.evaluate(()=>window.scrollTo(0,0));
+  await page.setViewportSize({width,height:844});
   assert.equal(await page.locator(".symbol-mark,.symbol-group").count(),0);
   assert(await page.evaluate(()=>[...document.querySelectorAll(".activity-row")].every(e=>["borderTopWidth","borderBottomWidth","borderLeftWidth","borderRightWidth"].every(k=>getComputedStyle(e)[k]==="0px"))));
   const openJournal=async()=>{await page.locator("#session-menu").click();await page.locator('#sheet [data-action="journal-open"]').click()};
   const lockedSection=page.locator(".unavailable-activities");
-  if(await lockedSection.count()){assert.equal(await lockedSection.evaluate(e=>getComputedStyle(e).borderLeftWidth),"0px");assert.equal(await lockedSection.evaluate(e=>getComputedStyle(e).borderTopWidth),"1px");assert.equal(await lockedSection.locator(".activity-symbols").count(),0);assert.equal(await lockedSection.locator(".activity-row .time[aria-label='Terkunci']").count(),await lockedSection.locator(".activity-row").count())}
+  if(await lockedSection.count()){assert.equal(await lockedSection.evaluate(e=>getComputedStyle(e).backgroundColor),"rgb(242, 236, 225)");assert.equal(await lockedSection.evaluate(e=>getComputedStyle(e).borderLeftWidth),"0px");assert.equal(await lockedSection.evaluate(e=>getComputedStyle(e).borderTopWidth),"1px");assert.equal(await lockedSection.locator(".activity-symbols").count(),0);assert.equal(await lockedSection.locator(".activity-row .time[aria-label='Terkunci']").count(),await lockedSection.locator(".activity-row").count())}
   assert(await page.locator("#primary-nav").isVisible());
   const navState=await page.evaluate(()=>JSON.stringify(state()));
   await page.locator("#resources-tab").click();
+  assert.equal(await page.locator("#header .location-title").innerText(),"Balai Desa");
   assert.equal(await page.locator(".resources-page .party-cards .card").count(),3);
   assert.equal(await page.locator(".resource-detail-row").count(),4);
   await page.locator("#story-tab").click();
@@ -120,7 +131,7 @@ try {
   const act=aid=>page.locator('[data-action="activity"][data-value="'+aid+'"]').click();
   const choose=loc=>page.locator('[data-action="destination"][data-value="'+loc+'"]').click();
   const confirm=()=>page.locator('#sheet [data-action="confirm"]').click();
-  await page.locator('[data-action="activity"][data-value="move"]').focus();await page.keyboard.press("Enter");await choose("02");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').getAttribute("aria-pressed"),"true");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').evaluate(el=>el===document.activeElement),true);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH · Time 0\/15/);assert.match(await page.locator("#consequence-preview").innerText(),/Kuil/);await confirm();await page.waitForFunction('state().location==="02" && !busy');
+  await page.locator('[data-action="activity"][data-value="move"]').focus();await page.keyboard.press("Enter");await choose("02");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').getAttribute("aria-pressed"),"true");assert.equal(await page.locator('[data-action="destination"][data-value="02"]').evaluate(el=>el===document.activeElement),true);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH · Time 0\/15/);assert.match(await page.locator("#consequence-preview").innerText(),/Kuil/);await confirm();await page.waitForFunction('state().location==="02" && !busy');assert.equal(await page.locator("#header h1.location-title").innerText(),"Kuil");
   assert.equal(await page.locator(".activity-row .condition-list").count(),0);assert.equal(await page.locator(".activity-row .action-cost,.activity-row .action-text").count(),0);assert.equal(await page.locator('[data-value="study"] .summary [data-icon="information"]').count(),1);assert.doesNotMatch(await page.locator('[data-value="study"] .summary').innerText(),/\d/);await act("study");assert.match(await page.locator("#sheet").innerText(),/Additional Reward:\s*1 Information/);assert.match(await page.locator("#sheet").innerText(),/Punya Magic/);assert.match(await page.locator("#sheet").innerText(),/Punya Support/);assert.equal(await page.locator("#sheet .reward-group").filter({hasText:"Additional Reward:"}).locator(".condition-item").count(),2);await page.locator('#sheet [data-action="close"]').click();await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Kuil",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
