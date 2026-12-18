@@ -83,7 +83,7 @@
       ],
       "narrative": {
         "opportunity": "Para penyamun mengizinkan sebagian rombongan lewat dengan bayaran.",
-        "action": "Tentukan siapa yang akan melanjutkan perjalanan. Setiap orang dikenai 3 Gold.",
+        "action": "“Tiga keping emas untuk setiap orang yang lewat,” kata pemimpin penyamun.",
         "obstacle": {
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },

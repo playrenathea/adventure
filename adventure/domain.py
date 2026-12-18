@@ -8,14 +8,14 @@ from functools import lru_cache
 from hashlib import sha256
 from renathea.arena_core.parser import load_class_catalog
 from adventure.content import LOC,TRAINING,NEXT,MANIFEST,PAGES
-from adventure.battle_adapter import ROSTERS,enemy_for,battle,accepts,detail
+from adventure.battle_adapter import ROSTERS,enemy_for,battle,accepts,detail,display_name
 CAT={c.class_id:c for p in (1,2) for c in load_class_catalog(f"data/classes/pool{p}.json")}
 RES=("gold","information","potion","weapon")
 VERSION="slice-0.1:f8ad96d"
 def req(test,msg):
     if not test:raise ValueError(msg)
 def viewcard(c):
-    return {"id":c.class_id,"name":c.class_name.replace("Adventure NPC: ",""),"pool":c.class_pool,"raw":c.raw_power,"roles":[str(r) for r in c.roles],"skills":[x.text for x in c.skills],"skill_types":[type(x).__name__.removesuffix("Skill") for x in c.skills]}
+    return {"id":c.class_id,"name":display_name(c),"pool":c.class_pool,"raw":c.raw_power,"roles":[str(r) for r in c.roles],"skills":[x.text for x in c.skills],"skill_types":[type(x).__name__.removesuffix("Skill") for x in c.skills]}
 def catalog():return [viewcard(c) for c in CAT.values()]
 
 # Special items reference immutable official skills; no custom engine rules.
@@ -118,7 +118,7 @@ def save_checkpoint(s,m):
         m["checkpoints"][str(s["revision"])]=snapshot(s)
 def rewind_choices(s):
     if not stable(s) or s["location"] not in ("02","14") or s["memory"].get("rewind_used"):return []
-    return [{"revision":int(r),"location":x["location"],"elapsed":x["elapsed"],"inventory":x["inventory"],"party":x["party"],"deeds":x["deeds"],"title":(x.get("last") or {}).get("title","Awal perjalanan")} for r,x in sorted(s["memory"]["checkpoints"].items(),key=lambda item:int(item[0]),reverse=True) if int(r)<s["revision"]]
+    return [{"revision":int(r),"location":x["location"],"elapsed":x["elapsed"],"inventory":x["inventory"],"party":x["party"],"deeds":x["deeds"],"special":{k:item_view(x,k) for k in SPECIAL},"title":(x.get("last") or {}).get("title","Awal perjalanan")} for r,x in sorted(s["memory"]["checkpoints"].items(),key=lambda item:int(item[0]),reverse=True) if int(r)<s["revision"]]
 def rewind(s,target,revision):
     s=memory_ready(s);validate(s)
     req(revision==s["revision"] and type(target)==int and target in [c["revision"] for c in rewind_choices(s)],"Titik takdir tidak tersedia.")
@@ -299,7 +299,7 @@ def options(s,v,aid=None):
     return {"special":special,"tracker":{"used":count_used,"limit":limit},"crime_attempt":crime,"optional_free":v.get("optional_free"),"communication":{"checks":[{**communication_check(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[communication_check(s,f) for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"candidate_check":{"text":communication_label(s,v["recruit"],True),"met":bool(choices),"actual":f"{len(choices)} kandidat sesuai dari {len(s['pool'])} cadangan"} if "recruit" in v else None,"once_check":{"text":"Sekali per kunjungan","met":not bool(s["visit"]["attempts"].get(aid,0)),"actual":"Sudah dilakukan" if s["visit"]["attempts"].get(aid,0) else ""} if v.get("once") else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
 def activities(s):
     if s["status"]!="active" or s["pending"]:return []
-    if s["debug"]:return [{"id":"debug-fight","title":"Debug battle","flavor":"Fixture terpisah, bukan perjalanan normal.","variants":[dict(label="",battle=s["debug"])]}]
+    if s["debug"]:return [{"id":"debug-fight","title":"Uji Battle","flavor":"Sesi uji terpisah, bukan perjalanan normal.","variants":[dict(label="",battle=s["debug"])]}]
     return LOC[s["location"]][2]
 def get_activity(s,aid):
     a=next((a for a in activities(s) if a["id"]==aid),None);req(a is not None,"Aktivitas tidak tersedia.");return a
@@ -497,7 +497,7 @@ def commit(s,aid,index,inputs,revision):
             for k,n in g.items():out["last"]["gain"][k]=out["last"]["gain"].get(k,0)+n
         reward(rule.get("gain",{}))
         if rule.get("move"):destination=rule["move"]
-        if rule.get("followup"):route_pending(out,rule["followup"],"Exit the Woods")
+        if rule.get("followup"):route_pending(out,rule["followup"],"Keluar dari Hutan")
         for bonus in rule.get("bonuses",[]):
             team=result["teams"][bonus["team"]];indices=bonus.get("indices",list(range(len(team))))
             if not all(team[i]["status"].lower()==bonus["status"].lower() for i in indices):continue
@@ -506,7 +506,7 @@ def commit(s,aid,index,inputs,revision):
             if "recruit" in bonus:
                 choices=eligible(out,bonus["recruit"])
                 if choices:out["pending"]={"kind":"recruit","choices":choices,"count":1,"destination":destination,"identity":bonus.get("identity","Companion")};destination=None
-    if o.get("followup"):route_pending(out,o["followup"],"Exit the Woods")
+    if o.get("followup"):route_pending(out,o["followup"],"Keluar dari Hutan")
     if success:out["visit"]["successes"][aid]=out["visit"]["successes"].get(aid,0)+1
     if destination:move(out,destination)
     return record_event(s,out,"activity",aid)

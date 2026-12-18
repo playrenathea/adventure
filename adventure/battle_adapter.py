@@ -13,6 +13,13 @@ def action(typ, target, text, **kw): return {"type":typ,"target":target,"text":t
 def npc(name, rp, roles, *skills):
     return parse_class_definition({"class_name":"Adventure NPC: "+name,"class_pool":2,"raw_power":rp,"roles":roles,"skills":list(skills)})
 def plain(name, rp): return npc(name,rp,[])
+NPC_DISPLAY={"Boss":"Pemimpin Bandit","Enforcer":"Tukang Pukul","Scout":"Pengintai Bandit","Captive":"Tawanan","Spider Queen":"Ratu Laba-laba","Small Spider":"Laba-laba Kecil","Witch":"Penyihir","Trainee Tank":"Petarung Tank","Trainee Agility":"Petarung Agility","Trainee Melee":"Petarung Melee","Trainee Ranged":"Petarung Ranged"}
+def display_name(c):
+    prefix="Adventure NPC: "
+    if c.class_name.startswith(prefix):
+        name=c.class_name[len(prefix):]
+        return NPC_DISPLAY.get(name,name)
+    return c.class_name
 def battle(player, enemy, weapons=0, potions=()):
     s = ArenaState([list(player),list(enemy)])
     # Test-only adapter: use the actual status application primitives, not
@@ -54,4 +61,4 @@ def detail(s,totals,weapons=0):
     return {"totals":totals,"outcome":"WIN" if totals[0]>totals[1] else "LOSE" if totals[0]<totals[1] else "DRAW",
             "subtotal":[sum(e.effective_power_at(s,(i,j)) for j in range(len(team))) for i,team in enumerate(s.arena)],
             "weapon_bonus":[3*weapons,0],
-            "teams":[[{"original_raw":c.raw_power,"name":c.class_name.replace("Adventure NPC: ",""),"raw":e.effective_raw_power(s,(i,j)),"power":e.effective_power_at(s,(i,j)),"status":str(s.status_at((i,j)))} for j,c in enumerate(team)] for i,team in enumerate(s.arena)]}
+            "teams":[[{"original_raw":c.raw_power,"name":display_name(c),"raw":e.effective_raw_power(s,(i,j)),"power":e.effective_power_at(s,(i,j)),"status":str(s.status_at((i,j)))} for j,c in enumerate(team)] for i,team in enumerate(s.arena)]}

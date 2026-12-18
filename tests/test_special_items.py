@@ -76,7 +76,7 @@ class SpecialItems(unittest.TestCase):
         y=apply(x,"fight-witch",deploy=deploy,special_target=pos)
         self.assertTrue(y["special"]["potion"]["used"])
         self.assertFalse(x["special"]["potion"]["used"])
-        self.assertEqual(y["last"]["battle_evidence"]["special_potion"]["target"],"Witch")
+        self.assertEqual(y["last"]["battle_evidence"]["special_potion"]["target"],"Penyihir")
         self.assertEqual(y["inventory"]["potion"],0)
 
     def test_retry_no_refund_rewind_and_old_save(self):
@@ -105,3 +105,13 @@ class SpecialItems(unittest.TestCase):
         s["elapsed"]=0;x=buy(s,"potion");d.move(x,"09")
         for pos in ([2,0],[0,99],[-1,0],[0,-1]):
             with self.assertRaises(ValueError):apply(x,"duel",deploy=x["party"][:1],special_target=pos)
+
+    def test_rewind_preview_special_and_legacy(self):
+        s=at("05",deck()[:3]);s["inventory"]["gold"]=7
+        x=buy(s,"potion");d.move(x,"02")
+        # One more actual action creates a checkpoint with the item acquired.
+        x=apply(x,"study")
+        views=d.rewind_choices(x)
+        self.assertIsNone(next(c for c in views if c["revision"]==0)["special"]["potion"])
+        self.assertEqual(next(c for c in views if c["revision"]==1)["special"]["potion"]["id"],x["special"]["potion"]["id"])
+        self.assertFalse(x["special"]["potion"]["used"])
