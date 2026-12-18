@@ -92,4 +92,11 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .resource-detail{margin:14px 0 24px}.resource-detail-row{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:42px;border:0;border-bottom:1px solid var(--line);background:transparent;border-radius:0;text-align:left}.resource-detail-row span{display:flex;align-items:center;gap:8px}
 .journal .journey{background:var(--surface);color:var(--ink);padding:10px;border:1px solid var(--line);border-radius:5px;margin:10px 0}.journal .journey-label{color:var(--ink)}.journal .journey-region .current{background:var(--green)}
 @media(max-width:360px){.header .head-controls{gap:1px}.header .journal-access{min-width:28px}.header .menu-access{min-width:27px}.header .head-time{font-size:12px}.activity-symbols{gap:8px}}
+/* Editorial location HUD: keep current location visible without repeating the location title. */
+.header .location-title{font:700 clamp(20px,5.3vw,26px)/1.15 var(--serif);color:#fff8e9;margin:0;min-width:0;overflow-wrap:anywhere}
+.header .location-title .page-memory{color:#e9d2aa;margin-left:6px;white-space:nowrap}
+.story.location-intro:after{display:none}
+.story.location-intro p{margin:0}
+.unavailable-activities{background:#f2ece1;padding:12px 10px 4px;border-radius:0 0 6px 6px}
+.unavailable-activities .activity-row:active{background:#e8dfd1}
 </style></head><body><div id="loading" class="loading" role="status"><h1>The Last Tribute</h1><p>Menyiapkan Renathea Arena Core…</p><p class="muted">Playtest · menyiapkan permainan.</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Story</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
