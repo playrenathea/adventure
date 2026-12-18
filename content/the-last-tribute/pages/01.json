@@ -69,7 +69,7 @@
         }
       ],
       "narrative": {
-        "opportunity": "Warga sedang mengumpulkan bekal untuk perjalanan kalian.",
+        "opportunity": "Di depan balai, warga mulai membungkus bekal. Masing-masing menyumbangkan apa yang masih bisa mereka sisihkan.",
         "obstacle": {
           "default": "“Keliling desa dulu saja. Nanti kembali ke sini kalau bekalnya sudah siap.”"
         },
@@ -98,8 +98,8 @@
         }
       ],
       "narrative": {
-        "opportunity": "Seorang warga menawarkan beberapa saran sebelum kalian pergi.",
-        "action": "“Kalau mencari teman, coba mampir ke kedai. Di kuil ada banyak catatan tentang perjalanan. Untuk urusan bekal, kalian bisa mengunjungi pasar atau toko ramuan.”",
+        "opportunity": "Seorang warga memberikan beberapa arahan sebelum kalian pergi.",
+        "action": "“Banyak petualang singgah di kedai. Coba ajak beberapa dari mereka. Kalian juga bisa mencari informasi di kuil, membeli bekal di pasar, atau meminta bantuan tabib.”",
         "obstacle": null,
         "outcome": {
           "default": "Kalian meninggalkan balai."
