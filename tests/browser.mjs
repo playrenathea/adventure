@@ -94,10 +94,16 @@ try {
   assert.equal(await page.locator(".stat-section").count(),5);
   await page.locator('[data-action="resource-tab"][data-value="deck"]').click();
   assert.equal(await page.locator(".full-deck .card").count(),9);
-  assert.equal(await page.locator(".ownership.owned").count(),3);
-  assert.equal(await page.locator(".ownership.not-owned").count(),6);
+  assert.equal(await page.locator(".membership.owned .ico-check").count(),3);
+  assert.equal(await page.locator(".membership.candidate .ico-lock").count(),6);
+  assert.equal(await page.locator(".membership.owned").filter({hasText:"Relawan"}).count(),3);
+  assert.equal(await page.locator(".membership.candidate").filter({hasText:"Belum punya"}).count(),6);
+  assert.equal(await page.locator(".full-deck .card .identity").count(),9);
+  assert.notEqual(await page.locator(".member-owned").first().evaluate(e=>getComputedStyle(e).backgroundColor),await page.locator(".member-candidate").first().evaluate(e=>getComputedStyle(e).backgroundColor));
   await page.locator('[data-action="resource-tab"][data-value="party"]').click();
   await openJournal();
+  assert.equal(await page.locator(".journal-entry").first().locator(".member-origin").filter({hasText:"(Relawan)"}).count(),3);
+  assert.notEqual(await page.locator(".journal .member-name").first().evaluate(e=>getComputedStyle(e).color),await page.locator(".journal .member-origin").first().evaluate(e=>getComputedStyle(e).color));
   assert(await page.locator("#primary-nav").isVisible());
   assert(await page.locator("#journal-member").isVisible());
   assert.equal(await page.locator(".logbook-prose").count(),0);
@@ -133,10 +139,10 @@ try {
   assert.equal(await page.locator('[data-value="move"] .summary [data-icon="travel"]').count(),1);
   assert.equal(await page.locator('[data-value="move"] .row .ico-travel').count(),0);
   await page.locator('[data-action="activity"][data-value="move"]').focus();await page.keyboard.press("Enter");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);assert.equal(await page.locator("#sheet .sheet-divider").count(),1);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH · Time 0\/15/);assert.match(await page.locator('[data-action="direct-route"][data-value="02"]').innerText(),/Kuil/);await choose("02");await page.waitForFunction('state().location==="02" && !busy');assert.equal(await page.locator("#header h1.location-title").innerText(),"Kuil");
-  assert.equal(await page.locator(".activity-row .condition-list").count(),0);assert.equal(await page.locator(".activity-row .action-cost,.activity-row .action-text").count(),0);assert.equal(await page.locator('[data-value="study"] .summary [data-icon="information"]').count(),1);assert.doesNotMatch(await page.locator('[data-value="study"] .summary').innerText(),/\d/);await act("study");assert.match(await page.locator("#consequence-preview").innerText(),/Information.*\+[345]/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);await page.locator('#sheet [data-action="close"]').click();await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');
+  assert.equal(await page.locator(".activity-row .condition-list").count(),0);assert.equal(await page.locator(".activity-row .action-cost,.activity-row .action-text").count(),0);assert.equal(await page.locator('[data-value="study"] .summary [data-icon="information"]').count(),1);assert.doesNotMatch(await page.locator('[data-value="study"] .summary').innerText(),/\d/);await act("study");assert.match(await page.locator("#consequence-preview").innerText(),/Information.*\+[345]/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);await page.locator('#sheet [data-action="close"]').click();await act("calling");await page.locator('[data-action="recruit"][data-value="P1 - Witch"]').click();await confirm();await page.waitForFunction('state().party.includes("P1 - Witch") && !busy');assert.match(await page.locator("#sheet .feedback").innerText(),/Witch \(Penghuni Kuil\)/);
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Kuil",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
-  await openJournal();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Penghuni Kuil.*Witch/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);await page.locator("#story-tab").click();assert(await page.locator('[data-value="calling"]').isVisible());
+  await openJournal();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Witch.*\(Penghuni Kuil\)/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);await page.locator("#story-tab").click();assert(await page.locator('[data-value="calling"]').isVisible());
   await act("move");await choose("01");await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);
   await act("move");await choose("04");await page.waitForFunction('state().location==="04" && !busy');
   for(const aid of ["catch","pickpocket","trade","move"]){
@@ -209,6 +215,18 @@ try {
   assert.equal(await page.locator('[data-value="welcome"] h3').innerText(),"Selamat Datang");
   assert.equal(await page.locator('[data-value="welcome"] .time').getAttribute("aria-label"),"Terkunci");assert.equal(await page.locator('.unavailable-activities [data-value="welcome"]').count(),1);
   await act("welcome");assert.match(await page.locator("#sheet").innerText(),/Kesempatan habis/);await page.locator('#sheet [data-action="close"]').click();
+  assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  // Real toll action: retain selected member, mark others as former members without changing their identity.
+  await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="11";s.inventory.gold=9;setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
+  await act("toll");await page.locator('[data-action="sacrifice"]').first().click();
+  assert.match(await page.locator("#consequence-preview").innerText(),/Ditinggalkan:.*\(Relawan\)/s);
+  await confirm();await page.waitForFunction('state().removed.length===2 && !busy');assert.match(await page.locator("#sheet .feedback").innerText(),/Ditinggalkan:.*\(Relawan\)/s);await confirm();
+  await page.locator("#resources-tab").click();await page.locator('[data-action="resource-tab"][data-value="deck"]').click();
+  assert.equal(await page.locator(".full-deck .member-owned").count(),1);
+  assert.equal(await page.locator(".full-deck .member-candidate").count(),6);
+  assert.equal(await page.locator(".full-deck .member-removed .membership").filter({hasText:"Sudah keluar"}).count(),2);
+  await page.locator('[data-action="resource-tab"][data-value="stats"]').click();assert.match(await page.locator(".composition-legend").innerText(),/Sudah keluar/);
+  await openJournal();assert.match(await page.locator(".journal").innerText(),/Ditinggalkan:.*\(Relawan\)/s);
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }

@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.9.1 — Interaction Refinement, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.9.2 — Card Identity Refinement, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -65,3 +65,8 @@ In-play sticky header displays the current location in serif typography, preserv
 - Story uses the same icon row for travel and every other activity.
 - Activity sheets use narrative, choices, a parchment consequence preview, and a final action. Direct route buttons avoid redundant confirmation; mixed actions retain necessary selections.
 - Quantity steppers and visible bonus options replace numeric inputs and dropdowns. Exchange still supports combined net transactions. Battle and locked activity details preserve conditional outcomes and requirements. No game-rule or save-schema change.
+
+## v0.9.2 — Card Identity Refinement
+
+- Full Deck: recruited cards remain bright with a check and recruitment identity; candidates are muted with a lock and Belum punya; former members are muted with Sudah keluar. Statistics use the same neutral departure label.
+- Member references in History, activity feedback and consequence previews use Class (Identity), with a quieter origin label. Actual event narrative and selection mechanics remain unchanged. No save-schema or game-rule change.
