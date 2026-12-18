@@ -147,7 +147,7 @@
       ],
       "narrative": {
         "opportunity": "Seorang penghuni kuil mengantar kalian ke halaman depan.",
-        "action": "“Tabib sering membantu kami merawat warga yang sakit. Para pedagang di pasar juga banyak membantu kami. Cobalah temui mereka. Kalau ingin mencari teman seperjalanan, kalian bisa mampir ke kedai atau menemui kepala desa.”",
+        "action": "“Tabib sering membantu kami merawat warga yang sakit. Para pedagang di pasar juga banyak membantu kami. Cobalah temui mereka.”",
         "obstacle": null,
         "outcome": {
           "default": "Kalian berpamitan dan meninggalkan kuil."

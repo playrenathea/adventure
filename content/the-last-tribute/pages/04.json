@@ -2,7 +2,7 @@
   "id": "04",
   "title": "Pasar",
   "kind": "location",
-  "narrative": "Pasar dipenuhi keranjang hasil panen dan suara tawar-menawar. Orang yang lengah mudah kehilangan barang bawaan.",
+  "narrative": "Pasar menjadi tempat bertemunya warga dari berbagai penjuru desa. Petani membawa hasil panen, pedagang menawarkan barang dagangan, dan orang-orang berlalu-lalang di antara lapak. Sebagian datang untuk berbelanja, sebagian hanya melintas.",
   "activities": [
     {
       "id": "catch",
@@ -41,13 +41,13 @@
       ],
       "narrative": {
         "opportunity": "Seorang pencuri menyelipkan barang dagangan ke balik jubahnya. Ia menyusup di antara kerumunan pasar.",
-        "action": "Pencuri itu hampir mencapai ujung lorong. Jika tertangkap, barangkali ia bisa diajak berunding.",
+        "action": "Kalian mengejar pencuri itu sebelum ia menghilang di antara kerumunan.",
         "obstacle": {
           "default": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang.",
           "no_candidate": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang."
         },
         "outcome": {
-          "default": "Pencuri itu menerima tawaran kalian. Untuk kali ini, keahliannya akan digunakan dalam perjalanan bersama."
+          "default": "Setelah tertangkap, pencuri itu bersedia berunding. Kalian sepakat untuk menggunakan keahliannya dalam menghadapi ancaman naga."
         },
         "opportunity_revisited": "Seorang pedagang berseru ketika pencuri lain menyusup di antara kerumunan.",
         "opportunity_exhausted": "Para pedagang kini dapat berniaga dengan lebih tenang. Tak terlihat lagi pencuri berkeliaran."
@@ -84,7 +84,7 @@
       ],
       "narrative": {
         "opportunity": "Di tengah tawar-menawar, beberapa kantong uang tergantung tanpa banyak perhatian pemiliknya.",
-        "action": "Di tengah keramaian itu, tangan yang cekatan bisa luput dari perhatian.",
+        "action": "Kalian berpencar di antara kerumunan, mencari kesempatan untuk mengambil kantong uang tanpa menarik perhatian.",
         "obstacle": {
           "default": "Para pedagang sesekali meraba kantong dan memeriksa barang bawaan mereka."
         },
@@ -178,8 +178,8 @@
         }
       ],
       "narrative": {
-        "opportunity": "Di sela lapak, lorong-lorong pasar membuka jalan ke bagian desa yang lain.",
-        "action": "Ke mana kalian hendak menuju?",
+        "opportunity": "Orang-orang datang dan pergi melalui berbagai lorong pasar.",
+        "action": "Dari pasar, kalian bisa menjangkau hampir seluruh bagian desa.",
         "obstacle": null,
         "outcome": {
           "default": "Suara tawar-menawar tertinggal di belakang."

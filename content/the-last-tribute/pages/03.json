@@ -145,7 +145,7 @@
       ],
       "narrative": {
         "opportunity": "Pemilik kedai memberikan beberapa saran saat kalian bersiap pergi.",
-        "action": "“Biasanya para petualang mencari perlengkapan di pasar, membeli ramuan dari tabib, dan memeriksa senjata mereka di bengkel. Ada juga yang mampir ke arena latihan. Kalau sudah siap, kalian bisa langsung menuju gerbang atau menemui kepala desa dulu.”",
+        "action": "“Banyak petualang mampir ke arena latihan sebelum berangkat. Kalau sudah siap, kalian bisa langsung menuju gerbang desa.”",
         "obstacle": null,
         "outcome": {
           "default": "Riuh kedai perlahan menjauh."
