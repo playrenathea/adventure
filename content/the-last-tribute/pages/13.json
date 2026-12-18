@@ -90,7 +90,7 @@
       ],
       "narrative": {
         "opportunity": "Jaring mulai menutup jalan. Sebagian rombongan dapat mengalihkan perhatian laba-laba.",
-        "action": "Pilih setengah party untuk ditinggalkan, dibulatkan ke atas. Kalian juga kehilangan setengah Weapon.",
+        "action": "Sebagian anggota harus mengalihkan perhatian laba-laba agar yang lain dapat menemukan jalan keluar.",
         "obstacle": {
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },
@@ -127,7 +127,7 @@
       ],
       "narrative": {
         "opportunity": "Ramuan tidur dapat membuat laba-laba terlelap cukup lama untuk dilewati.",
-        "action": "Gunakan 6 Potion agar rombongan dapat melintas tanpa membuang waktu.",
+        "action": "Kalian menyiapkan ramuan tidur untuk membuat laba-laba terlelap.",
         "obstacle": {
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },

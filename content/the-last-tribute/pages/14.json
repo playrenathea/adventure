@@ -3,7 +3,7 @@
   "title": "Pondok Penyihir",
   "kind": "location",
   "narrative": "Di tengah hutan berdiri sebuah pondok. Seorang perempuan sedang menjemur tanaman obat di depan pintu. Kalian menduga dialah penyihir jahat yang sering diceritakan warga desa. “Ada perlu apa?” tanyanya.",
-  "rewind": {"hint": "Sang penyihir menawarkan cara mengubah takdir.", "warning": "“Aku bisa mengembalikan kalian ke masa lalu. Tapi begitu waktunya berubah, tak ada jalan kembali ke kehidupan kalian sekarang.”"},
+  "rewind": {"hint": "Sang penyihir menawarkan cara mengubah takdir.", "warning": "“Menyesali pilihan kalian? Aku bisa mengembalikan kalian ke masa lalu. Tapi jangan harap bisa kembali ke sini seperti sekarang.”"},
   "activities": [
     {
       "id": "fight-witch",
@@ -45,7 +45,7 @@
       ],
       "narrative": {
         "opportunity": "Perempuan itu memperhatikan senjata yang mulai terhunus.",
-        "action": "Ketika kalian bersiap menyerang, sang penyihir segera merapal mantra. Kartu yang tidak di-DEPLOY berada di Arena lawan.",
+        "action": "Melihat kalian bersiap menyerang, sang penyihir segera merapal mantra. Ia berusaha membuat rekan-rekan kalian berbalik melawan kalian sendiri.",
         "obstacle": {
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },
@@ -107,7 +107,7 @@
         },
         {
           "id": "v3",
-          "label": "8 Information → Recruit",
+          "label": "8 Information → Rekrut",
           "once": true,
           "when": [
             {
@@ -143,7 +143,7 @@
         },
         {
           "id": "v4",
-          "label": "6 Potion → Recruit",
+          "label": "6 Potion → Rekrut",
           "once": true,
           "when": [
             {
@@ -252,7 +252,7 @@
       ],
       "narrative": {
         "opportunity": "Sang penyihir mengenal jalan yang menembus hutan.",
-        "action": "Gunakan 6 Information setelah berhasil menyelesaikan aktivitas di pondok.",
+        "action": "Kalian bertukar informasi dengan sang penyihir mengenai jalan menuju sungai.",
         "obstacle": {
           "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
         },

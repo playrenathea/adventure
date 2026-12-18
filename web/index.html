@@ -206,5 +206,14 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .special-skill b{font-size:12px}.special-inventory{display:grid;gap:8px;margin:12px 0;padding:10px;border:1px solid var(--line);border-radius:7px}
 .special-inventory>div>small,.special-inventory>small{display:block;color:var(--muted);font-size:12px}
 .special-target{display:block;width:100%;text-align:left;font-size:13px;margin:8px 0}
-</style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Story</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
+/* Endings replace the ordinary location, not an extra story block. */
+.notice.epilogue{background:#f8e9e6;border:1px solid #d5a6a0;border-left:4px solid #99372d;border-radius:8px;padding:20px 16px;color:#743d30;margin:16px 0}
+.epilogue .eyebrow,.epilogue h2{color:#99372d}.epilogue .narrative{color:#743d30;margin:12px 0}
+.epilogue .ending-evidence{font-size:14px;font-weight:650;color:#7f2e25;margin:12px 0}
+.epilogue .ending-actions{display:grid;gap:8px;margin-top:20px}
+.epilogue button{width:100%;color:#7f2e25;border-color:#c69a91;background:#fffcf5}
+.epilogue button.primary{background:#99372d;color:#fff;border-color:#99372d}
+.rewind-special{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
+.rewind-special small{display:block;color:var(--muted);font-size:13px}
+</style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Cerita" hidden><span aria-hidden="true">←</span> Cerita</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Cerita</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
 

@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.11.0 — Special Equipment, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.11.1 — Editorial Refinement, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -86,3 +86,8 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 - Ramuan Spesial: 5 distinct official Law/Passive/Copy options, 7 Gold or qualified free acquisition, single use on either side of a battle.
 - Senjata Spesial: 9 distinct official Powerup/Silence/Protect options, 6 Gold or qualified free acquisition, attached to one party member; no ordinary Weapon bonus.
 - Catalog stable per run; both acquisitions one per active timeline, with state restored by rewind. Existing Arena Core remains unchanged.
+
+## v0.11.1 — Editorial Refinement
+
+- Contextual final Game Over scenes, onboarding transitions, localised presentation, and Chief dialogue based on active membership.
+- Memutar Takdir is integrated into the normal activity list; checkpoint preview includes changed special items. Core battle, time, costs, and save mechanics unchanged.
