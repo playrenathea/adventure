@@ -114,13 +114,13 @@
         }
       ],
       "narrative": {
-        "opportunity": "Seorang pengelana berkisah tentang jalan menuju pegunungan. Gelasnya hampir kosong, tetapi ceritanya tampak belum selesai.",
+        "opportunity": "Seorang pengelana berkisah tentang jalan menuju pegunungan. Ia menyinggung sulitnya menyeberangi sungai di balik hutan. Gelasnya hampir kosong, tetapi ceritanya tampak belum selesai.",
         "action": "“Ah, ceritanya panjang. Temani aku minum dulu.”",
         "obstacle": {
           "default": "Ia mengusap bibir gelasnya, tenggelam dalam ingatan akan perjalanan yang jauh."
         },
         "outcome": {
-          "default": "Di sela kisah dan tegukan minuman, kalian mendengar kabar yang mungkin berguna kelak."
+          "default": "Di sela kisah dan tegukan minuman, kalian mendengar kabar yang mungkin berguna kelak. “Sering kali, yang menentukan bukan seberapa banyak informasi yang kalian punya, tapi bagaimana kalian menggunakannya.”"
         }
       }
     },

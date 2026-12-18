@@ -9,6 +9,9 @@ try {
   await page.goto("http://127.0.0.1:8765/");
   await page.locator("#random").waitFor({timeout:60000});
   assert.equal(await page.locator("#catalog").count(),0);
+  assert.match(await page.locator("main .story").innerText(),/Lima belas jam lagi.*naga akan terbang menuju desa/s);
+  assert.match(await page.locator("main .story").innerText(),/Meski demikian, beberapa warga dan pengelana bersedia mencoba\. Siapakah mereka\?/);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   await page.locator("#random").click();
   assert.equal(await page.locator("#setup-selection .card").count(),9);
   const beforeReroll=await page.evaluate(()=>[...deck]);
@@ -58,7 +61,9 @@ try {
   assert.equal(await page.locator("#header button").count(),2);
   assert.equal(await page.locator("#header h1.location-title").innerText(),"Balai Desa");
   assert.equal(await page.locator(".story h1,.story .eyebrow").count(),0);
-  assert.equal(await page.locator(".location-intro p").count(),1);
+  assert.equal(await page.locator(".location-intro p").count(),2);
+  assert.match(await page.locator(".location-intro").innerText(),/melewati hutan, menyeberangi sungai, dan mendaki pegunungan/);
+  assert.match(await page.locator(".location-intro").innerText(),/Lihat waktu di pojok kanan atas sana\? Lima belas jam lagi naga akan datang/);
   assert.equal(await page.locator("#header").evaluate(e=>getComputedStyle(e).position),"sticky");
   await page.setViewportSize({width,height:420});
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
@@ -143,7 +148,7 @@ try {
   await confirm();await act("calling");assert.equal(await page.locator('#sheet [data-action="confirm"]').count(),0);await page.locator('#sheet [data-action="close"]').click();
   await page.reload();await page.getByRole("heading",{name:"Kuil",exact:true}).waitFor({timeout:60000});assert(await page.evaluate('state().party.includes("P1 - Witch")'));
   await openJournal();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Witch.*\(Penghuni Kuil\)/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);await page.locator("#story-tab").click();assert(await page.locator('[data-value="calling"]').isVisible());
-  await act("move");await choose("01");await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);
+  await act("move");await choose("01");await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);assert.doesNotMatch(await page.locator(".location-intro").innerText(),/Lihat waktu di pojok kanan atas/);
   await act("move");await choose("04");await page.waitForFunction('state().location==="04" && !busy');
   for(const aid of ["catch","pickpocket","trade","move"]){
     const flavor=page.locator('[data-action="activity"][data-value="'+aid+'"] .flavor');
@@ -172,6 +177,7 @@ try {
   await page.reload();await page.locator("#sheet-title").filter({hasText:"Exit the Woods"}).waitFor({timeout:60000});
   await page.locator('[data-action="pending-route"][data-value="0"]').click();await page.waitForFunction('state().status==="segment_complete" && !busy');
   assert.equal(await page.evaluate(()=>state().location),"15");
+  assert.match(await page.locator(".location-intro").innerText(),/Sungai dan pegunungan masih memisahkan kalian dari sarang naga/);
   await confirm();await page.locator("#sheet").waitFor({state:"hidden"});
   await openJournal();await page.locator("#journal-member").selectOption("");assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Hutan Gelap → Tepi Sungai/);await page.locator("#story-tab").click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
@@ -227,6 +233,13 @@ try {
   assert.equal(await page.locator(".full-deck .member-removed .membership").filter({hasText:"Sudah keluar"}).count(),2);
   await page.locator('[data-action="resource-tab"][data-value="stats"]').click();assert.match(await page.locator(".composition-legend").innerText(),/Sudah keluar/);
   await openJournal();assert.match(await page.locator(".journal").innerText(),/Ditinggalkan:.*\(Relawan\)/s);
+  assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  // Orientation and retry copy must reflect current state, not promise a reset deadline.
+  await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="12";s.elapsed=14;setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
+  await act("retreat");assert.match(await page.locator("#consequence-preview").innerText(),/Game Over/);
+  await choose("10");await page.waitForFunction('state().status==="game_over" && !busy');
+  assert.match(await page.locator(".epilogue").innerText(),/Too Late/);
+  assert.match(await page.locator(".epilogue").innerText(),/Seandainya kalian mengetahui semua ini sebelum berangkat/);
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   assert.deepEqual(errors,[]);await page.close();
  }

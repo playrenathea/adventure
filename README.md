@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.9.2 — Card Identity Refinement, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.9.3 — Journey Orientation, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -70,3 +70,9 @@ In-play sticky header displays the current location in serif typography, preserv
 
 - Full Deck: recruited cards remain bright with a check and recruitment identity; candidates are muted with a lock and Belum punya; former members are muted with Sudah keluar. Statistics use the same neutral departure label.
 - Member references in History, activity feedback and consequence previews use Class (Identity), with a quieter origin label. Actual event narrative and selection mechanics remain unchanged. No save-schema or game-rule change.
+
+## v0.9.3 — Journey Orientation
+
+- Distributed narrative cues establish the 15-hour deadline, desperate expedition, regional roadmap, forest and river danger, preparation and practical knowledge. Preserve the existing character voices, alternate routes and undisclosed encounter solutions.
+- The initial Hall alone references the visible Time indicator with the approved 15-hour wording; revisits do not repeat a stale countdown. Game Over retains its location-specific ending and adds a reflective invitation to learn.
+- Editorial changes only; activity IDs, predicates, costs, effects, route graph, combat, Time rules and save schema are unchanged. River remains the playtest checkpoint.

@@ -107,7 +107,7 @@
       ],
       "narrative": {
         "opportunity": "Beberapa botol ramuan siap pakai berjajar di rak penjualan.",
-        "action": "“Ramuan ini akan berguna dalam perjalanan kalian. Hati-hati, jangan sampai botolnya pecah.”",
+        "action": "“Ramuan ini punya banyak kegunaan dalam perjalanan kalian. Hati-hati, jangan sampai botolnya pecah.”",
         "obstacle": {
           "default": "“Aku juga harus membeli bahan-bahan untuk membuatnya. Maaf, aku tidak bisa menurunkan harganya lagi.”"
         },
