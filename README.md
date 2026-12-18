@@ -47,3 +47,6 @@ Approved refinement: header shows title, Time and session menu only (Journal via
 
 ## v0.8.2 — Language Audit
 Short, natural Indonesian location/activity titles; recruitment opportunities named by character, direct verbs for actions, clear route names. Existing narrative unchanged except one renamed location reference and minimal prose for the new Crossroads return route. New `12:retreat` returns to Gerbang Desa for 1 Time (same as the other fixed Crossroads routes). Existing IDs, resource effects and mechanics preserved. Story rewrite remains separate editorial exploration.
+
+### Editorial UI refinement
+In-play sticky header displays the current location in serif typography, preserves Time, menu and the revisit bookmark, and removes duplicate location/region headings from the story panel. Inspectable locked activities use a slightly darker parchment surface; the single divider and muted readable text remain. No content, route, rule, or save changes.
