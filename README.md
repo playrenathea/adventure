@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.9.0 — Editorial Experience, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.9.1 — Interaction Refinement, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -58,3 +58,10 @@ In-play sticky header displays the current location in serif typography, preserv
 - Indonesian identity labels are mapped at the presentation layer to preserve old saves and existing internal origin identifiers. Witch recruitment and ritual narrative use Penyihir and Siluman.
 - Available actions prioritize outcome, cost, and choices; locked actions show potential benefits and unmet/fulfilled requirements. No duplicated current inventory in activity sheets. Icon meanings are shared across views.
 - No change to resource amounts, activity rules, routes, time limits, battle resolution, or save version.
+
+
+## v0.9.1 — Interaction Refinement
+
+- Story uses the same icon row for travel and every other activity.
+- Activity sheets use narrative, choices, a parchment consequence preview, and a final action. Direct route buttons avoid redundant confirmation; mixed actions retain necessary selections.
+- Quantity steppers and visible bonus options replace numeric inputs and dropdowns. Exchange still supports combined net transactions. Battle and locked activity details preserve conditional outcomes and requirements. No game-rule or save-schema change.

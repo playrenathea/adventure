@@ -158,4 +158,34 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .deed-row.unowned .ico-good{color:#245a89;opacity:.75}
 .deed-row.unowned .ico-bad{color:#963b35;opacity:.75}
 .sheetfoot .ico-travel{margin-left:8px;margin-right:0}
+/* Activity interactions: one narrative divider, controls, parchment recap, final action. */
+.sheet-divider{border:0;border-top:1px solid var(--line);margin:0 0 16px}
+.sheet .narrative{margin:4px 0 14px}
+.sheet .consequence,.sheet .consequence.danger{border:0;border-radius:7px;background:#f5e8bf;padding:12px 14px;margin:16px 0 4px}
+.sheet .consequence.danger{background:#f9e7de}
+.sheet .consequence-title{font-size:13px;margin-bottom:6px}
+.sheet .consequence .decision-detail{gap:7px;margin:8px 0 0;font-size:13px}
+.sheet .consequence .condition-group{margin-top:4px}
+.sheet .control{border:0;min-height:44px;justify-content:space-between;gap:8px}
+.sheet .control input[type=checkbox]{width:20px;height:20px;accent-color:var(--green);flex:none}
+.sheet .control span{flex:1}
+.sheet .quantity-row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;min-height:60px}
+.sheet .quantity-row>div:first-child{min-width:0}
+.sheet .quantity-row small{display:block;font-size:12px;line-height:1.4}
+.stepper{display:flex;align-items:center;gap:2px;flex:none}
+.stepper button{width:44px;min-height:44px;padding:4px;font-size:20px}
+.stepper output{min-width:30px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.choice-stack,.route-actions{display:grid;gap:8px;margin:8px 0}
+.choice-stack .option,.route-actions button{margin:0;width:100%;text-align:left}
+.route-action{display:flex;align-items:center;gap:7px;min-height:48px}
+.route-action span{flex:1}.route-action small{color:inherit;font-weight:400}
+.sheet .bonus-details,.sheet .blocked-options{font-size:13px;margin:12px 0;border:0;padding:0}
+.sheet .bonus-details .reward-group{margin-top:9px}
+.sheet .decision-variant{border:0;padding-top:0}
+.sheet h3{font-size:15px;line-height:1.4;margin:10px 0 8px}
+.sheet .section{margin-top:16px}
+.sheet.activity-sheet .sheetfoot{position:static;padding-bottom:0}
+.sheet .exchange-hint{display:block;margin:6px 0}
+@media(max-width:380px){.sheet .quantity-row{gap:6px}.stepper{gap:1px}.stepper output{min-width:24px}.sheet .consequence{padding:10px}}
 </style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Adventure" hidden><span aria-hidden="true">←</span> Adventure</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Story</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">History</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
+
