@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.12.4 — Forest Narrative Editorial, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.13.0 — Volunteer Selection and Global Recruitment, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -112,6 +112,13 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 
 - Approved narrative pass across the ten village locations; nine edited, Ladang retained unchanged. Distinct local work, independent NPC motivations and less repeated tutorial dialogue.
 - Preserve initial Hall deadline, revisit states, Q&A, rewind consequences and theft mechanics. Use the complete approved caught narrative without a duplicate ending sentence. No gameplay or save changes.
+
+## v0.13.0 — Volunteer Selection and Global Recruitment
+
+- New adventures show nine random classes immediately; reroll all or choose three volunteers and enter Balai Desa at Time 0.
+- One shared playable class pool excludes active members only. Unselected and departed classes remain/re-enter the pool. Active party cap: nine.
+- Regular recruitment and battle rewards offer three candidates per recruit, Kedai offers N+2, ritual offers five for one. Existing costs, filters, limits and movement are retained.
+- Offers are stable within the same activity/visit and refresh after recruitment or moving. Existing saved runs continue under their original closed-deck rules; start a new adventure for the new rules.
 
 ## v0.12.4 — Forest Narrative Editorial
 

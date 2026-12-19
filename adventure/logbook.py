@@ -30,10 +30,12 @@ def normalize(events):
             prev["destination"]=e["destination"];prev["elapsed"]=e["elapsed"];prev["pending"]=e["pending"];prev["status"]=e["status"];prev["revisions"]+=e["revisions"]
             for key in ("recruited","removed","deeds"):prev[key]=prev.get(key,[])+e.get(key,[])
             for k,v in e.get("delta",{}).items():prev.setdefault("delta",{})[k]=prev.get("delta",{}).get(k,0)+v
+            prev.setdefault("identities",{}).update(e.get("identities",{}))
             prev["continued"]=e["kind"]
         else:out.append(e)
     return out
 def event_text(e,identities,names):
+    identities=e.get("identities",identities) or identities
     aid=e.get("activity_id");kind=e["kind"];origin=e["origin"];dest=e["destination"];delta=e.get("delta",{})
     recruited=[member(i,identities,names) for i in e.get("recruited",[])]
     removed=[member(i,identities,names) for i in e.get("removed",[])]
