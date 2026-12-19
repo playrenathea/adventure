@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.12.3 — Village Narrative Editorial, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.12.4 — Forest Narrative Editorial, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -112,3 +112,8 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 
 - Approved narrative pass across the ten village locations; nine edited, Ladang retained unchanged. Distinct local work, independent NPC motivations and less repeated tutorial dialogue.
 - Preserve initial Hall deadline, revisit states, Q&A, rewind consequences and theft mechanics. Use the complete approved caught narrative without a duplicate ending sentence. No gameplay or save changes.
+
+## v0.12.4 — Forest Narrative Editorial
+
+- Approved narrative pass for locations 11–15: Bandit captive and motives, Crossroads navigation, spider habitat and escape, independent Witch, and the River checkpoint.
+- Replace nine generic locked messages with situational prose and remove six others. All activity variants, routes, rewards, Q&A, save and engine rules unchanged.

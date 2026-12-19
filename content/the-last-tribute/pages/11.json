@@ -2,7 +2,7 @@
   "id": "11",
   "title": "Markas Bandit",
   "kind": "location",
-  "narrative": "Para penyamun menghalangi jalan di depan bekas tempat singgah pedagang. Pemimpin mereka menuntut bayaran jika kalian ingin lewat.",
+  "narrative": "Bekas tempat singgah pedagang kini ditempati sekelompok bandit. Beberapa peti dan karung tergeletak di sekitar tempat mereka beristirahat. Seorang tawanan duduk di bawah pengawasan salah satu bandit.\n\n“Mau lewat? Ada bayarannya.”",
   "activities": [
     {
       "id": "fight-bandits",
@@ -52,13 +52,11 @@
         }
       ],
       "narrative": {
-        "opportunity": "Salah seorang petarung tampak enggan bertarung.",
+        "opportunity": "Tawanan itu memperhatikan percakapan kalian dengan gelisah.",
         "action": "“Maju!” bentak pemimpin penyamun. Kalian bersiap menghadapi mereka.",
-        "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
-        },
+        "obstacle": null,
         "outcome": {
-          "win": "Para penyamun akhirnya membuka jalan menuju sungai.",
+          "win": "Para bandit mundur dan meninggalkan jalan menuju sungai.",
           "draw": "Kedua pihak mundur sejenak. Jalan masih dihalangi.",
           "lose": "Rombongan kalian tak sanggup menahan serangan."
         }
@@ -82,13 +80,13 @@
         }
       ],
       "narrative": {
-        "opportunity": "Para penyamun mengizinkan sebagian rombongan lewat dengan bayaran.",
+        "opportunity": "Pemimpin bandit menghitung jumlah anggota rombongan kalian.",
         "action": "“Tiga keping emas untuk setiap orang yang lewat,” kata pemimpin penyamun.",
         "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+          "default": "“Tak ada emas, tak ada jalan.”"
         },
         "outcome": {
-          "default": "Para penyamun membuka jalan bagi mereka yang membayar. Sisanya tertinggal."
+          "default": "Setelah menerima bayaran, para bandit membuka jalan."
         }
       }
     },
@@ -139,9 +137,9 @@
       ],
       "narrative": {
         "opportunity": "Pemimpin penyamun memperhatikan kalian dengan saksama.",
-        "action": "“Kami biasa berurusan dengan orang seperti kalian. Mau berunding?”",
+        "action": "“Selain emas, kami juga membutuhkan kabar tentang daerah sekitar. Barangkali kita bisa membuat kesepakatan.”",
         "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+          "default": "“Kami tidak berurusan dengan sembarang orang.”"
         },
         "outcome": {
           "default": "Kesepakatan tercapai. Seorang penyamun bergabung dan menunjukkan jalan menuju sungai."
@@ -164,9 +162,7 @@
       "narrative": {
         "opportunity": "Jalan kembali menuju desa masih terbuka.",
         "action": "Kalian bisa menghindari pertarungan dengan berbalik arah.",
-        "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
-        },
+        "obstacle": null,
         "outcome": {
           "default": "Kalian kembali ke gerbang desa."
         }

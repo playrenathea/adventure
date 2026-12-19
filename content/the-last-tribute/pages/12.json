@@ -2,7 +2,7 @@
   "id": "12",
   "title": "Persimpangan",
   "kind": "location",
-  "narrative": "Jalan dagang lama bercabang di tengah hutan. Tanda arah sudah lapuk dan beberapa setapak tertutup semak. Kalian harus menemukan jalan menuju sungai.",
+  "narrative": "Jalan bercabang di tengah hutan. Penunjuk arah telah lapuk, sementara beberapa setapak mulai tertutup semak. Sulit memastikan jalan mana yang menuju sungai.",
   "activities": [
     {
       "id": "left-path",
@@ -20,9 +20,7 @@
       "narrative": {
         "opportunity": "Jejak roda masih terlihat di jalan yang lebih lebar.",
         "action": "Ikuti jalan dagang lama.",
-        "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
-        },
+        "obstacle": null,
         "outcome": {
           "default": "Kalian mengikuti jalan yang makin tertutup pepohonan."
         }
@@ -51,9 +49,9 @@
       ],
       "narrative": {
         "opportunity": "Setapak sempit menyelinap di antara pepohonan.",
-        "action": "Rombongan kecil dapat melewati jalur sempit ini.",
+        "action": "Jalan itu begitu sempit sehingga rombongan besar akan sulit menjaga kebersamaan.",
         "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+          "default": "Setapak yang sempit membuat rombongan sulit tetap bersama."
         },
         "outcome": {
           "default": "Di balik pepohonan terlihat sebuah pondok."
@@ -95,9 +93,9 @@
       ],
       "narrative": {
         "opportunity": "Beberapa jalur kecil tidak tercantum pada tanda arah.",
-        "action": "Gunakan pengetahuan tentang hutan untuk mencari jalan. Pilih satu hasil dadu atau tetap di persimpangan.",
+        "action": "Kalian mencocokkan petunjuk yang telah dikumpulkan dengan jejak-jejak di sekitar persimpangan.",
         "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+          "default": "Jejak yang tersisa terlalu samar untuk diikuti tanpa petunjuk."
         },
         "outcome": {
           "default": "Kalian menelusuri petunjuk yang ditemukan."

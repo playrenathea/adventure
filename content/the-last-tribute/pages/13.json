@@ -2,7 +2,7 @@
   "id": "13",
   "title": "Hutan Gelap",
   "kind": "location",
-  "narrative": "Jaring laba-laba membentang di antara pepohonan. Barang bawaan pengelana terdahulu berserakan di bawahnya. Seekor laba-laba raksasa muncul bersama anak-anaknya dan menghalangi jalan kalian.",
+  "narrative": "Cahaya matahari nyaris tak menembus rimbunnya pepohonan. Jaring laba-laba membentang di antara batang-batang pohon. Di bawahnya berserakan barang bawaan para pengelana.\n\nSeekor laba-laba raksasa merayap di atas jaring, diikuti beberapa laba-laba yang lebih kecil.",
   "activities": [
     {
       "id": "fight-spiders",
@@ -39,14 +39,12 @@
         }
       ],
       "narrative": {
-        "opportunity": "Laba-laba raksasa menjaga jalan keluar dari sarangnya.",
+        "opportunity": "Laba-laba mulai bergerak mendekati rombongan kalian.",
         "action": "Kalian bersiap menghadapi laba-laba.",
-        "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
-        },
+        "obstacle": null,
         "outcome": {
-          "win": "Sarang akhirnya terbuka. Di antara barang yang tertinggal, kalian menemukan bekal dan petunjuk.",
-          "draw": "Laba-laba mundur, tetapi jalan keluar masih tertutup.",
+          "win": "Laba-laba berhamburan. Di antara jaring dan barang bawaan yang berserakan, kalian menemukan beberapa senjata dan petunjuk perjalanan.",
+          "draw": "Laba-laba mundur ke balik jaring, tetapi kalian belum menemukan jalan keluar.",
           "lose": "Kalian gagal melewati sarang."
         }
       }
@@ -89,13 +87,13 @@
         }
       ],
       "narrative": {
-        "opportunity": "Jaring mulai menutup jalan. Sebagian rombongan dapat mengalihkan perhatian laba-laba.",
-        "action": "Sebagian anggota harus mengalihkan perhatian laba-laba agar yang lain dapat menemukan jalan keluar.",
+        "opportunity": "Sulit melepaskan seluruh rombongan dari jaring sebelum laba-laba mendekat.",
+        "action": "Sebagian anggota harus mengalihkan perhatian laba-laba agar yang lain dapat meloloskan diri. Mereka tidak akan ikut keluar dari sarang.",
         "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+          "default": "Tak ada seorang pun yang bisa mengalihkan perhatian laba-laba sementara anggota lain meloloskan diri."
         },
         "outcome": {
-          "default": "Dengan mengorbankan sebagian rombongan dan senjata, kalian berhasil menemukan jalan keluar."
+          "default": "Sebagian rombongan berhasil meloloskan diri. Rekan-rekan mereka masih tertahan di antara jaring."
         }
       }
     },
@@ -129,7 +127,7 @@
         "opportunity": "Ramuan tidur dapat membuat laba-laba terlelap cukup lama untuk dilewati.",
         "action": "Kalian menyiapkan ramuan tidur untuk membuat laba-laba terlelap.",
         "obstacle": {
-          "default": "Kalian perlu mempertimbangkan bekal dan keadaan rombongan."
+          "default": "Ramuan yang kalian bawa belum cukup untuk membuat seluruh laba-laba terlelap."
         },
         "outcome": {
           "default": "Laba-laba mulai terlelap. Kalian menyelinap melewati sarang."
