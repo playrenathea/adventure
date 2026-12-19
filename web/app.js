@@ -290,7 +290,7 @@ function fullDeck(s){return '<div class="grid full-deck">'+s.deck.map(id=>card(c
 function partyContent(s){return viewTabs("resource-tab",[["party","Party"],["stats","Statistik"],["deck","Seluruh Kartu"]],resourceView)+(resourceView==="stats"?compositionMarkup(partyGroups(s)):resourceView==="deck"?fullDeck(s):'<section class="party-cards">'+grid(s.party)+'</section>')+deedsPanel(s)}
 function specialResources(){const p=data.special?.potion,w=data.special?.weapon;return p||w?'<section class="special-inventory">'+(p?'<div>'+specialSkill({...p,kind:"potion"})+'<small>'+(p.used?"Sudah digunakan":"Siap digunakan dalam Battle")+'</small></div>':'')+(w?'<div>'+specialSkill({...w,kind:"weapon"})+'<small>'+(w.lost?"Hilang bersama "+esc(cardName(w.target)):"Dipasang pada "+esc(cardName(w.target)))+'</small></div>':'')+'</section>':""}
 function resourcesPage(s){return '<section class="resources-page"><div class="resource-strip">'+resourceOrder.map(k=>'<button class="resource-detail-row '+(!s.inventory[k]?"resource-zero":"")+'" data-action="help" data-value="'+k+'" aria-label="'+esc(resourceLabel(k)+" "+s.inventory[k])+'"><span>'+ico(k)+'<b>'+s.inventory[k]+'</b></span><small>'+esc(resourceLabel(k))+'</small></button>').join("")+'</div>'+specialResources()+partyContent(s)+'</section>'}
-function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.12.0</p>',null);sheet.scrollTop=0}
+function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.12.1</p>',null);sheet.scrollTop=0}
 let adventureScroll=0;
 const alignment=s=>s.deeds.good===s.deeds.bad?"neutral":s.deeds.good?"good":"bad";
 const potionEffects=s=>alignment(s)==="good"?"Protect saja":alignment(s)==="bad"?"Silence saja":"Protect dan Silence";
@@ -298,19 +298,20 @@ const contextualTopics={gold:"M11",information:"M12",potion:"M13",weapon:"M14",t
 function showHelp(k){const id=contextualTopics[k];if(id&&data)openKnowledge(id,"context",null)}
 // Q&A — separate browser-local notes, unaffected by game commits or rewind.
 const knowledgeTopics=knowledgeBank.topics;
-const locationTopics=loc=>Object.keys(knowledgeTopics).filter(id=>knowledgeTopics[id].locations.includes(loc));
+const locationTopics=loc=>knowledgeBank.placements[loc]||[];
+const knowledgeQuestion=(id,loc)=>knowledgeBank.questions[loc]?.[id]||knowledgeTopics[id].q;
 function knowledgeSpeaker(s){
  if(s.location==="01"&&(Object.values(s.identities||{}).includes("Village Chief")||performed("chief","01")||data.activities.find(a=>a.id==="chief")?.variants[0]?.tracker?.used))return s.party.some(id=>s.identities?.[id]==="Village Chief")?"Kepala Desa":"Warga";
  return knowledgeBank.speakers[s.location]||"";
 }
 function savedKnowledge(){
- try{const a=JSON.parse(localStorage.getItem(knowledgeKey)||"{}");return Object.fromEntries(Object.entries(a||{}).filter(([id,loc])=>knowledgeTopics[id]&&(loc==="context"||knowledgeTopics[id].locations.includes(loc))))}catch(e){return {}}
+ try{const a=JSON.parse(localStorage.getItem(knowledgeKey)||"{}");return Object.fromEntries(Object.entries(a||{}).filter(([id,loc])=>Object.hasOwn(knowledgeTopics,id)&&(loc==="context"||Object.hasOwn(knowledgeBank.speakers,loc))))}catch(e){return {}}
 }
 function knowledgeEntry(s){
  if(s.status!=="active"||s.pending||!knowledgeSpeaker(s)||!locationTopics(s.location).length)return "";
  return '<button class="knowledge-entry" data-action="knowledge-list" type="button">'+ico("question")+'Tanya '+esc(knowledgeSpeaker(s))+'</button>'
 }
-Object.assign(icons,{question:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.5M12 17h.01"/>'});
+Object.assign(icons,{question:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1-1.5 2.5M12 17h.01"/>',pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/>'});
 const knowledgeIconTerms={time:["Time"],rush:["RUSH"],gold:["Gold","biaya"],information:["Information"],potion:["Potion","Ramuan Spesial"],weapon:["Weapon","Senjata Spesial"],protect:["Protect"],silence:["Silence"],good:["Good Deed","Good saja"],bad:["Bad Deed","Bad saja"],battle:["Battle"],party:["Party","rombongan"],recruit:["rekrutmen","merekrut"],lock:["Gembok","Syarat","kandidat"],check:["Additional Reward","anggota saat ini"],loss:["kehilangan anggota","sudah keluar"],terminal:["Game Over","fatal"],dice:["Dadu","dadu"],history:["History","Catatan","Memutar Takdir"],bookmark:["bookmark"],travel:["jalan"]};
 function knowledgeAnswer(id,loc){
  const t=knowledgeTopics[id],answer=knowledgeBank.variants[loc]?.[id]||t.a;
@@ -325,8 +326,12 @@ function knowledgeAnswer(id,loc){
  }
  return '<p class="knowledge-answer">'+html+'</p>'+(t.map?'<figure class="knowledge-map"><img src="maps/'+esc(t.map)+'" alt="'+esc(t.map==="village.svg"?"Peta jalur desa":"Peta jalur hutan menuju sungai")+'"><a href="maps/'+esc(t.map)+'" target="_blank" rel="noopener">Perbesar peta ↗</a></figure>':'')
 }
+function knowledgeReferrals(id,loc){
+ const refs=knowledgeBank.referrals[loc]?.[id]||[];
+ return refs.length?'<div class="knowledge-referrals">'+refs.map(([place,label])=>'<p>'+ico("pin")+'<span><b>'+esc(name(place))+'</b> · '+esc(label)+'</span></p>').join("")+'</div>':"";
+}
 function knowledgeRows(ids,action,saved){
- return '<div class="knowledge-list">'+ids.map(id=>'<button type="button" class="knowledge-row" data-action="'+action+'" data-value="'+id+'"><span>'+esc(knowledgeTopics[id].q)+'</span>'+(Object.hasOwn(saved,id)?'<span class="knowledge-saved" aria-label="Tersimpan">'+ico("bookmark")+'</span>':'')+'<span aria-hidden="true">›</span></button>').join("")+'</div>'
+ return '<div class="knowledge-list">'+ids.map(id=>'<button type="button" class="knowledge-row" data-action="'+action+'" data-value="'+id+'"><span>'+esc(knowledgeQuestion(id,action==="knowledge-recall"?saved[id]:state().location))+'</span>'+(Object.hasOwn(saved,id)?'<span class="knowledge-saved" aria-label="Tersimpan">'+ico("bookmark")+'</span>':'')+'<span aria-hidden="true">›</span></button>').join("")+'</div>'
 }
 function openKnowledgeList(){
  const s=state();if(!knowledgeSpeaker(s)||s.status!=="active"||s.pending)return;
@@ -336,7 +341,7 @@ function openKnowledge(id,loc,from){
  if(!knowledgeTopics[id])return;
  modal={type:"knowledge",id,loc,from};
  const saved=Object.hasOwn(savedKnowledge(),id),t=knowledgeTopics[id];
- show(t.q,(from==="npc"?'<button class="knowledge-back" data-action="knowledge-back">‹ Daftar pertanyaan</button>':'')+knowledgeAnswer(id,loc)+(id==="M13"&&loc==="context"?'<p><b>Efek saat ini:</b> '+esc(potionEffects(state()))+'</p>':'')+'<button class="knowledge-bookmark" data-action="knowledge-save" aria-pressed="'+saved+'">'+ico("bookmark")+(saved?"Tersimpan di Ingatan":"Simpan ke Ingatan")+'</button>',null);
+ show(knowledgeQuestion(id,loc),(from==="npc"?'<button class="knowledge-back" data-action="knowledge-back">‹ Daftar pertanyaan</button>':'')+knowledgeAnswer(id,loc)+knowledgeReferrals(id,loc)+(id==="M13"&&loc==="context"?'<p><b>Efek saat ini:</b> '+esc(potionEffects(state()))+'</p>':'')+'<button class="knowledge-bookmark" data-action="knowledge-save" aria-pressed="'+saved+'">'+ico("bookmark")+(saved?"Tersimpan di Ingatan":"Simpan ke Ingatan")+'</button>',null);
  sheet.scrollTop=0;
 }
 function toggleKnowledge(){
@@ -398,7 +403,7 @@ function journey(s){
  const region=regions.find(r=>p>=r.start&&p<=r.end);
  return '<section class="journey" aria-label="Posisi perjalanan, halaman '+p+' dari rencana 30 halaman; '+visited().size+' lokasi dikunjungi'+(s.debug?', Uji Battle':'')+'"><div class="journey-label"><span>Perjalanan</span><b>Page '+p+'/30 · '+esc(region?.label||"")+'</b></div><div class="journey-track" aria-hidden="true">'+regions.map(r=>'<div class="journey-group '+(r.start>15?'future':'')+'" style="flex:'+(r.end-r.start+1)+'"><div class="journey-region">'+Array.from({length:r.end-r.start+1},(_,i)=>'<span class="'+(r.start+i===p?'current':visited().has(String(r.start+i).padStart(2,'0'))?'visited':'unvisited')+'"></span>').join("")+'</div><span class="region-name">'+(r.start===15?'':r.label)+'</span></div>').join("")+'</div></section>';
 }
-function render(){let s=state();$("adventure-floating").hidden=true;$("primary-nav").hidden=false;$("history-tab").setAttribute("aria-current",tab==="journal"?"page":"false");$("story-tab").setAttribute("aria-current",tab==="adventure"?"page":"false");$("resources-tab").setAttribute("aria-current",tab==="resources"?"page":"false");main.classList.toggle("detail-view",tab==="journal");$("header").classList.remove("hidden");main.classList.remove("hidden");const titleTag=tab==="adventure"?"h1":"span";$("header").innerHTML='<div class="headrow"><'+titleTag+' class="location-title">'+esc(data.location)+(revisited(s)?'<span class="page-memory" title="Pernah dikunjungi" aria-label="Pernah dikunjungi">'+ico('bookmark')+'</span>':'')+'</'+titleTag+'><div class="head-controls"><button class="head-time" data-action="help" data-value="time" aria-label="Time '+s.elapsed+' dari 15, lihat penjelasan">'+'Time '+s.elapsed+'/15</button><button id="session-menu" class="menu-access" data-action="session-menu" aria-label="Menu permainan">☰</button></div></div>';
+function render(){let s=state();$("adventure-floating").hidden=true;$("primary-nav").hidden=false;$("history-tab").setAttribute("aria-current",tab==="journal"?"page":"false");$("story-tab").setAttribute("aria-current",tab==="adventure"?"page":"false");$("resources-tab").setAttribute("aria-current",tab==="resources"?"page":"false");main.classList.toggle("detail-view",tab==="journal");$("header").classList.remove("hidden");main.classList.remove("hidden");const titleTag=tab==="adventure"?"h1":"span";$("header").innerHTML='<div class="headrow"><'+titleTag+' class="location-title">'+esc(data.location)+(revisited(s)?'<span class="page-memory" title="Pernah dikunjungi" aria-label="Pernah dikunjungi">'+ico('bookmark')+'</span>':'')+'</'+titleTag+'><div class="head-controls"><button class="head-time" data-action="help" data-value="time" aria-label="Time '+s.elapsed+' dari 15, lihat penjelasan">' +ico('time')+'Time '+s.elapsed+'/15</button><button id="session-menu" class="menu-access" data-action="session-menu" aria-label="Menu permainan">☰</button></div></div>';
 if(tab==="journal"){drawJournal();return}
 if(tab==="resources"){main.innerHTML=resourcesPage(s);return}
 if(s.status==="game_over"){main.innerHTML=gameOverMarkup(s);return}

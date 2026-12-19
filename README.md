@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.12.0 — Local Q&A and Memory, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.12.1 — Contextual Q&A, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -97,3 +97,8 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 - Modular bank of 30 topics and 71 placements in 12 locations (`web/knowledge.js`), including the approved village and forest SVG maps. Contextual resource and Time explanations reuse the bank.
 - Asking, reading and bookmarking are UI-only: no Time, activity, inventory, random draw or resolver changes. Catatan > Ingatan stores one bookmark per topic in browser localStorage; it survives reload and Memutar Takdir, but is cleared by an explicit new adventure.
 - Fatal theft warning is visible from the first attempt. No change to the underlying theft, battle or route mechanics.
+
+## v0.12.1 — Contextual Q&A
+
+- Location-ordered Q&A with local question/answer variants and selective non-interactive location references. Preserve all 30 topic IDs and pre-update bookmarks, including moved topics.
+- Restore the existing Time SVG in the sticky header. No changes to routes, resource costs, save mechanics or battle engine.

@@ -2,7 +2,7 @@
   "schema_version": 1,
   "format": "slice-compatible",
   "id": "the-last-tribute",
-  "version": "0.12.0",
+  "version": "0.12.1",
   "locale": "id-ID",
   "start_page": "01",
   "pages": [
