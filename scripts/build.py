@@ -8,8 +8,9 @@ dist = ROOT / "dist"
 (dist / "runtime").mkdir(parents=True, exist_ok=True)
 for name in ("pyodide.js", "pyodide.asm.js", "pyodide.asm.wasm", "python_stdlib.zip", "pyodide-lock.json"):
     shutil.copyfile(runtime / name, dist / "runtime" / name)
-for name in ("app.js", "worker.js"):
+for name in ("app.js", "worker.js", "knowledge.js"):
     shutil.copyfile(ROOT / "web" / name, dist / name)
+shutil.copytree(ROOT / "web/maps", dist / "maps", dirs_exist_ok=True)
 html = (ROOT / "web/index.html").read_text(encoding="utf-8")
 encoded = json.dumps(narrative_pack(), ensure_ascii=False).replace("<", "\\u003c")
 (dist / "index.html").write_text(html.replace("__NARRATIVE_JSON__", encoded), encoding="utf-8")

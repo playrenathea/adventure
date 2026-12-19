@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]}:{});
 try {
  for (const width of [320,390]) {
   const page = await browser.newPage({viewport:{width,height:844}});
@@ -47,11 +47,16 @@ try {
   assert.deepEqual(await page.evaluate(()=>state().party),party);
   assert.equal(await page.evaluate(()=>state().elapsed),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem(setupKey)),null);
+  await page.locator(".knowledge-entry").click();
+  await page.locator('[data-action="knowledge-question"][data-value="M02"]').click();
+  await page.locator('[data-action="knowledge-save"]').click();
+  await page.locator('#sheet [data-action="close"]').click();
   await page.locator("#session-menu").click();
   await page.locator('#sheet [data-action="restart"]').click();
   assert.match(await page.locator("#sheet-title").innerText(),/Mulai Petualangan Baru/);
   await page.locator('#sheet [data-action="restart-confirm"]').click();
   await page.locator("#random").waitFor();assert.equal(await page.evaluate(()=>localStorage.getItem(key)),null);
+  assert.equal(await page.evaluate(()=>Object.keys(savedKnowledge()).length),0);
   const deck=["P1 - Priestess","P1 - Sentinel","P1 - Adventurer","P1 - Witch","P1 - Fighter","P1 - Ranger","P1 - Fallen Guardian","P1 - Iron Guardian","P1 - Hermit"];
   await page.evaluate(async deck=>{setData(await rpc("new",{deck,seed:12}));tab="adventure";render()},deck);
   assert.equal(await page.locator(".journey-track .current").count(),0);
@@ -64,7 +69,40 @@ try {
   assert.equal(await page.locator(".location-intro p").count(),2);
   assert.match(await page.locator(".location-intro").innerText(),/melewati hutan, menyeberangi sungai, dan mendaki pegunungan/);
   assert.match(await page.locator(".location-intro").innerText(),/Lihat jam di pojok kanan atas sana\? Lima belas jam lagi naga datang/);
-  assert.equal(await page.locator("#header").evaluate(e=>getComputedStyle(e).position),"sticky");
+  // Knowledge is optional UI, never a gameplay activity.
+  const preQuestion=await page.evaluate(()=>JSON.stringify(state()));
+  const preSave=await page.evaluate(()=>localStorage.getItem(key));
+  assert.equal(await page.locator(".knowledge-entry").innerText(),"Tanya Kepala Desa");
+  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeTopics).reduce((a,t)=>a+t.locations.length,0),Object.keys(knowledgeBank.speakers).length]),[30,71,12]);
+  await page.locator(".knowledge-entry").click();
+  assert.equal(await page.locator(".knowledge-row").count(),7);
+  await page.locator('[data-action="knowledge-question"][data-value="M02"]').click();
+  assert.match(await page.locator(".knowledge-answer").innerText(),/RUSH tidak menggunakan Time/);
+  assert.equal(await page.locator(".knowledge-answer .ico-rush").count(),1);
+  await page.locator('[data-action="knowledge-save"]').click();
+  assert.equal(await page.locator('[data-action="knowledge-save"]').getAttribute("aria-pressed"),"true");
+  await page.locator('[data-action="knowledge-back"]').click();
+  for(const id of ["M05","M06"]){
+   await page.locator('[data-action="knowledge-question"][data-value="'+id+'"]').click();
+   await page.waitForFunction(()=>document.querySelector(".knowledge-map img")?.naturalWidth>0);
+   assert(await page.locator(".knowledge-map img").evaluate(el=>el.getBoundingClientRect().right<=innerWidth));
+   if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/map-"+id+"-"+width+".png"});
+   await page.locator('[data-action="knowledge-back"]').click();
+  }
+  await page.locator('#sheet [data-action="close"]').click();
+  assert.equal(await page.evaluate(()=>JSON.stringify(state())),preQuestion);
+  assert.equal(await page.evaluate(()=>localStorage.getItem(key)),preSave);
+  await page.locator("#history-tab").click();
+  await page.locator('[data-action="journal-view"][data-value="knowledge"]').click();
+  assert.equal(await page.locator('[data-action="knowledge-recall"]').count(),1);
+  await page.locator('[data-action="knowledge-recall"][data-value="M02"]').click();
+  assert.match(await page.locator(".knowledge-answer").innerText(),/RUSH/);
+  await page.locator('#sheet [data-action="close"]').click();
+  await page.locator('[data-action="journal-view"][data-value="journey"]').click();
+  await page.locator("#story-tab").click();
+  await page.reload();await page.locator(".knowledge-entry").waitFor({timeout:60000});
+  assert.equal(await page.evaluate(()=>savedKnowledge().M02),"01");
+    assert.equal(await page.locator("#header").evaluate(e=>getComputedStyle(e).position),"sticky");
   await page.setViewportSize({width,height:420});
   await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));
   assert(await page.evaluate(()=>window.scrollY>0&&Math.abs(document.querySelector("#header").getBoundingClientRect().top)<1));
@@ -243,12 +281,17 @@ try {
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
   // Rewind is a deliberate location-only action; choose a completed checkpoint.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;let x=await rpc("commit",{state:s,aid:"move",index:0,inputs:{destination:"02"},revision:s.revision});x=await rpc("commit",{state:x.state,aid:"study",index:0,inputs:{},revision:x.state.revision});setData(x);tab="adventure";render()},deck);
-  assert.equal(await page.locator('.available-activities .activity-row[data-action="rewind-open"]').count(),1);assert.equal(await page.locator('[data-action="rewind-open"] [data-icon="good"],[data-action="rewind-open"] [data-icon="bad"]').count(),2);await page.locator('[data-action="rewind-open"]').click();
+  await page.locator(".knowledge-entry").click();
+  await page.locator('[data-action="knowledge-question"][data-value="M27"]').click();
+  await page.locator('[data-action="knowledge-save"]').click();
+  await page.locator('#sheet [data-action="close"]').click();
+    assert.equal(await page.locator('.available-activities .activity-row[data-action="rewind-open"]').count(),1);assert.equal(await page.locator('[data-action="rewind-open"] [data-icon="good"],[data-action="rewind-open"] [data-icon="bad"]').count(),2);await page.locator('[data-action="rewind-open"]').click();
   assert.match(await page.locator("#sheet").innerText(),/tidak bisa kembali/i);
   await page.locator('[data-action="rewind-select"]').first().click();
   await page.locator('[data-action="rewind-confirm"]').click();
   await page.waitForFunction(()=>state().memory.rewind_used&&!busy);
   assert.equal(await page.evaluate(()=>state().inventory.information),0);
+  assert.equal(await page.evaluate(()=>savedKnowledge().M27),"02");
   assert.deepEqual(await page.evaluate(()=>state().deeds),{good:true,bad:true});
   await confirm();
   assert.equal(await page.locator('.unavailable-activities [data-action="rewind-locked"]').count(),1);
@@ -315,6 +358,7 @@ try {
   await page.reload();await page.locator('h1.location-title').waitFor({timeout:60000});
   await page.locator("#resources-tab").click();assert.match(await page.locator(".special-inventory").innerText(),/Ramuan Spesial.*Senjata Spesial/s);
   await page.locator("#story-tab").click();
+  assert.match(await page.locator('[data-action="activity"][data-value="steal"]').innerText(),/Tertangkap berarti Game Over/);
   await page.evaluate(async()=>{let s=state();s.location="13";setData(await rpc("screen",{state:s}));render()});
   await act("fight-spiders");await page.locator('[data-action="deploy"]').first().click();
   assert.match(await page.locator(".battle-resources").innerText(),/1 Ramuan Spesial/);

@@ -215,5 +215,27 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .epilogue button.primary{background:#99372d;color:#fff;border-color:#99372d}
 .rewind-special{border-top:1px solid var(--line);padding:8px 0;overflow-wrap:anywhere}
 .rewind-special small{display:block;color:var(--muted);font-size:13px}
-</style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Cerita" hidden><span aria-hidden="true">←</span> Cerita</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Cerita</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="app.js" defer></script></body></html>
+/* Q&A uses the same typography and palette; a quiet text control, not an activity card. */
+.knowledge-entry{display:flex;align-items:center;gap:7px;min-height:44px;border:0;background:transparent;padding:5px 0;margin:0 0 5px;color:var(--story);font-size:14px;font-weight:600;text-align:left}
+.knowledge-entry .ico{width:19px;height:19px}
+.knowledge-list{display:grid;gap:0;margin:6px 0}
+.knowledge-row{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;padding:13px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-weight:550;font-size:14px;width:100%}
+.knowledge-row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.knowledge-row>span:last-child{color:var(--muted);font-size:18px}
+.knowledge-saved{color:var(--green)}
+.knowledge-back{border:0;background:transparent;font-size:13px;padding:0;min-height:44px;color:var(--muted);margin:0}
+.knowledge-answer{font-size:15px;line-height:1.65;color:var(--ink);margin:12px 0 17px}
+.knowledge-term{font-weight:650;display:inline}
+.knowledge-term .ico{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
+.term-protect{color:#245a89}.term-silence,.term-terminal,.term-loss{color:#99372d}.term-good{color:#30663d}.term-bad{color:#99372d}
+.knowledge-map{margin:12px 0 16px;text-align:center}
+.knowledge-map img{display:block;width:100%;max-width:420px;height:auto;margin:auto;background:#f9f4e9}
+.knowledge-map a{display:inline-block;color:var(--green);font-size:13px;padding:8px 0}
+.knowledge-bookmark{display:flex;align-items:center;gap:7px;width:100%;justify-content:center;font-size:14px;margin:12px 0 4px}
+.knowledge-bookmark[aria-pressed=true]{background:#e4ecdf;border-color:#769272;color:var(--green)}
+.knowledge-bookmark[aria-pressed=true] .ico{fill:#b7cdb2}
+.knowledge-journal .knowledge-list{margin-top:12px}
+.activity-risk{font-size:12px;font-weight:600;color:#99372d;display:flex;align-items:center;gap:5px;margin:5px 0 0}
+.activity-risk .ico{width:15px;height:15px}
+</style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Cerita" hidden><span aria-hidden="true">←</span> Cerita</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Cerita</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="knowledge.js" defer></script><script src="app.js" defer></script></body></html>
 
