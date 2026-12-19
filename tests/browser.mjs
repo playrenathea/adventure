@@ -97,20 +97,19 @@ try {
   // Knowledge is optional UI, never a gameplay activity.
   const preQuestion=await page.evaluate(()=>JSON.stringify(state()));
   const preSave=await page.evaluate(()=>localStorage.getItem(key));
-  assert.equal(await page.locator(".knowledge-entry").innerText(),"Tanya Kepala Desa");
-  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[30,64,12]);
+  assert.match(await page.locator(".story.location-intro .knowledge-entry").innerText(),/^Tanya Kepala Desa\s*\(gratis\)$/);
+  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[31,65,12]);
   await page.locator(".knowledge-entry").click();
   assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),["M01","M02","M03","M07","M05","M04","M28"]);
   assert(await page.evaluate(()=>new Set(Object.values(knowledgeBank.placements).flat()).size===Object.keys(knowledgeTopics).length));
   assert.deepEqual(await page.locator(".knowledge-group h3").allInnerTexts(),["Tujuan","Persiapan","Panduan"]);
-  assert.equal(await page.locator(".knowledge-row .knowledge-term .ico").count(),1);
-  assert.equal(await page.locator(".knowledge-row .ico-time").count(),1);
+  assert.equal(await page.locator(".knowledge-row .knowledge-term .ico").count(),0);
   assert(await page.locator(".knowledge-row").evaluateAll(rows=>rows.every(r=>getComputedStyle(r).borderBottomWidth==="0px")));
   assert.equal(await page.locator(".knowledge-group").nth(1).evaluate(e=>getComputedStyle(e).borderTopWidth),"1px");
   await page.locator('[data-action="knowledge-question"][data-value="M03"]').click();
   assert.equal(await page.locator("#sheet-title").innerText(),"Apa yang perlu kami siapkan?");
   assert.equal(await page.locator(".knowledge-referrals .ico-pin").count(),3);
-  assert.deepEqual(await page.locator(".knowledge-answer > p").allInnerTexts(),["Cari anggota seperjalanan dan kumpulkan bekal selagi masih di desa.","Sisakan waktu untuk hutan, sungai, dan pegunungan."]);
+  assert.deepEqual(await page.locator(".knowledge-answer > p").allInnerTexts(),["Carilah teman seperjalanan dengan kemampuan yang beragam. Tidak semua rintangan dapat kalian atasi dengan bertarung.","Manfaatkan apa yang tersedia di desa ini, tetapi jangan terlalu lama mempersiapkan diri."]);
   assert.deepEqual(await page.locator(".knowledge-ref-label").allInnerTexts(),["Mencari anggota tambahan.","Memahami cara bertarung.","Memahami jalur dan bahaya hutan."]);
   assert.match(await page.locator(".knowledge-referrals").innerText(),/Kedai.*Arena Latihan.*Pondok Pemburu/s);
   assert.equal(await page.locator(".knowledge-referrals button,.knowledge-referrals a,.knowledge-referrals [data-action]").count(),0);
@@ -132,6 +131,30 @@ try {
   await page.locator('#sheet [data-action="close"]').click();
   assert.equal(await page.evaluate(()=>JSON.stringify(state())),preQuestion);
   assert.equal(await page.evaluate(()=>localStorage.getItem(key)),preSave);
+  // Approved local conversations and free entry; no resolver mutation.
+  for(const [loc,order,headings] of [
+   ["03",["M09","M07","M31","M03","M11","M12","M21"],["Pengelana dan petualang","Bekal perjalanan"]],
+   ["08",["M10","M19","M06","M29","M05","M12","M20"],["Rombongan dan perjalanan","Jalur dan pengetahuan"]],
+   ["09",["M08","M16","M17","M15","M14","M13","M23","M26"],["Mengenali kemampuan","Pertarungan","Latihan dan pengalaman"]],
+   ["11",["M19","M11"],[]]]){
+   await page.evaluate(async loc=>{let s=structuredClone(state());s.location=loc;setData(await rpc("screen",{state:s}))},loc);
+   await page.locator(".location-intro .knowledge-entry").click();
+   assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),order);
+   assert.deepEqual(await page.locator(".knowledge-group h3").allInnerTexts(),headings);
+   await page.locator('#sheet [data-action="close"]').click();
+  }
+  for(const loc of ["12","13","15"]){
+   await page.evaluate(async loc=>{let s=structuredClone(state());s.location=loc;setData(await rpc("screen",{state:s}))},loc);
+   assert.equal(await page.locator(".knowledge-entry").count(),0);
+  }
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="06";setData(await rpc("screen",{state:s}))});
+  await page.locator(".location-intro .knowledge-entry").click();
+  await page.locator('[data-action="knowledge-question"][data-value="M14"]').click();
+  assert.deepEqual(await page.locator(".knowledge-weapon-examples strong").allInnerTexts(),["+3 Power","+6 Power","+9 Power"]);
+  assert.deepEqual(await page.locator(".weapon-icons").evaluateAll(rows=>rows.map(r=>r.querySelectorAll(".ico-weapon").length)),[1,2,3]);
+  assert(await page.locator(".knowledge-weapon-examples").evaluate(e=>e.getBoundingClientRect().right<=innerWidth));
+  if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/weapon-"+width+".png"});
+  await page.locator('#sheet [data-action="close"]').click();
   // Validate relocated maps and approved Tabib sample without advancing the run.
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="08";setData(await rpc("screen",{state:s}))});
   await page.locator(".knowledge-entry").click();
@@ -153,23 +176,29 @@ try {
   await page.locator("#history-tab").click();
   await page.locator('[data-action="journal-view"][data-value="knowledge"]').click();
   assert.equal(await page.locator('[data-action="knowledge-recall"]').count(),1);
-  await page.locator('[data-action="knowledge-recall"][data-value="M02"]').click();
+  await page.locator('[data-action="knowledge-recall"][data-value="M02@01"]').click();
   assert.match(await page.locator(".knowledge-answer").innerText(),/RUSH/);
   await page.locator('#sheet [data-action="close"]').click();
   await page.locator('[data-action="journal-view"][data-value="journey"]').click();
   await page.locator("#story-tab").click();
   await page.reload();await page.locator(".knowledge-entry").waitFor({timeout:60000});
-  assert.equal(await page.evaluate(()=>savedKnowledge().M02),"01");
+  assert.equal(await page.evaluate(()=>savedKnowledge()["M02@01"]),"01");
   // A v0.12.0 bookmark remains available even where the topic is no longer offered.
   await page.evaluate(()=>localStorage.setItem(knowledgeKey,JSON.stringify({...savedKnowledge(),M08:"07",M28:"02"})));
   await page.locator("#history-tab").click();
   await page.locator('[data-action="journal-view"][data-value="knowledge"]').click();
   assert.equal(await page.locator('[data-action="knowledge-recall"]').count(),3);
-  await page.locator('[data-action="knowledge-recall"][data-value="M08"]').click();
+  await page.locator('[data-action="knowledge-recall"][data-value="M08@07"]').click();
   assert.match(await page.locator(".knowledge-answer").innerText(),/Raw Power/);
   await page.locator('#sheet [data-action="close"]').click();
   await page.locator('[data-action="journal-view"][data-value="journey"]').click();
   await page.locator("#story-tab").click();
+  await page.evaluate(()=>localStorage.setItem(knowledgeKey,JSON.stringify({M02:"01"})));
+  // Independent bookmarks for distinct local voices; old keys remain readable.
+  await page.evaluate(()=>{openKnowledge("M11","07","npc");toggleKnowledge();openKnowledge("M11","11","npc");toggleKnowledge()});
+  assert.deepEqual(await page.evaluate(()=>[savedKnowledge()["M11@07"],savedKnowledge()["M11@11"]]),["07","11"]);
+  await page.evaluate(()=>{toggleKnowledge();close()});
+  assert.deepEqual(await page.evaluate(()=>[savedKnowledge()["M11@07"],savedKnowledge()["M11@11"]??null]),["07",null]);
   await page.evaluate(()=>localStorage.setItem(knowledgeKey,JSON.stringify({M02:"01"})));
   assert.deepEqual(await page.evaluate(()=>locationTopics("07")),["M11","M09"]);
   assert(!await page.evaluate(()=>locationTopics("02").includes("M28")||locationTopics("10").includes("M23")));
@@ -366,7 +395,7 @@ try {
   await page.locator('[data-action="rewind-confirm"]').click();
   await page.waitForFunction(()=>state().memory.rewind_used&&!busy);
   assert.equal(await page.evaluate(()=>state().inventory.information),0);
-  assert.equal(await page.evaluate(()=>savedKnowledge().M27),"02");
+  assert.equal(await page.evaluate(()=>savedKnowledge()["M27@02"]),"02");
   assert.deepEqual(await page.evaluate(()=>state().deeds),{good:true,bad:true});
   await confirm();
   assert.equal(await page.locator('.unavailable-activities [data-action="rewind-locked"]').count(),1);

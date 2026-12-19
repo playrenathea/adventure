@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.13.0 — Volunteer Selection and Global Recruitment, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.13.1 — Immersion-first Tanya & Help, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -112,6 +112,11 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 
 - Approved narrative pass across the ten village locations; nine edited, Ladang retained unchanged. Distinct local work, independent NPC motivations and less repeated tutorial dialogue.
 - Preserve initial Hall deadline, revisit states, Q&A, rewind consequences and theft mechanics. Use the complete approved caught narrative without a duplicate ending sentence. No gameplay or save changes.
+
+## v0.13.1 — Immersion-first Tanya & Help
+- Optional Tanya sits inside the location description, labelled (gratis); NPC-local topic groups and selective mechanical help preserve existing rules and references.
+- Weapon help at the blacksmith uses sword icons and +3/+6/+9 Power examples, without a chart.
+- Ingatan bookmarks distinguish local answers by source; legacy bookmarks remain readable. No resolver, balancing or route changes.
 
 ## v0.13.0 — Volunteer Selection and Global Recruitment
 

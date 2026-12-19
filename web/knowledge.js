@@ -34,6 +34,10 @@ const knowledgeBank = {
         },
         {
           "type": "p",
+          "text": "Perpindahan biasa setelah beraktivitas di lokasi tersebut tidak menambah Time. Jika belum beraktivitas, beberapa jalur menawarkan RUSH dengan biaya 1 [[information|Information]]. Ada juga jalur dengan biaya Time tetap."
+        },
+        {
+          "type": "p",
           "text": "Jika Time mencapai 15, aktivitas yang dipilih tidak terlaksana dan petualangan berakhir."
         }
       ]
@@ -551,6 +555,19 @@ const knowledgeBank = {
           "text": "Beberapa kesempatan juga punya batas waktu atau jumlah penggunaan."
         }
       ]
+    },
+    "M31": {
+      "q": "Apa yang kalian dengar tentang hutan?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Banyak pengelana melewati hutan untuk menuju pegunungan. Belakangan, beberapa dari mereka pulang tanpa barang bawaan. Ada juga yang tidak kembali sama sekali."
+        },
+        {
+          "type": "p",
+          "text": "Kalau ingin mengetahui jalan-jalan di sana, lebih baik tanyakan kepada para pemburu. Mereka lebih sering masuk hutan daripada kami."
+        }
+      ]
     }
   },
   "speakers": {
@@ -578,19 +595,33 @@ const knowledgeBank = {
           "type": "p",
           "text": "Jika masih ada yang kurang, putuskan apakah manfaatnya sepadan dengan waktu persiapan tambahan."
         }
+      ],
+      "M01": [
+        {
+          "type": "p",
+          "text": "Tinggalkan desa melalui gerbang, lewati hutan, seberangi sungai, lalu lintasi pegunungan untuk mencapai sarang Naga."
+        },
+        {
+          "type": "p",
+          "text": "Kalian harus menghentikan Naga sebelum ia kembali ke desa."
+        },
+        {
+          "type": "p",
+          "text": "Sebelum [[time|Time]] mencapai 15."
+        }
       ]
     },
     "11": {
       "M11": [
         {
           "type": "p",
-          "text": "**Tiga [[gold|Gold]] untuk setiap orang.** Mereka yang tidak kalian bayarkan akan ditinggalkan."
+          "text": "Tiga [[gold|Gold]] untuk setiap orang. Mereka yang tidak kalian bayarkan akan ditinggalkan."
         }
       ],
       "M19": [
         {
           "type": "p",
-          "text": "Kalian bisa membayar untuk lewat, atau kembali ke desa. Kalau mau melawan, itu pilihan kalian."
+          "text": "Bayar, lalu kalian boleh lewat. Kalau tidak mau membayar, silakan kembali ke desa. Kalau ingin melawan, coba saja."
         }
       ]
     },
@@ -598,7 +629,11 @@ const knowledgeBank = {
       "M19": [
         {
           "type": "p",
-          "text": "Aku bersedia berunding dengan rombongan yang memenuhi syaratku."
+          "text": "Aku tidak mencari pertarungan. Ada pengetahuan dan bahan-bahan yang sulit kudapatkan sendiri di tengah hutan ini."
+        },
+        {
+          "type": "p",
+          "text": "Mungkin kalian membawa sesuatu yang berguna bagiku. Itu pun kalau aku bisa mempercayai kalian."
         }
       ]
     },
@@ -606,11 +641,35 @@ const knowledgeBank = {
       "M03": [
         {
           "type": "p",
-          "text": "Cari anggota seperjalanan dan kumpulkan bekal selagi masih di desa."
+          "text": "Carilah teman seperjalanan dengan kemampuan yang beragam. Tidak semua rintangan dapat kalian atasi dengan bertarung."
         },
         {
           "type": "p",
-          "text": "Sisakan waktu untuk hutan, sungai, dan pegunungan."
+          "text": "Manfaatkan apa yang tersedia di desa ini, tetapi jangan terlalu lama mempersiapkan diri."
+        }
+      ],
+      "M01": [
+        {
+          "type": "p",
+          "text": "Tinggalkan desa melalui gerbang, lewati hutan, seberangi sungai, lalu lintasi pegunungan untuk mencapai sarang Naga."
+        },
+        {
+          "type": "p",
+          "text": "Kalian harus menghentikan Naga sebelum ia kembali ke desa."
+        },
+        {
+          "type": "p",
+          "text": "Sebelum [[time|Time]] mencapai 15."
+        }
+      ],
+      "M28": [
+        {
+          "type": "p",
+          "text": "Bertanya atau membaca Ingatan tidak menggunakan Time, tidak dihitung sebagai aktivitas, dan tidak memberi resource."
+        },
+        {
+          "type": "p",
+          "text": "Tekan [[bookmark|bookmark]] untuk menyimpan jawaban ke Catatan → Ingatan."
         }
       ]
     },
@@ -624,6 +683,53 @@ const knowledgeBank = {
           "type": "p",
           "text": "Weapon membantu dalam Battle dan Potion memberi pilihan tambahan."
         }
+      ],
+      "M09": [
+        {
+          "type": "p",
+          "text": "Kalian tidak harus mencari semuanya di kedai ini. Banyak orang di desa memiliki keahlian yang berbeda."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Lokasi",
+            "Kandidat"
+          ],
+          "rows": [
+            [
+              "Kedai",
+              "Petualang"
+            ],
+            [
+              "Kuil / Toko Ramuan",
+              "Magic, Support"
+            ],
+            [
+              "Ladang",
+              "Melee, Raw Power 3 ke atas"
+            ],
+            [
+              "Pondok Pemburu",
+              "Agility, Ranged"
+            ],
+            [
+              "Arena Latihan",
+              "Petarung"
+            ],
+            [
+              "Gerbang Desa",
+              "Tank, Protect"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Balai Desa dan Pasar juga memiliki kesempatan perekrutan dengan syarat tertentu."
+        },
+        {
+          "type": "p",
+          "text": "Kandidat tetap harus tersedia."
+        }
       ]
     },
     "04": {
@@ -635,6 +741,16 @@ const knowledgeBank = {
         {
           "type": "p",
           "text": "Weapon tidak habis saat Battle, tetapi dapat hilang dalam perjalanan."
+        }
+      ],
+      "M11": [
+        {
+          "type": "p",
+          "text": "Kalian akan membutuhkan [[gold|Gold]] untuk membeli bekal, merekrut anggota, dan membayar perjalanan. Sisakan sebagian untuk perjalanan nanti."
+        },
+        {
+          "type": "p",
+          "text": "Kalian dapat memperoleh Gold di Ladang, Kedai, atau Pasar."
         }
       ]
     },
@@ -678,6 +794,27 @@ const knowledgeBank = {
             ]
           ]
         }
+      ],
+      "M13": [
+        {
+          "type": "p",
+          "text": "Ramuan tidak hanya berguna saat bertarung. Ada kalanya kalian membutuhkannya untuk menghindari bahaya."
+        },
+        {
+          "type": "p",
+          "text": "Dalam Battle, satu [[potion|Potion]] memberikan satu efek kepada satu kartu yang dapat menerimanya, baik kartu sendiri maupun lawan."
+        },
+        {
+          "type": "terms",
+          "items": [
+            "[[protect|Protect]] — Melindungi kartu dari Silence.",
+            "[[silence|Silence]] — Umumnya menonaktifkan Powerup."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Efek yang tersedia bergantung pada Deeds kalian."
+        }
       ]
     },
     "06": {
@@ -685,6 +822,24 @@ const knowledgeBank = {
         {
           "type": "p",
           "text": "Weapon menambah kekuatan, namun kombinasi Skill dan pilihan anggota juga menentukan hasil Battle."
+        }
+      ],
+      "M14": [
+        {
+          "type": "p",
+          "text": "Setiap [[weapon|Weapon]] memberi tambahan 3 Power pada rombongan kalian saat Battle."
+        },
+        {
+          "type": "weapon-examples",
+          "counts": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Weapon tidak habis saat Battle, tetapi dapat hilang dalam perjalanan."
         }
       ]
     },
@@ -716,6 +871,38 @@ const knowledgeBank = {
           "type": "p",
           "text": "Pertimbangkan jalan lain atau bekal jika tersedia."
         }
+      ],
+      "M10": [
+        {
+          "type": "p",
+          "text": "Semakin beragam kemampuan anggota rombongan, semakin banyak rintangan yang bisa kalian atasi."
+        },
+        {
+          "type": "p",
+          "text": "Rombongan kecil lebih leluasa bergerak. Rombongan besar memiliki lebih banyak pilihan, tetapi tidak semua jalan cocok dilalui banyak orang. Bekal dan biaya perjalanan pun perlu dipertimbangkan."
+        }
+      ],
+      "M12": [
+        {
+          "type": "p",
+          "text": "Peta saja tidak selalu cukup. Jalan dapat berubah, dan petunjuk yang kalian peroleh selama perjalanan mungkin membantu menemukan jalan lain."
+        },
+        {
+          "type": "p",
+          "text": "[[information|Information]] dapat berguna untuk:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "Menemukan atau membuka jalur tertentu.",
+            "Mempercepat perjalanan dengan [[rush|RUSH]].",
+            "Berbagi pengetahuan dalam perundingan dan transaksi."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Kuil, Kedai, dan Pondok Pemburu adalah sumber Information."
+        }
       ]
     },
     "09": {
@@ -726,7 +913,7 @@ const knowledgeBank = {
         },
         {
           "type": "p",
-          "text": "Jika ditawarkan, Menolak Tumbang memungkinkan kalian mencoba Battle yang sama sekali lagi dengan biaya 1 Time."
+          "text": "Dalam pertarungan yang berbahaya, jika ditawarkan, Menolak Tumbang memungkinkan kalian mencoba Battle yang sama sekali lagi dengan biaya 1 Time."
         },
         {
           "type": "list",
@@ -734,6 +921,85 @@ const knowledgeBank = {
             "Potion dan Ramuan Spesial yang telah digunakan tidak kembali.",
             "Setelah menerima, kalian harus menyelesaikan Battle ulang.",
             "Kalah lagi berarti [[terminal|Game Over]]."
+          ]
+        }
+      ],
+      "M08": [
+        {
+          "type": "p",
+          "text": "Jangan hanya menilai seseorang dari kekuatannya. Kenali juga keahlian dan kemampuannya."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Keyword",
+            "Makna"
+          ],
+          "rows": [
+            [
+              "Class",
+              "Jenis karakter."
+            ],
+            [
+              "Role",
+              "Keahlian karakter."
+            ],
+            [
+              "Raw Power",
+              "Kekuatan dasar."
+            ],
+            [
+              "Skill",
+              "Kemampuan yang mengikuti teks kartu."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Role dan Skill dapat membuka berbagai kesempatan di luar Battle. Raw Power dan Skill juga berpengaruh saat bertarung."
+        }
+      ]
+    },
+    "02": {
+      "M18": [
+        {
+          "type": "p",
+          "text": "Perbuatan kalian akan membuka beberapa kesempatan, tetapi mungkin juga menutup kesempatan lainnya."
+        },
+        {
+          "type": "terms",
+          "items": [
+            "[[good|Good Deed]] — perbuatan baik.",
+            "[[bad|Bad Deed]] — perbuatan buruk."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Baik dan buruk tidak selalu berarti benar dan salah."
+        },
+        {
+          "type": "heading",
+          "text": "Pengaruh terhadap Potion"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Deeds",
+            "Efek tersedia"
+          ],
+          "rows": [
+            [
+              "Good saja",
+              "[[protect|Protect]]"
+            ],
+            [
+              "Bad saja",
+              "[[silence|Silence]]"
+            ],
+            [
+              "Keduanya atau tidak keduanya",
+              "Protect & Silence"
+            ]
           ]
         }
       ]
@@ -768,8 +1034,8 @@ const knowledgeBank = {
       {
         "title": "",
         "ids": [
-          "M11",
-          "M19"
+          "M19",
+          "M11"
         ]
       }
     ],
@@ -826,22 +1092,23 @@ const knowledgeBank = {
     ],
     "03": [
       {
-        "title": "Rombongan dan persiapan",
+        "title": "Pengelana dan petualang",
         "ids": [
           "M09",
           "M07",
-          "M03"
+          "M31"
         ]
       },
       {
-        "title": "Perbekalan",
+        "title": "Bekal perjalanan",
         "ids": [
+          "M03",
           "M11",
           "M12"
         ]
       },
       {
-        "title": "Dadu",
+        "title": "",
         "ids": [
           "M21"
         ]
@@ -921,49 +1188,49 @@ const knowledgeBank = {
     ],
     "08": [
       {
-        "title": "Jalur",
-        "ids": [
-          "M06",
-          "M05",
-          "M29"
-        ]
-      },
-      {
-        "title": "Rombongan dan bahaya",
+        "title": "Rombongan dan perjalanan",
         "ids": [
           "M10",
-          "M19",
-          "M20"
+          "M19"
         ]
       },
       {
-        "title": "Information",
+        "title": "Jalur dan pengetahuan",
         "ids": [
+          "M06",
+          "M29",
+          "M05",
           "M12"
+        ]
+      },
+      {
+        "title": "",
+        "ids": [
+          "M20"
         ]
       }
     ],
     "09": [
       {
-        "title": "Kesempatan lokal",
+        "title": "Mengenali kemampuan",
         "ids": [
-          "M23"
-        ]
-      },
-      {
-        "title": "Battle",
-        "ids": [
-          "M15",
           "M08",
           "M16",
           "M17"
         ]
       },
       {
-        "title": "Bekal dan kegagalan",
+        "title": "Pertarungan",
         "ids": [
+          "M15",
           "M14",
-          "M13",
+          "M13"
+        ]
+      },
+      {
+        "title": "Latihan dan pengalaman",
+        "ids": [
+          "M23",
           "M26"
         ]
       }
@@ -995,7 +1262,13 @@ const knowledgeBank = {
       "M09": "Siapa yang bisa kami ajak dari ladang?"
     },
     "08": {
-      "M19": "Bagaimana menghadapi bahaya di hutan?"
+      "M19": "Bagaimana menghadapi bahaya di hutan?",
+      "M10": "Seperti apa rombongan yang baik untuk bepergian?"
+    },
+    "01": {
+      "M01": "Ke mana kami harus pergi?",
+      "M02": "Berapa banyak waktu yang kami miliki?",
+      "M28": "Bagaimana mengingat jawaban yang penting?"
     }
   },
   "referrals": {
