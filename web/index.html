@@ -217,16 +217,17 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .rewind-special small{display:block;color:var(--muted);font-size:13px}
 /* Q&A uses the same typography and palette; a quiet text control, not an activity card. */
 .header .head-time{display:inline-flex;align-items:center;gap:3px}.header .head-time .ico{width:13px;height:13px;margin:0}
-.knowledge-referrals{border-top:1px solid var(--line);padding-top:8px;margin:12px 0;color:var(--muted);font-size:13px}.knowledge-referrals p{display:flex;align-items:baseline;gap:5px;margin:5px 0;line-height:1.4}.knowledge-referrals .ico{width:14px;height:14px;margin:0;align-self:center;color:var(--story)}.knowledge-referrals b{font-weight:600;color:var(--ink)}
+.knowledge-referrals{border-top:1px solid var(--line);padding-top:8px;margin:12px 0;color:var(--muted);font-size:13px}.knowledge-referrals h3{font-size:14px;color:var(--ink);margin:4px 0 9px}.knowledge-referrals p{display:flex;align-items:flex-start;gap:7px;margin:9px 0;line-height:1.4}.knowledge-ref-label{display:block;margin-top:2px}.knowledge-referrals .ico{width:14px;height:14px;margin:2px 0 0;flex-shrink:0;color:var(--story)}.knowledge-referrals b{font-weight:600;color:var(--ink)}
 .knowledge-entry{display:flex;align-items:center;gap:7px;min-height:44px;border:0;background:transparent;padding:5px 0;margin:0 0 5px;color:var(--story);font-size:14px;font-weight:600;text-align:left}
 .knowledge-entry .ico{width:19px;height:19px}
 .knowledge-list{display:grid;gap:0;margin:6px 0}
-.knowledge-row{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;padding:13px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);font-weight:550;font-size:14px;width:100%}
-.knowledge-row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.knowledge-row{display:flex;gap:8px;align-items:center;justify-content:space-between;text-align:left;padding:13px 0;border:0;border-radius:0;background:transparent;color:var(--ink);font-weight:550;font-size:14px;width:100%;min-height:44px}
+.knowledge-group+.knowledge-group{border-top:1px solid var(--line);padding-top:12px;margin-top:6px}.knowledge-group h3{font-size:12px;font-weight:650;color:var(--muted);margin:4px 0 1px}.knowledge-row .knowledge-term{font-weight:inherit}.knowledge-row .knowledge-term .ico{width:14px;height:14px;vertical-align:-2px;margin-right:3px}.knowledge-row>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
 .knowledge-row>span:last-child{color:var(--muted);font-size:18px}
 .knowledge-saved{color:var(--green)}
 .knowledge-back{border:0;background:transparent;font-size:13px;padding:0;min-height:44px;color:var(--muted);margin:0}
 .knowledge-answer{font-size:15px;line-height:1.65;color:var(--ink);margin:12px 0 17px}
+.knowledge-answer p{margin:0 0 12px}.knowledge-answer p:last-child{margin-bottom:0}.knowledge-answer h3{font-size:14px;margin:15px 0 6px}.knowledge-terms{margin:0 0 12px}.knowledge-terms p{margin:0 0 6px}.knowledge-answer ul{padding-left:20px;margin:4px 0 14px}.knowledge-answer li{padding-left:2px;margin:4px 0}.knowledge-warning{color:#99372d;font-weight:600}.knowledge-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.4;margin:8px 0 14px;table-layout:fixed}.knowledge-table th,.knowledge-table td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--line);overflow-wrap:break-word}.knowledge-table th{color:var(--muted);font-size:12px}.knowledge-table th:first-child,.knowledge-table td:first-child{padding-left:0}.knowledge-table th:last-child,.knowledge-table td:last-child{padding-right:0}.knowledge-price{display:flex;justify-content:space-between;align-items:center;margin:12px 0;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .knowledge-term{font-weight:650;display:inline}
 .knowledge-term .ico{width:16px;height:16px;vertical-align:-3px;margin-right:3px}
 .term-protect{color:#245a89}.term-silence,.term-terminal,.term-loss{color:#99372d}.term-good{color:#30663d}.term-bad{color:#99372d}
@@ -237,7 +238,5 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .knowledge-bookmark[aria-pressed=true]{background:#e4ecdf;border-color:#769272;color:var(--green)}
 .knowledge-bookmark[aria-pressed=true] .ico{fill:#b7cdb2}
 .knowledge-journal .knowledge-list{margin-top:12px}
-.activity-risk{font-size:12px;font-weight:600;color:#99372d;display:flex;align-items:center;gap:5px;margin:5px 0 0}
-.activity-risk .ico{width:15px;height:15px}
 </style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Cerita" hidden><span aria-hidden="true">←</span> Cerita</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Cerita</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="knowledge.js" defer></script><script src="app.js" defer></script></body></html>
 
