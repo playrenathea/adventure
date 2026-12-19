@@ -2,7 +2,7 @@
   "id": "01",
   "title": "Balai Desa",
   "kind": "location",
-  "narrative": "Balai desa dipenuhi warga yang datang membawa berbagai urusan. Di tengah kesibukannya, kepala desa menyambut kalian dan menyarankan agar kalian mencari teman seperjalanan serta mengumpulkan bekal. “Kalian harus melewati hutan, menyeberangi sungai, dan mendaki pegunungan untuk mencapai sarang naga. Entah bagaimana kita akan menghadapinya nanti.”",
+  "narrative": "Balai desa dipenuhi warga yang membicarakan nasib mereka. Di tengah kesibukannya, kepala desa menyambut kalian.\n\n“Kalau kalian hendak menghadapi naga, carilah teman seperjalanan dan siapkan bekal. Sarangnya berada di balik hutan, sungai, dan pegunungan.”",
   "activities": [
     {
       "id": "chief",
@@ -34,7 +34,7 @@
         "obstacle": {
           "default": "“Kita perlu rombongan yang siap menghadapi naga dan segera berangkat menuju pegunungan.”"
         },
-        "action": "“Kurasa kalian sudah cukup siap. Kalau begitu, aku ikut!”",
+        "action": "“Kuserahkan urusan desa kepada warga yang lain. Aku akan ikut bersama kalian.”",
         "outcome": {
           "default": "Kepala desa menitipkan urusan desa kepada warga dan membagikan beberapa informasi sebelum bergabung dengan kalian."
         },
@@ -98,8 +98,8 @@
         }
       ],
       "narrative": {
-        "opportunity": "Seorang warga memberikan beberapa arahan sebelum kalian pergi.",
-        "action": "“Banyak petualang singgah di kedai. Coba ajak beberapa dari mereka. Kalian juga bisa mencari informasi di kuil, membeli bekal di pasar, atau meminta bantuan tabib.”",
+        "opportunity": "Jalan-jalan desa terbentang di luar balai.",
+        "action": "Ke mana kalian hendak pergi?",
         "obstacle": null,
         "outcome": {
           "default": "Kalian meninggalkan balai."

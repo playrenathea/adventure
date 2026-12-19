@@ -2,7 +2,7 @@
   "id": "06",
   "title": "Bengkel Senjata",
   "kind": "location",
-  "narrative": "Bunyi palu terdengar dari bengkel. Pandai besi mengerjakan perkakas warga dan senjata para penjaga.",
+  "narrative": "Bunyi palu terdengar dari bengkel. Beberapa cangkul dan perkakas menunggu untuk diperbaiki. Di dinding tergantung bilah-bilah senjata pesanan para penjaga.",
   "activities": [
     {
       "id": "weapons",
@@ -74,7 +74,7 @@
       "narrative": {
         "opportunity": "Beberapa senjata hasil tempa istimewa tersimpan terpisah dari pesanan warga.",
         "action": "“Ini hasil tempa terbaikku. Pilih satu yang cocok dengan petarung kalian.”",
-        "action_free": "“Rombongan kalian punya petarung yang beragam. Senjata ini tak akan sia-sia di tangan kalian. Ambillah satu.”",
+        "action_free": "“Kalian tahu cara menggunakan senjata. Aku rasa salah satu hasil tempa terbaikku akan berguna di tangan kalian. Pilihlah satu.”",
         "obstacle": {
           "default": "“Senjata semacam ini tak mudah dibuat. Harganya sepadan.”"
         },
@@ -155,7 +155,7 @@
         },
         "outcome": {
           "default": "Satu bilah senjata berpindah tangan tanpa sepengetahuan sang pembuat.",
-          "caught": "Sang pandai besi memergoki kalian dan memanggil para penjaga."
+          "caught": "Sang pandai besi memergoki kalian dan memanggil para penjaga. Rombongan kalian ditahan dan tidak dapat melanjutkan perjalanan."
         },
         "opportunity_crime": "Sang pandai besi lebih sering memeriksa deretan senjatanya. Kalian harus lebih berhati-hati."
       }

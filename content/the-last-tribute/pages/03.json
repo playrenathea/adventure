@@ -2,7 +2,7 @@
   "id": "03",
   "title": "Kedai",
   "kind": "location",
-  "narrative": "Kedai ramai oleh pedagang, pengelana, dan petualang. Di sela suara gelas dan tawa para pengunjung, terdengar percakapan tentang perampok dan para petualang yang tak kunjung kembali dari hutan.",
+  "narrative": "Kedai ramai oleh pedagang, pengelana, dan petualang. Ada yang bermain dadu, mencari pekerjaan, atau bertukar cerita tentang perjalanan mereka. Di salah satu meja, beberapa pengunjung membicarakan pengelana yang belum kembali dari hutan.",
   "activities": [
     {
       "id": "welcome",
@@ -21,7 +21,7 @@
       ],
       "narrative": {
         "opportunity": "Pemilik kedai mendengar rencana kalian menghadapi naga.",
-        "action": "“Minuman pertama gratis. Sudah lama kami menunggu seseorang yang berani menghadapi naga. Ini sedikit bekal untuk perjalanan kalian.”",
+        "action": "“Minuman pertama gratis. Kudengar kalian akan berangkat ke pegunungan. Ambillah sedikit bekal dariku.”",
         "obstacle": {
           "default": "Pemilik kedai kembali melayani para pengunjung."
         },
@@ -120,7 +120,7 @@
           "default": "Ia mengusap bibir gelasnya, tenggelam dalam ingatan akan perjalanan yang jauh."
         },
         "outcome": {
-          "default": "Di sela kisah dan tegukan minuman, kalian mendengar kabar yang mungkin berguna kelak. “Sering kali, yang menentukan bukan seberapa banyak informasi yang kalian punya, tapi bagaimana kalian menggunakannya.”"
+          "default": "Pengelana itu melanjutkan ceritanya tentang jalan-jalan yang pernah ia lalui."
         }
       }
     },

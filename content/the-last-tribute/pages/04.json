@@ -47,7 +47,7 @@
           "no_candidate": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang."
         },
         "outcome": {
-          "default": "Setelah tertangkap, pencuri itu bersedia berunding. Kalian sepakat bahwa keahliannya bisa digunakan untuk sesuatu yang lebih berguna."
+          "default": "Pencuri itu mengembalikan barang yang diambilnya.\n\n“Aku tahu cara melewati tempat-tempat berbahaya tanpa terlihat. Kalau kalian bersedia memberiku kesempatan, aku bisa ikut.”"
         },
         "opportunity_revisited": "Seorang pedagang berseru ketika pencuri lain menyusup di antara kerumunan.",
         "opportunity_exhausted": "Para pedagang kini dapat berniaga dengan lebih tenang. Tak terlihat lagi pencuri berkeliaran."
@@ -90,7 +90,7 @@
         },
         "outcome": {
           "default": "Kalian menjauh dari kerumunan dengan kantong yang lebih berat, tanpa sepengetahuan pemilik uang itu.",
-          "caught": "Teriakan pencuri terdengar. Para penjaga segera mengepung kalian."
+          "caught": "“Pencuri!”\n\nPara penjaga menangkap dan menahan rombongan kalian. Perjalanan terpaksa berakhir di sini."
         },
         "opportunity_crime": "Para pedagang mulai lebih waspada. Tangan-tangan yang mencurigakan tidak mudah luput dari perhatian."
       }

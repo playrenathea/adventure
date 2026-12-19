@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.12.2 — Q&A Editorial, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.12.3 — Village Narrative Editorial, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -107,3 +107,8 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 
 - Retain 30 topics across 64 placements. Group questions by NPC topic; use selective inline icons, structured answers, and contextual location references. Forest route detail moves out of Balai Desa.
 - Activity summaries retain existing risk icons without added Game Over copy; detailed risks and game rules remain unchanged.
+
+## v0.12.3 — Village Narrative Editorial
+
+- Approved narrative pass across the ten village locations; nine edited, Ladang retained unchanged. Distinct local work, independent NPC motivations and less repeated tutorial dialogue.
+- Preserve initial Hall deadline, revisit states, Q&A, rewind consequences and theft mechanics. Use the complete approved caught narrative without a duplicate ending sentence. No gameplay or save changes.

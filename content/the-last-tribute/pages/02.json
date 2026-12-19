@@ -3,7 +3,7 @@
   "title": "Kuil",
   "kind": "location",
   "narrative": "Di sudut desa terdapat sebuah kuil. Selain menjadi tempat berdoa, kuil ini juga menjadi tempat bagi warga yang sakit, kelaparan, atau membutuhkan pertolongan.",
-  "rewind": {"hint": "Penghuni kuil menawarkan kesempatan memperbaiki masa lalu.", "warning": "“Kami bisa memohon agar kalian diberi kesempatan kedua. Namun, jangan berharap bisa kembali ke kehidupan kalian yang sekarang.”"},
+  "rewind": {"hint": "Penghuni kuil menawarkan kesempatan untuk memohon perubahan takdir.", "warning": "“Ada doa yang dapat membawa kalian kembali ke masa lalu. Kesempatan itu hanya datang sekali. Pertimbangkan baik-baik apa yang ingin kalian ubah.”"},
   "activities": [
     {
       "id": "calling",

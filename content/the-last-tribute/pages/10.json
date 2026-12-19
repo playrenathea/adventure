@@ -2,7 +2,7 @@
   "id": "10",
   "title": "Gerbang Desa",
   "kind": "location",
-  "narrative": "Para penjaga memeriksa persediaan yang dibawa keluar desa. Di luar pagar, jalan menuju hutan terbentang. “Siapkan rombongan dan bekal kalian selagi masih di desa. Jangan sampai kalian baru menyesal setelah masuk ke hutan,” pesan seorang penjaga.",
+  "narrative": "Para penjaga memeriksa barang bawaan orang-orang yang melintas. Di luar gerbang, jalan menuju hutan terbentang.\n\n“Kalau kalian masih memerlukan bekal, sebaiknya lengkapi sekarang. Perjalanan dari sini tidak akan mudah.”",
   "activities": [
     {
       "id": "fellow",
@@ -28,7 +28,7 @@
       ],
       "narrative": {
         "opportunity": "Seorang pengembara memeriksa petanya. Ia mendengar kalian hendak menghadapi naga dan berniat menyertai perjalanan itu.",
-        "action": "“Aku tahu jalan menuju hutan. Izinkan aku ikut menghadapi naga bersama kalian.”",
+        "action": "“Aku juga akan menempuh jalan itu. Lebih aman kalau kita berangkat bersama.”",
         "obstacle": {
           "default": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
           "time_requirement": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
@@ -78,7 +78,7 @@
       ],
       "narrative": {
         "opportunity": "Seorang penjaga memperhatikan rombongan yang akan meninggalkan batas aman desa.",
-        "action": "“Kalau kalian hendak menghadapi naga, setidaknya izinkan aku membantu menjaga rombongan kalian.”",
+        "action": "“Kami sudah membicarakan siapa yang akan menjaga desa dan siapa yang bisa ikut membantu ekspedisi. Aku bisa ikut bersama kalian.”",
         "obstacle": {
           "default": "Seorang penjaga di sampingnya mengingatkan bahwa giliran jaga belum berakhir.",
           "party_requirement": "Seorang penjaga di sampingnya mengingatkan bahwa giliran jaga belum berakhir.",

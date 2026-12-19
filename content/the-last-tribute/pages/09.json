@@ -2,7 +2,7 @@
   "id": "09",
   "title": "Arena Latihan",
   "kind": "location",
-  "narrative": "Para penjaga dan warga belajar menggunakan senjata. Beberapa petarung menghentikan latihan ketika melihat rombongan kalian.",
+  "narrative": "Para petarung berlatih berpasangan di lapangan. Seorang pelatih berjalan di antara mereka, memperbaiki kuda-kuda dan cara mereka memegang senjata.",
   "activities": [
     {
       "id": "more",
@@ -37,7 +37,7 @@
         "outcome": {
           "default": "Seorang petarung mengenakan perlengkapan perjalanannya dan bergabung dengan kalian."
         },
-        "opportunity_revisited": "Petarung lain mendengar rekannya akan ikut menghadapi naga. Ia pun tertarik bergabung.",
+        "opportunity_revisited": "Seorang petarung lain selesai berlatih. Ia tertarik mendengar pengalaman rombongan kalian.",
         "opportunity_exhausted": "Para petarung yang tersisa memilih tinggal untuk menjaga desa."
       }
     },

@@ -131,7 +131,7 @@
       "narrative": {
         "opportunity": "Di rak paling atas, tersimpan beberapa bahan langka yang belum diracik.",
         "action": "“Bahannya terbatas. Aku bisa membuat salah satu dari lima ramuan ini.”",
-        "action_free": "“Kalian rupanya paham meracik ramuan. Bantu aku mengolah bahan ini; tak perlu membayar.”",
+        "action_free": "“Rupanya ada yang memahami tanaman obat di antara kalian. Mari kita racik salah satu ramuan ini bersama. Tak perlu membayar.”",
         "obstacle": {
           "default": "“Bahan-bahan ini sulit dicari. Aku tak bisa menjual ramuannya lebih murah.”"
         },

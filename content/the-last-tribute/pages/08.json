@@ -2,7 +2,7 @@
   "id": "08",
   "title": "Pondok Pemburu",
   "kind": "location",
-  "narrative": "Tanduk dan busur tergantung di dinding. Para pemburu baru pulang dari hutan. Seorang pemburu membentangkan peta kasar di atas meja. “Kami yang sudah bertahun-tahun berburu pun masih bisa tersesat. Hutan itu jauh lebih berbahaya daripada yang kalian bayangkan.”",
+  "narrative": "Tanduk dan busur tergantung di dinding. Para pemburu baru pulang dari hutan. Salah seorang dari mereka membentangkan peta kasar dan menandai jalan yang sudah sulit dilalui.\n\n“Peta ini perlu diperbarui. Banyak jalan di hutan yang sudah berubah.”",
   "activities": [
     {
       "id": "hunt",
@@ -42,7 +42,7 @@
       ],
       "narrative": {
         "opportunity": "Seorang pemburu bercerita tentang jejak asing yang ditemukannya jauh di dalam hutan.",
-        "action": "“Aku belum berani menelusurinya seorang diri. Barangkali perjalanan kita menuju tempat yang sama.”",
+        "action": "“Jejak itu mengarah jauh ke dalam hutan. Sudah lama aku ingin tahu ke mana arahnya. Boleh aku ikut?”",
         "obstacle": {
           "default": "Sang pemburu menunggu kesempatan yang tepat untuk menelusurinya kembali.",
           "party_requirement": "Sang pemburu menunggu kesempatan yang tepat untuk menelusurinya kembali.",

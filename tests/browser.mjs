@@ -67,8 +67,19 @@ try {
   assert.equal(await page.locator("#header h1.location-title").innerText(),"Balai Desa");
   assert.equal(await page.locator(".story h1,.story .eyebrow").count(),0);
   assert.equal(await page.locator(".location-intro p").count(),2);
-  assert.match(await page.locator(".location-intro").innerText(),/melewati hutan, menyeberangi sungai, dan mendaki pegunungan/);
+  assert.match(await page.locator(".location-intro").innerText(),/Sarangnya berada di balik hutan, sungai, dan pegunungan\./);
   assert.match(await page.locator(".location-intro").innerText(),/Lihat jam di pojok kanan atas sana\? Lima belas jam lagi naga datang/);
+  // Approved village introductions and terminal copy, without changing game progress.
+  const editorialState=await page.evaluate(()=>JSON.stringify(state()));
+  for(const [loc,expected] of [["01","Balai desa dipenuhi warga yang membicarakan nasib mereka. Di tengah kesibukannya, kepala desa menyambut kalian.\n\n“Kalau kalian hendak menghadapi naga, carilah teman seperjalanan dan siapkan bekal. Sarangnya berada di balik hutan, sungai, dan pegunungan.”"],["03","Kedai ramai oleh pedagang, pengelana, dan petualang. Ada yang bermain dadu, mencari pekerjaan, atau bertukar cerita tentang perjalanan mereka. Di salah satu meja, beberapa pengunjung membicarakan pengelana yang belum kembali dari hutan."],["06","Bunyi palu terdengar dari bengkel. Beberapa cangkul dan perkakas menunggu untuk diperbaiki. Di dinding tergantung bilah-bilah senjata pesanan para penjaga."],["08","Tanduk dan busur tergantung di dinding. Para pemburu baru pulang dari hutan. Salah seorang dari mereka membentangkan peta kasar dan menandai jalan yang sudah sulit dilalui.\n\n“Peta ini perlu diperbarui. Banyak jalan di hutan yang sudah berubah.”"],["09","Para petarung berlatih berpasangan di lapangan. Seorang pelatih berjalan di antara mereka, memperbaiki kuda-kuda dan cara mereka memegang senjata."],["10","Para penjaga memeriksa barang bawaan orang-orang yang melintas. Di luar gerbang, jalan menuju hutan terbentang.\n\n“Kalau kalian masih memerlukan bekal, sebaiknya lengkapi sekarang. Perjalanan dari sini tidak akan mudah.”"]]){
+   await page.evaluate(async loc=>{let s=structuredClone(state());s.location=loc;setData(await rpc("screen",{state:s}))},loc);
+   assert.equal(await page.locator(".location-intro p").first().textContent(),expected);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  }
+  for(const [loc,aid,expected] of [["04","pickpocket","“Pencuri!”\n\nPara penjaga menangkap dan menahan rombongan kalian. Perjalanan terpaksa berakhir di sini."],["06","steal","Sang pandai besi memergoki kalian dan memanggil para penjaga. Rombongan kalian ditahan dan tidak dapat melanjutkan perjalanan."]]){
+   assert.equal(await page.evaluate(([loc,aid])=>epilogue({last:{caught:true,activity_id:aid,origin:loc}}).text,[loc,aid]),expected);
+  }
+  await page.evaluate(async orig=>{setData(await rpc("screen",{state:JSON.parse(orig)}))},editorialState);
   // Knowledge is optional UI, never a gameplay activity.
   const preQuestion=await page.evaluate(()=>JSON.stringify(state()));
   const preSave=await page.evaluate(()=>localStorage.getItem(key));
