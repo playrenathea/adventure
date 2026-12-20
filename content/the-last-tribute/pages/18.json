@@ -1,10 +1,46 @@
 {
   "id": "18",
   "title": "Tambang Tua",
-  "kind": "ending",
-  "narrative": "Penyangga kayu yang lapuk berdiri di mulut terowongan. Udara dingin mengalir dari dalam.",
-  "activities": [],
-  "checkpoint_notes": [
-    "Mountain encounter pending; river crossing complete"
+  "kind": "location",
+  "narrative": "Suara langkah kecil dan bisikan terdengar dari berbagai lorong tambang yang gelap.",
+  "activities": [
+    {
+      "id": "fight-dwarves",
+      "title": "Hadapi Kurcaci",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "battle": "dwarves",
+          "battle_results": {
+            "WIN": {
+              "gain": {
+                "gold": 6
+              },
+              "move": "20"
+            },
+            "DRAW": {
+              "terminal": true
+            },
+            "LOSE": {
+              "terminal": true,
+              "retry": false
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sosok-sosok kecil bermunculan dari kegelapan.",
+        "action": "Semakin banyak yang berdatangan, hingga kalian terkepung.",
+        "obstacle": null,
+        "outcome": {
+          "win": "Para kurcaci berpencar dan menghilang ke dalam kegelapan, meninggalkan tumpukan emas.",
+          "draw": "Kurcaci terus berdatangan. Tak ada jalan keluar dari kepungan mereka.",
+          "lose": "Kurcaci terus berdatangan. Tak ada jalan keluar dari kepungan mereka."
+        }
+      }
+    }
   ]
 }

@@ -49,7 +49,7 @@ class RiverTest(unittest.TestCase):
         ready=d.river_command(committed,"river_ack",committed["revision"])
         for route in ("16","17","18","19"):
             z=d.river_command(ready,"river_finish",ready["revision"],destination=route)
-            self.assertEqual((z["location"],z["elapsed"],z["status"]),(route,9,"active" if route=="19" else "checkpoint"))
+            self.assertEqual((z["location"],z["elapsed"],z["status"]),(route,9,"active" if route in ("17","18","19") else "checkpoint"))
             self.assertEqual(z["party"],[tank,ranged]);self.assertEqual(z["removed"],[support])
             self.assertEqual(z["inventory"]["potion"],3)
             self.assertEqual(len(z["memory"]["events"]),1)
