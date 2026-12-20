@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village, Forest, River and Mountain Trail v0.16.0, pages 01–16 playable. Pages 17–19 remain mountain-entry checkpoints.
+Current game: Village, Forest, River, Mountain Trail and Ruins v0.17.0. Pages 17–18 remain mountain-entry checkpoints; 20–21 are distinct Dragon Lair entrance checkpoints.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -160,4 +160,5 @@ Use the standard Lucide Helping Hand icon (ISC, license in app.js) consistently 
 
 ## v0.16.0 — Mountain Trail
 Two rockslide rounds on five fixed columns. Scout dice with Information, arrange the party, toggle one Potion boost per member, roll the remaining dice, then swap using Magic (one Potion per swap and one swap per Magic per round). Raw Power must exceed incoming stones (Tank/Melee also survive a tie; zero incoming stones never harms a member); Tank/Protect stops residual, Agility dodges unless protected, and ordinary cards reduce the stone count. The engine replays saved actions and persists the actual result before animation. One Time covers both rounds. Survivors proceed directly to page 20, Mulut Gua (main entrance to the Dragon Lair), as a saved checkpoint without further Time. Existing River and alternate routes remain unchanged.
+
 

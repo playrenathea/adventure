@@ -1,10 +1,175 @@
 {
   "id": "19",
   "title": "Reruntuhan",
-  "kind": "ending",
-  "narrative": "Di antara reruntuhan, beberapa dinding batu masih berdiri. Pahatan lama terlihat di balik lumut.",
-  "activities": [],
-  "checkpoint_notes": [
-    "Mountain encounter pending; river crossing complete"
+  "kind": "location",
+  "narrative": "Di lereng gunung berdiri sisa bangunan batu yang telah ditelan lumut. Sebuah altar masih utuh di antara pilar yang runtuh. Pahatan memenuhi dinding, sementara tiga sosok samar melayang di dekat jalan menuju sarang Naga.",
+  "activities": [
+    {
+      "id": "ruins-altar",
+      "title": "Altar",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "when": [
+            {
+              "deed": "good"
+            },
+            {
+              "not": {
+                "deed": "bad"
+              }
+            }
+          ],
+          "cost": {
+            "potion": 1
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sebuah altar batu dipenuhi bekas persembahan.",
+        "action": "Kalian meletakkan ramuan di atas altar.",
+        "obstacle": {
+          "default": "Altar hanya menerima persembahan mereka yang pernah berbuat baik dan belum berbuat buruk."
+        },
+        "outcome": {
+          "default": "Ramuan meresap ke dalam batu. Cahaya lembut memancar dari altar, lalu perlahan menghilang."
+        }
+      }
+    },
+    {
+      "id": "ruins-inscription",
+      "title": "Prasasti",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "when": [
+            {
+              "role": "Magic"
+            },
+            {
+              "role": "Support"
+            },
+            {
+              "skill": "Protect"
+            },
+            {
+              "skill": "Silence"
+            }
+          ],
+          "cost": {
+            "information": 2
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Rangkaian simbol kuno masih tampak di balik lumut.",
+        "action": "Kalian mempelajari pahatan dengan pengetahuan dan kemampuan rombongan.",
+        "obstacle": {
+          "default": "Pengetahuan saja tampaknya tidak cukup untuk memahami simbol-simbol ini."
+        },
+        "outcome": {
+          "default": "Dengan pengetahuan dan kemampuan yang dimiliki, kalian berhasil memahami makna pahatan tersebut."
+        }
+      }
+    },
+    {
+      "id": "ruins-spirits",
+      "title": "Arwah",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "battle": "spirits",
+          "battle_results": {
+            "WIN": {},
+            "DRAW": {
+              "terminal": true
+            },
+            "LOSE": {
+              "terminal": true,
+              "retry": false
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Tiga sosok samar melayang di antara pilar.",
+        "action": "Ketika kalian mendekat, ketiganya berbalik menghadap kalian.",
+        "obstacle": null,
+        "outcome": {
+          "win": "Ketiga arwah memudar. Keheningan kembali menyelimuti reruntuhan.",
+          "draw": "Pertarungan tak kunjung berakhir. Kekuatan kalian perlahan habis, sementara ketiga arwah masih melayang.",
+          "lose": "Kekuatan ketiga arwah membuat kalian tak mampu bertahan. Reruntuhan kembali sunyi."
+        }
+      }
+    },
+    {
+      "id": "ruins-main",
+      "title": "Jalan Utama",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "ruins_completed": 1
+            }
+          ],
+          "time": 0,
+          "move": [
+            "20"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Pintu batu menuju sarang Naga.",
+        "action": "Kalian mengikuti lorong menuju sarang Naga.",
+        "obstacle": {
+          "default": "Selesaikan satu aktivitas untuk membuka pintu batu."
+        },
+        "outcome": {
+          "default": "Kalian mengikuti lorong menuju pintu utama sarang Naga."
+        }
+      }
+    },
+    {
+      "id": "ruins-secret",
+      "title": "Jalan Rahasia",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "when": [
+            {
+              "ruins_completed": 2
+            }
+          ],
+          "time": 0,
+          "move": [
+            "21"
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Sebuah celah samar terlihat di balik dinding.",
+        "action": "Kalian menyusuri lorong tersembunyi.",
+        "obstacle": {
+          "default": "Selesaikan dua aktivitas berbeda untuk menemukan lorong tersembunyi."
+        },
+        "outcome": {
+          "default": "Kalian menemukan jalan menuju bagian belakang sarang Naga."
+        }
+      }
+    }
   ]
 }

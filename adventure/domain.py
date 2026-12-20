@@ -237,7 +237,11 @@ def elapsed_check(s,value):
     return s["elapsed"]==value
 def elapsed_label(value):
     return " ".join(map(str,value)) if isinstance(value,list) else str(value)
+RUINS_TRIALS=("ruins-altar","ruins-inscription","ruins-spirits")
+def ruins_completed(s):
+    return sum(bool(s["visit"]["successes"].get(a)) for a in RUINS_TRIALS)
 def cond(s,f):
+    if "ruins_completed" in f:return s["location"]=="19" and ruins_completed(s)>=f["ruins_completed"]
     if "deed" in f:return s["deeds"][f["deed"]]
     if "success" in f:return any(s["visit"]["successes"].values())
     if "size" in f:
@@ -246,6 +250,7 @@ def cond(s,f):
     if "not" in f:return not cond(s,f["not"])
     return any(match(party_class(s,i),f) for i in s["party"])
 def label(f):
+    if "ruins_completed" in f:return f"Selesaikan {f['ruins_completed']} aktivitas berbeda"
     if "deed" in f:return f["deed"].title()+" Deed"
     if "success" in f:return "Sudah berhasil melakukan aktivitas di sini"
     if "all" in f:return " dan ".join(label(x) for x in f["all"])
@@ -259,6 +264,7 @@ def label(f):
     if "raw_min" in f:return "Raw Power ≥"+str(f["raw_min"])
     return "Class mana saja"
 def communication_label(s,f,card=False):
+    if "ruins_completed" in f:return label(f)
     if "all" in f:return " dan ".join("("+communication_label(s,x,card)+")" if "any" in x else communication_label(s,x,card) for x in f["all"])
     if "any" in f:return " atau ".join("("+communication_label(s,x,card)+")" if "all" in x else communication_label(s,x,card) for x in f["any"])
     if "not" in f:
@@ -279,7 +285,8 @@ def communication_check(s,f):
     met=cond(s,f)
     actual=""
     if not met:
-        if "size" in f:actual=f"Sekarang {len(s['party'])}"
+        if "ruins_completed" in f:actual=f"Sudah selesai: {ruins_completed(s)}"
+        elif "size" in f:actual=f"Sekarang {len(s['party'])}"
         elif "elapsed" in f:actual=f"Sekarang {s['elapsed']}"+(" · terlewat" if isinstance(f["elapsed"],int) and s["elapsed"]>f["elapsed"] else "")
         elif "not" in f:actual="Punya"
         elif "success" in f:actual="Belum berhasil"
@@ -425,7 +432,7 @@ def get_activity(s,aid):
 def screen(s):
     validate(s)
     s=memory_ready(s)
-    if ((s["status"]=="checkpoint" and s["location"] in ("11","12","13","14","15")) or (s["status"]=="segment_complete" and s["location"]=="15")) and s["elapsed"]<15 and s["party"]:
+    if ((s["status"]=="checkpoint" and s["location"] in ("11","12","13","14","15","19")) or (s["status"]=="segment_complete" and s["location"]=="15")) and s["elapsed"]<15 and s["party"]:
         s=copy.deepcopy(s);s["status"]="active"
     if s["status"]=="checkpoint" and s["location"]=="16" and not s.get("mountain_complete") and s["elapsed"]<15 and s["party"]:
         s=copy.deepcopy(s);s["status"]="active"
@@ -461,7 +468,7 @@ def random_recruit(s,ids,n):
 def move(s,d):
     req(d in LOC,"Destinasi tidak valid.");s["location"]=d;s["visit"]={"attempts":{},"successes":{}}
     if s.get("global_pool"):s["visit_serial"]=s.get("visit_serial",0)+1
-    if d in ("16","17","18","19","20"):s["status"]="checkpoint"
+    if d in ("16","17","18","20","21"):s["status"]="checkpoint"
     else:s["status"]="active"
 def mountain_view(s):
     session=s.get("mountain_session")
@@ -741,7 +748,7 @@ def commit(s,aid,index,inputs,revision):
                 if n:out["pending"]={"kind":"recruit","choices":shortlist(out,ids,aid,3*n),"count":n,"destination":destination};destination=None
         rule=(o.get("battle_results") or {}).get(result["outcome"],{})
         if rule.get("terminal"):
-            if result["outcome"]=="LOSE" and not retrying and not s["visit"].get("retry_used",{}).get(aid) and out["elapsed"]<14:
+            if result["outcome"]=="LOSE" and rule.get("retry",True) and not retrying and not s["visit"].get("retry_used",{}).get(aid) and out["elapsed"]<14:
                 out["pending"]={"kind":"retry","title":"Menolak Tumbang","aid":aid,"index":index,"accepted":False}
                 return record_event(s,out,"activity",aid)
             out["status"]="game_over"
@@ -797,6 +804,7 @@ def dispatch(payload):
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))
     raise ValueError("Command tidak dikenal.")
+
 
 
 

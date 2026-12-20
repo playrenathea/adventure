@@ -2,11 +2,11 @@
 from adventure.content import PAGES, LOC
 
 ORIGINS={"Preman":"preman","Companion":"pengembara","Village Chief":"kepala desa","Temple Resident":"penghuni kuil","Adventurer":"petualang","Thief":"pencuri","Apothecary":"peracik ramuan","Farmer":"petani","Hunter":"pemburu","Instructor":"instruktur","Traveller":"pengembara","Guardian":"penjaga","Trainee":"peserta latihan","Captive":"tawanan","Bandit":"penyamun","Witch's Ally":"sekutu penyihir","Summoned Ally":"sekutu hasil ritual"}
-ENEMIES={"event.preman-fight":"ketiga preman","fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fight-witch":"sang penyihir","duel":"para petarung dalam tanding persahabatan"}
+ENEMIES={"ruins-spirits":"ketiga arwah","event.preman-fight":"ketiga preman","fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fight-witch":"sang penyihir","duel":"para petarung dalam tanding persahabatan"}
 def join(xs):
     return ", ".join(xs[:-1])+" dan "+xs[-1] if len(xs)>1 else next(iter(xs),"")
 def label(i):return LOC.get(i,(i,))[0]
-def region(i):return "Desa" if i<="10" else "Hutan" if i<="14" else "Sungai" if i=="15" else "Pegunungan"
+def region(i):return "Desa" if i<="10" else "Hutan" if i<="14" else "Sungai" if i=="15" else "Pegunungan" if i<="19" else "Sarang Naga"
 def member(i,identities,names):
     name=names.get(i,i)
     origin=ORIGINS.get(identities.get(i))
@@ -130,5 +130,6 @@ def compose(memory,identities,names):
         visited.add(origin);visited.add(dest)
     flush_moves()
     return blocks
+
 
 

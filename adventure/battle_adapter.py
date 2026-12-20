@@ -49,7 +49,12 @@ WITCH = npc("Witch",5,["Magic"],action("Silence",f("Opponents"),"SILENCE semua k
 
 
 
-ROSTERS={"training":TRAIN,"bandit":BANDITS,"woods":SPIDERS,"witch":[WITCH]}
+SPIRITS = [
+    npc("Arwah I",0,[],{"type":"Passive","effect":"BlockSilence","text":"PASSIVE: Kartu ini TIDAK dapat ter-silence."},power(10)),
+    npc("Arwah II",0,[],{"type":"Passive","effect":"DirectPower","value":10,"text":"PASSIVE: Kartu ini mendapat Power +10."}),
+    npc("Arwah III",0,[],power(10),action("Protect",f("All",subject="This"),"PROTECT kartu ini!"))
+]
+ROSTERS={"spirits":SPIRITS,"training":TRAIN,"bandit":BANDITS,"woods":SPIDERS,"witch":[WITCH]}
 def enemy_for(kind,party,deploy):
     return list(ROSTERS[kind])+([c for c in party if c not in deploy] if kind=="witch" else [])
 def accepts(player,enemy,kind,pos):
@@ -68,3 +73,4 @@ def detail(s,totals,weapons=0):
             "weapon_bonus":[3*weapons,0],
             "active_law":source,
             "teams":[[{"original_raw":c.raw_power,"name":display_name(c),"raw":e.effective_raw_power(s,(i,j)),"power":e.effective_power_at(s,(i,j)),"status":str(s.status_at((i,j)))} for j,c in enumerate(team)] for i,team in enumerate(s.arena)]}
+
