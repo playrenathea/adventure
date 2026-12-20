@@ -30,6 +30,18 @@ try {
   assert.equal(await page.evaluate(()=>state().pool.length),await page.evaluate(()=>cards.length-3));
   assert.equal(await page.evaluate(()=>state().elapsed),0);
   assert.equal(await page.evaluate(()=>localStorage.getItem(setupKey)),null);
+  // Encounters are enabled for actual new games; skipping is a free RUSH.
+  assert(await page.evaluate(()=>!!state().encounters));
+  await page.evaluate(async()=>{let s=structuredClone(state());s.elapsed=5;s.location="04";s.encounters={seen:["lost"],last:5,checked:5,active:{id:"lost",stage:"initial",used:[],loot:{gold:5}}};setData(await rpc("screen",{state:s}));showEncounter()});
+  assert.equal(await page.locator("#sheet-title").innerText(),"Barang Temuan");
+  assert.match(await page.locator("#sheet").innerText(),/5 Gold/);
+  await page.reload();await page.locator("#sheet-title").waitFor({timeout:60000});
+  await page.locator('#sheet [data-value="event.ignore"]').click();
+  await page.waitForFunction('!state().encounters.active && !busy');
+  assert.equal(await page.evaluate(()=>state().elapsed),5);
+  assert.deepEqual(await page.evaluate(()=>state().visit.attempts),{});
+  // Restore a clean new game for the baseline UI fixtures below.
+  await page.evaluate(async({offered,party})=>setData(await rpc("new",{deck:offered,selected:party,seed:42,encounters:true})),{offered,party});
   // New global pool recruitment: choose 2 from 4, stable after reopening.
   await page.evaluate(async()=>{let s=structuredClone(state());s.location="03";s.inventory.gold=6;setData(await rpc("screen",{state:s}))});
   await page.locator('[data-value="hire"]').click();

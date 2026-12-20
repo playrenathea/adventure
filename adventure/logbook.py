@@ -1,8 +1,8 @@
 """Pure read-only projection of committed events into chronological logbook prose."""
 from adventure.content import PAGES, LOC
 
-ORIGINS={"Companion":"pengembara","Village Chief":"kepala desa","Temple Resident":"penghuni kuil","Adventurer":"petualang","Thief":"pencuri","Apothecary":"peracik ramuan","Farmer":"petani","Hunter":"pemburu","Instructor":"instruktur","Traveller":"pengembara","Guardian":"penjaga","Trainee":"peserta latihan","Captive":"tawanan","Bandit":"penyamun","Witch's Ally":"sekutu penyihir","Summoned Ally":"sekutu hasil ritual"}
-ENEMIES={"fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fight-witch":"sang penyihir","duel":"para petarung dalam tanding persahabatan"}
+ORIGINS={"Preman":"preman","Companion":"pengembara","Village Chief":"kepala desa","Temple Resident":"penghuni kuil","Adventurer":"petualang","Thief":"pencuri","Apothecary":"peracik ramuan","Farmer":"petani","Hunter":"pemburu","Instructor":"instruktur","Traveller":"pengembara","Guardian":"penjaga","Trainee":"peserta latihan","Captive":"tawanan","Bandit":"penyamun","Witch's Ally":"sekutu penyihir","Summoned Ally":"sekutu hasil ritual"}
+ENEMIES={"event.preman-fight":"ketiga preman","fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fight-witch":"sang penyihir","duel":"para petarung dalam tanding persahabatan"}
 def join(xs):
     return ", ".join(xs[:-1])+" dan "+xs[-1] if len(xs)>1 else next(iter(xs),"")
 def label(i):return LOC.get(i,(i,))[0]
@@ -66,6 +66,8 @@ def event_text(e,identities,names):
         if aid=="duel" and outcome=="LOSE":text+=" Para petarung membantu kami dengan bekal dan nasihat."
     elif item:=e.get("special"):
         text=sentence("Kami memperoleh "+("Ramuan Spesial" if item["kind"]=="potion" else "Senjata Spesial")+" ("+item["text"]+")"+(" untuk "+member(item["target"],identities,names) if item["kind"]=="weapon" else ""))
+    elif aid and aid.startswith("event.") and not recruited:
+        text={"event.ignore":"Kami melanjutkan perjalanan tanpa berhenti.","event.preman-talk":"Kami berhasil mendesak ketiga preman agar berhenti.","event.preman-release":"Kami membiarkan ketiga preman pergi.","event.catch":"Kami menangkap pencuri dan mengembalikan barang curian.","event.thief-release":"Kami membiarkan pencuri pergi.","event.merchant-help":"Kami membantu pedagang mengangkat keretanya.","event.directions":"Kami menunjukkan jalan kepada pengelana.","event.lost-return":"Kami mengembalikan barang temuan.","event.lost-keep":"Kami membawa barang temuan.","event.repair-work":"Kami membantu warga memperbaiki kerusakan.","event.repair-gold":"Kami menerima hadiah dari warga.","event.repair-good":"Kami menolak hadiah dari warga."}.get(aid,sentence("Kami menyelesaikan "+e.get("title","aktivitas")))
     elif aid=="ritual":text="Kami melakukan ritual terlarang."
     elif aid=="toll":text="Kami membayar penyamun agar dapat melintas."
     elif aid=="escape":text="Kami berusaha keluar dari sarang laba-laba."
