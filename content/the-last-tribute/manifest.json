@@ -2,7 +2,7 @@
   "schema_version": 1,
   "format": "slice-compatible",
   "id": "the-last-tribute",
-  "version": "0.15.3",
+  "version": "0.16.0",
   "locale": "id-ID",
   "start_page": "01",
   "pages": [
@@ -24,7 +24,8 @@
     "16",
     "17",
     "18",
-    "19"
+    "19",
+    "20"
   ],
   "training_filter": {
     "limited": [

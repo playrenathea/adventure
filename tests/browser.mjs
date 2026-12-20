@@ -495,6 +495,60 @@ try {
   await page.locator('#sheet [data-action="close"]').click();
   await page.waitForFunction(()=>!busy&&!document.querySelector("#sheet").open);
   assert.equal(await page.evaluate(()=>data.river.inventory.potion),3);
+  // Mountain puzzle: legacy checkpoint, scouting, reversible boost and swap,
+  // fixed five lanes, resume actual rolls, two rounds and one Time.
+  await page.evaluate(async()=>{
+   const party=["Sentinel","Spellblade","Death Knight"].map(n=>cards.find(c=>c.name===n).id);
+   const extra=cards.filter(c=>!party.includes(c.id)).slice(0,6).map(c=>c.id);
+   const s=(await rpc("new",{deck:[...party,...extra],selected:party,seed:123})).state;
+   s.location="16";s.status="checkpoint";s.elapsed=8;s.inventory.potion=4;s.inventory.information=2;
+   setData(await rpc("screen",{state:s}));
+  });
+  const mt=(name)=>page.locator('[data-action="mountain-'+name+'"]');
+  await mt("open").click();await mt("start").click();
+  await page.waitForFunction(()=>data.mountain.phase==="scout"&&!busy);
+  assert.equal(await page.locator(".mountain-lane").count(),5);
+  assert.equal(await page.locator(".mountain-card").count(),10);
+  await page.locator('[data-action="mountain-arm"][data-value="information"]').click();
+  await mt("die").first().click();
+  await page.waitForFunction(()=>data.mountain.dice[0]!==null&&!busy);
+  const scout=await page.evaluate(()=>({die:data.mountain.dice[0],rng:state().rng}));
+  await page.reload();await mt("form").waitFor({timeout:60000});
+  assert.deepEqual(await page.evaluate(()=>({die:data.mountain.dice[0],rng:state().rng})),scout);
+  await mt("form").click();await page.waitForFunction(()=>data.mountain.phase==="form"&&!busy);
+  await page.locator('[data-action="mountain-arm"][data-value="potion"]').click();
+  await mt("slot").first().click();await page.waitForFunction(()=>data.mountain.boosts.length===1&&!busy);
+  await mt("slot").first().click();await page.waitForFunction(()=>data.mountain.boosts.length===0&&!busy);
+  await page.locator('[data-action="mountain-arm"][data-value="potion"]').click();
+  await page.locator('[data-action="mountain-slot"][data-value="1"]').click();
+  await page.locator('[data-action="mountain-slot"][data-value="5"]').click();
+  await page.waitForFunction(()=>data.mountain.board[5]!==null&&!busy);
+  assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/mountain-form-"+width+".png"});
+  await mt("roll").click();await page.waitForFunction(()=>data.mountain.phase==="adapt"&&!busy);
+  await page.locator('[data-action="resolution-skip"]').click();
+  const rolledMountain=await page.evaluate(()=>({dice:[...data.mountain.dice],rng:state().rng}));
+  assert.equal(rolledMountain.dice[0],scout.die);
+  assert.equal(await page.locator(".mountain-rock").count(),rolledMountain.dice.reduce((a,b)=>a+b,0));
+  await page.locator('[data-action="mountain-slot"][data-value="5"]').click();
+  await page.locator('[data-action="mountain-die"][data-value="4"]').click();
+  await page.waitForFunction(()=>data.mountain.swaps.length===1&&!busy);
+  assert.equal(await page.evaluate(()=>data.mountain.dice[4]),rolledMountain.dice[0]);
+  await mt("undo").click();await page.waitForFunction(()=>data.mountain.swaps.length===0&&!busy);
+  assert.deepEqual(await page.evaluate(()=>({dice:data.mountain.dice,rng:state().rng})),rolledMountain);
+  await mt("resolve").click();await page.waitForFunction(()=>data.mountain.phase==="result"&&!busy);
+  await page.locator('[data-action="resolution-skip"]').click();
+  await mt("next").click();await page.waitForFunction(()=>data.mountain?.round===2&&!busy);
+  await page.emulateMedia({reducedMotion:"reduce"});
+  await mt("form").click();await page.waitForFunction(()=>data.mountain.phase==="form"&&!busy);
+  await mt("roll").click();await page.waitForFunction(()=>data.mountain.phase==="adapt"&&!busy);
+  await mt("resolve").click();await page.waitForFunction(()=>data.mountain.phase==="result"&&!busy);
+  if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/mountain-result-"+width+".png"});
+  await mt("next").click();await page.waitForFunction(()=>state().mountain_complete&&!busy);
+  assert.equal(await page.evaluate(()=>state().elapsed),9);
+  assert.equal(await page.evaluate(()=>state().memory.events.at(-1).mountain.rounds.length),2);
+  assert.equal(await page.evaluate(()=>state().location),"20");
+  await page.emulateMedia({reducedMotion:"no-preference"});
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
   await page.evaluate(async()=>{let s=structuredClone(state());s.inventory.gold=6;setData(await rpc("screen",{state:s}))});
@@ -693,6 +747,7 @@ try {
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
 } finally {await browser.close()}
+
 
 
 

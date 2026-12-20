@@ -303,6 +303,41 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .river-instruction button{padding:4px 8px;min-height:44px;flex:none}
 .river-card.river-planned{background:#edf2e7}
 .river-water .river-card.river-target{background:#e3eddd;border-color:#53765b}
+
+/* Fixed five lanes; one full-size tap target per card, no nested buttons. */
+.mountain-sheet{padding:12px;width:min(720px,calc(100vw - 10px))}
+.mountain-sheet .sheethead{top:-12px}
+.mountain-tools{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:12px;margin-bottom:10px}
+.mountain-tools button{display:flex;align-items:center;gap:3px;padding:4px 7px;min-height:44px}
+.mountain-tools button:disabled,.mountain-die:disabled,.mountain-card:disabled{opacity:1;cursor:default}
+.mountain-tools button:disabled{color:var(--muted)}
+.mountain-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.mountain-lane{min-width:0;display:grid;grid-template-rows:44px 32px minmax(116px,auto) 23px minmax(116px,auto);gap:3px;position:relative;padding:2px 1px;background:var(--surface);border-radius:6px}
+.mountain-die{padding:0;min-width:0;font-size:20px;text-align:center;background:var(--paper)}
+.mountain-rocks{display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:2px;position:relative}
+.mountain-rock{display:block;width:9px;height:9px;background:#8b7e6b;clip-path:polygon(20% 0,80% 12%,100% 65%,58% 100%,0 76%);z-index:3}
+.mountain-card.card{position:relative;padding:4px 2px;min-height:116px;min-width:0;text-align:center;justify-content:flex-start;align-items:center;gap:3px;font-size:10px;line-height:1.15}
+.mountain-card .name{font:700 11px/1.12 var(--sans);margin:0;overflow-wrap:anywhere}
+.mountain-card .identity{font:10px/1.15 var(--sans);overflow-wrap:anywhere}
+.mountain-power{font:700 21px/1.05 var(--sans);color:var(--green);font-variant-numeric:tabular-nums;min-height:24px}
+.mountain-power small{font-size:9px;color:var(--green);display:inline-flex;align-items:center}.mountain-power small .ico{width:10px;height:10px}
+.mountain-abilities{display:flex;flex-wrap:wrap;gap:1px;justify-content:center;margin-top:auto}
+.mountain-abilities .ico{width:13px;height:13px;margin:0}
+.mountain-abilities .ico-protect{color:#245a89}
+.mountain-card.safe{border-color:#789279;background:#e8efe2}.mountain-card.dead{border-color:#99372d;background:#f6e4df;color:#99372d}
+.mountain-card.mountain-muted{opacity:.55}.mountain-card.mountain-magic-ready .ico-mountain-swap{color:#386044;background:#d6e5d0;border-radius:3px}.mountain-card.selected{outline:2px solid #53765b;outline-offset:-2px;background:#e3eddd}
+.mountain-card.mountain-empty{border-style:dashed;justify-content:center;color:var(--muted);background:transparent}
+.mountain-residual{font-size:12px;color:var(--muted);text-align:center;line-height:23px;font-weight:700}
+.mountain-residual:not(:empty)::before{content:"↓ ";font-weight:400}
+.mountain-summary,.mountain-loss{font-size:13px;margin:8px 0}.mountain-summary .ico{width:15px;height:15px}
+.mountain-next,.mountain-undo{width:100%;margin-top:8px}
+.mountain-instruction{font-size:13px;min-height:20px;margin:6px 0 9px}
+.mountain-impact{outline:1px solid #a18c70;outline-offset:-1px}
+.mountain-card.mountain-hold{border-color:#245a89;background:#e4edf7}
+.mountain-dodge{animation:mountain-dodge .3s ease-out}.mountain-hit{animation:mountain-hit .2s ease-out}
+@keyframes mountain-dodge{50%{transform:translateX(4px)}}@keyframes mountain-hit{50%{transform:translateY(2px)}}
+@media(prefers-reduced-motion:reduce){.mountain-card{animation:none}}
 </style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Cerita" hidden><span aria-hidden="true">←</span> Cerita</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Cerita</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="knowledge.js" defer></script><script src="app.js" defer></script></body></html>
+
 
 

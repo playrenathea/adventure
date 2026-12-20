@@ -91,6 +91,7 @@ function destinationLabel(id,aid,origin=state().location){
 const diceLabel=(id,aid)=>aid==="unmarked-trail"?"Petunjuk "+({13:"A",14:"B",11:"C",15:"D"}[id]||"?"):destinationLabel(id,aid);
 function epilogue(s){
  const l=s.last||{};
+ if(l.activity_id==="mountain-slide"&&s.elapsed<15)return {title:"Terhenti di Pegunungan",text:"Longsoran menelan seluruh rombongan. Perjalanan kalian berakhir di lereng gunung."};
  if(l.activity_id==="river-crossing"&&s.elapsed<15)return {title:"Terhenti di Sungai",text:"Tak seorang pun berhasil mencapai seberang. Perjalanan kalian terhenti di sungai."};
  if(l.caught)return {title:"Tertangkap",text:(narr(l.activity_id,l.origin)?.outcome?.caught||"Para penjaga menangkap kalian. Perjalanan kalian berakhir di sini.")};
  if(s.elapsed>=15)return {title:"Terlambat",text:s.location<="10"?"Kepakan sayap yang begitu keras disusul teriakan warga. Naga itu telah datang. Kalian terlambat.":"Waktu kalian telah habis. Naga menuju desa, sementara kalian masih jauh dari sarangnya."};
@@ -299,7 +300,7 @@ function fullDeck(s){if(s.global_pool){const ids=[...new Set(s.removed)].filter(
 function partyContent(s){return viewTabs("resource-tab",[["party","Party"],["stats","Statistik"],["deck",s.global_pool?"Sudah keluar":"Seluruh Kartu"]],resourceView)+(resourceView==="stats"?compositionMarkup(partyGroups(s)):resourceView==="deck"?fullDeck(s):'<section class="party-cards">'+grid(s.party)+'</section>')+deedsPanel(s)}
 function specialResources(){const p=data.special?.potion,w=data.special?.weapon;return p||w?'<section class="special-inventory">'+(p?'<div>'+specialSkill({...p,kind:"potion"})+'<small>'+(p.used?"Sudah digunakan":"Siap digunakan dalam Battle")+'</small></div>':'')+(w?'<div>'+specialSkill({...w,kind:"weapon"})+'<small>'+(w.lost?"Hilang bersama "+esc(cardName(w.target)):"Dipasang pada "+esc(cardName(w.target)))+'</small></div>':'')+'</section>':""}
 function resourcesPage(s){return '<section class="resources-page"><div class="resource-strip">'+resourceOrder.map(k=>'<button class="resource-detail-row '+(!s.inventory[k]?"resource-zero":"")+'" data-action="help" data-value="'+k+'" aria-label="'+esc(resourceLabel(k)+" "+s.inventory[k])+'"><span>'+ico(k)+'<b>'+s.inventory[k]+'</b></span><small>'+esc(resourceLabel(k))+'</small></button>').join("")+'</div>'+specialResources()+partyContent(s)+'</section>'}
-function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.15.3</p>',null);sheet.scrollTop=0}
+function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.16.0</p>',null);sheet.scrollTop=0}
 let adventureScroll=0;
 const alignment=s=>s.deeds.good===s.deeds.bad?"neutral":s.deeds.good?"good":"bad";
 const potionEffects=s=>alignment(s)==="good"?"Protect saja":alignment(s)==="bad"?"Silence saja":"Protect dan Silence";
@@ -396,11 +397,12 @@ function drawJournal(){main.innerHTML=journalTabs()+(journalView==="knowledge"?m
 function memberName(id){const identity=state().identities?.[id];return cardName(id)+(identity?" ("+identityLabel(identity)+")":"")}
 function memberMarkup(id,identities=state().identities){const identity=identities?.[id];return '<span class="member-ref"><span class="member-name">'+esc(cardName(id))+'</span>'+(identity?' <span class="member-origin">('+esc(identityLabel(identity))+')</span>':'')+'</span>'}
 function memberList(ids,identities){return ids.map(id=>memberMarkup(id,identities)).join(", ")}
-function exitLabel(aid){return (aid==="toll"||aid==="river-crossing")?"Ditinggalkan":aid==="stay"?"Tinggal di desa":"Keluar dari rombongan"}
+function exitLabel(aid){if(aid==="mountain-slide")return "Gugur dalam longsoran";return (aid==="toll"||aid==="river-crossing")?"Ditinggalkan":aid==="stay"?"Tinggal di desa":"Keluar dari rombongan"}
 function eventRow(e){
  const title=e.kind==="timeout"?"Waktu Habis":e.kind==="route"?"Pilihan perjalanan":e.kind==="recruit"?"Perekrutan":e.kind==="retry_declined"?"Menerima kekalahan":e.title;
  const notes=[];
  if(e.battle)notes.push((e.retry?"Menolak Tumbang · ":"")+battleName(e.battle.outcome)+" · "+e.battle.totals.join(" : "));
+ if(e.mountain)for(const [i,r] of e.mountain.rounds.entries())notes.push("Longsoran "+(i+1)+": "+r.dice.join(", "));
  if(e.rolls?.length)notes.push("Dadu: "+e.rolls.join(", "));
  if(Object.keys(e.river?.rolls||{}).length)notes.push("Dadu: "+Object.entries(e.river.rolls).map(([id,n])=>cardName(id)+" "+n).join(", "));
 
@@ -443,11 +445,135 @@ if(s.status==="game_over"){main.innerHTML=gameOverMarkup(s);return}
 const initialHall=s.location==="01"&&s.elapsed===0&&s.status==="active"&&!revisited(s)&&!s.debug;
 main.innerHTML='<section class="story location-intro"><p>'+esc(s.location==="01"?hallIntro(s):data.story)+'</p>'+(initialHall?'<p>“Lihat jam di pojok kanan atas sana? Lima belas jam lagi naga datang. Kita harus menemukan cara menghentikannya, atau tamatlah kita.”</p>':"")+knowledgeEntry(s)+'</section>'+(s.status!=="active"?feedback():"");
 
-if(s.status!=="active"){main.innerHTML+='<section class="notice"><h2>'+({game_over:"Game Over",checkpoint:"Titik perjalanan tercapai",segment_complete:"Sungai tercapai",debug_complete:"Uji Battle selesai"}[s.status])+'</h2><p>'+ (s.status==="checkpoint"?"Bagian berikutnya belum tersedia. Progres tetap tersimpan.":s.status==="segment_complete"?"Kalian telah meninggalkan hutan. Petualangan belum berakhir.":s.status==="debug_complete"?"Hasil ini terpisah dari perjalanan normal.":"Perjalanan berakhir.")+'</p><button data-action="restart">Mulai lagi</button></section>';return}
+if(s.status!=="active"){main.innerHTML+='<section class="notice"><h2>'+({game_over:"Game Over",checkpoint:"Titik perjalanan tercapai",segment_complete:"Sungai tercapai",debug_complete:"Uji Battle selesai"}[s.status])+'</h2><p>'+ (s.status==="checkpoint"?(s.mountain_complete&&s.location==="20"?"Kalian telah mencapai pintu utama Sarang Naga. Perjalanan belum berakhir; progres tersimpan.":"Bagian berikutnya belum tersedia. Progres tetap tersimpan."):s.status==="segment_complete"?"Kalian telah meninggalkan hutan. Petualangan belum berakhir.":s.status==="debug_complete"?"Hasil ini terpisah dari perjalanan normal.":"Perjalanan berakhir.")+'</p><button data-action="restart">Mulai lagi</button></section>';return}
 if(s.pending){main.innerHTML+='<section class="notice"><h2>'+esc(pendingTitle(s.pending.title)||"Hasil Perekrutan")+'</h2><p>Selesaikan pilihan lanjutan.</p><button class="primary" data-action="pending">Lanjutkan</button></section>';return}
+if(data.mountain){main.innerHTML+=mountainLanding();return}
 if(data.river){main.innerHTML+=riverLanding();return}
 if(data.encounter){main.innerHTML+='<section class="story"><h2>'+esc(data.encounter.title)+'</h2>'+encounterStory()+'</section>';}
 main.innerHTML+=activityList(data.activities);
+}
+
+/* Mountain uses the river's direct selection and saved engine evidence. */
+icons["mountain-dodge"]='<path d="M4 18v-5a6 6 0 0 1 6-6h10m-5-5 5 5-5 5"/>';
+icons["mountain-swap"]='<path d="M4 7h16m-4-4 4 4-4 4M20 17H4m4-4-4 4 4 4"/>';
+let mountSelect=null,mountArm=null;
+function mountainLanding(){
+ const started=data.mountain.phase!=="start";
+ return '<button class="activity-row" data-action="mountain-open"><span class="row"><h3>Longsoran Batu</h3><span class="amount">'+(started?'':ico("time")+'1 Time')+'</span></span><span class="flavor">'+(started?"Lanjutkan pendakian.":"Lindungi rombongan dari batu yang berjatuhan.")+'</span></button>';
+}
+function mountainRock(){return '<span class="mountain-rock" aria-hidden="true"></span>'}
+function mountainBoard(v,animate=false,rolling=false){
+ const phase=v.phase, form=phase==="form", scout=phase==="scout", adapt=phase==="adapt", result=phase==="result";
+ const selected=mountSelect;
+ const mode=(spec)=>spec.mode==="hold"?"protect":spec.mode==="dodge"?"mountain-dodge":"";
+ const label=(spec)=>spec.mode==="hold"?"Tahan":spec.mode==="dodge"?"Hindar":"";
+ const eligible=(i)=>adapt&&!rolling&&selected!=null&&i!==selected%5;
+ const die=(n,i)=>'<button class="mountain-die '+(eligible(i)?"selected":"")+'" data-action="mountain-die" data-value="'+i+'" aria-label="'+esc(n==null?'Intai kolom '+(i+1):'Batu '+n+' kolom '+(i+1))+'" '+((scout&&mountArm==="information"&&n==null&&v.inventory.information>0)||eligible(i)?'':'disabled')+'>'+ (rolling&&n!=null?'?':n??'?')+'</button>';
+ const tile=(cid,i)=>{
+  const spec=cid?v.specs[cid]:null,card=cid?currentCard(cid):null,p=cid?v.preview[cid]:null,boost=cid&&v.boosts.includes(cid);
+  const canMagic=adapt&&!rolling&&spec?.magic&&v.inventory.potion>0&&!v.swaps.some(s=>s.id===cid);
+  const enabled=(form&&(mountArm!=="potion"||(cid&&(boost||v.inventory.potion>0))))||canMagic;
+  const selectedClass=selected===i?' selected':canMagic?' mountain-magic-ready':'';
+  const faded=adapt&&selected!=null&&!canMagic&&selected!==i?' mountain-muted':'';
+  const status=p&&!rolling&&!animate&&(form||adapt||result)?(p.alive?" safe":" dead"):"";
+  const outcome=p&&!rolling&&!animate&&(form||adapt||result)?'<span class="mountain-outcome">'+ico(p.alive?"check":"cross")+'</span>':'';
+  return '<button class="card mountain-card'+selectedClass+faded+status+(cid?'':' mountain-empty')+'" data-action="mountain-slot" data-value="'+i+'" '+(enabled?'':'disabled')+' aria-label="'+esc(cid?memberName(cid)+' Power '+(spec.raw+Number(boost))+(label(spec)?' '+label(spec):'')+(spec.magic?' Tukar':'')+(spec.tie?' Selamat jika Power sama dengan batu':'')+(p&&!animate&&!rolling?(p.alive?' Selamat':' Gugur'):''):'Slot kosong '+(i+1))+'" aria-pressed="'+(selected===i)+'">'+(cid?'<span class="mountain-power">'+(result&&!animate&&p?p.remaining:spec.raw+Number(boost))+(boost?'<small>+1'+ico("potion")+'</small>':'')+'</span><span class="name">'+esc(card.name)+'</span><span class="identity">'+esc(identityLabel(state().identities?.[cid]||""))+'</span><span class="mountain-abilities">'+(mode(spec)?ico(mode(spec)):'')+(spec.magic?ico("mountain-swap"):'')+outcome+'</span>':'<span>–</span>')+'</button>';
+ };
+ const residual=i=>{const cid=v.board[i],p=cid?v.preview[cid]:null;return '<div class="mountain-residual">'+(rolling||animate?'':p?p.residual:v.dice[i]??'')+'</div>'};
+ const tools='<div class="mountain-tools"><button data-action="mountain-arm" data-value="information" aria-pressed="'+(mountArm==="information")+'" class="'+(mountArm==="information"?"selected":"")+'" '+(scout&&v.inventory.information&&v.dice.includes(null)?'':'disabled')+'>'+ico("information")+' '+v.inventory.information+'</button><button data-action="mountain-arm" data-value="potion" aria-pressed="'+(mountArm==="potion")+'" class="'+(mountArm==="potion"?"selected":"")+'" '+(form&&(v.inventory.potion||v.boosts.length)?'':'disabled')+'>'+ico("potion")+' '+v.inventory.potion+'</button><span class="amount">'+ico("party")+v.board.filter(Boolean).length+'</span><span>Ronde '+v.round+'/2</span></div>';
+ const legend='<div class="river-legend mountain-legend" role="list" aria-label="Arti ikon">'+[["protect","Tahan"],["mountain-dodge","Hindar"],["mountain-swap","Tukar"],["potion","Potion"],["information","Information"]].map(([kind,name])=>'<span role="listitem">'+ico(kind)+esc(name)+'</span>').join("")+'</div>';
+ const instruction=scout?(mountArm==="information"?"Ketuk dadu tertutup.":"Gunakan Information untuk membuka dadu."):form?(mountArm==="potion"?"Ketuk kartu untuk menambah atau membatalkan +1 Power.":selected!=null?"Pilih posisi tujuan.":"Ketuk kartu, lalu posisi tujuan."):adapt?(selected!=null?"Pilih dadu yang ingin ditukar.":"Ketuk Magic untuk menukar batu (1 Potion)."):"";
+ let board='<div class="mountain-board" aria-label="Papan longsoran">'+Array.from({length:5},(_,i)=>'<div class="mountain-lane" data-lane="'+i+'">'+die(v.dice[i],i)+'<div class="mountain-rocks">'+(rolling?'':Array.from({length:v.dice[i]||0},mountainRock).join(""))+'</div>'+tile(v.board[i],i)+residual(i)+tile(v.board[i+5],i+5)+'</div>').join("")+'</div>';
+ const known=Object.values(v.preview), complete=!v.dice.includes(null);
+ let summary=(!animate&&!rolling&&complete&&(adapt||result))?'<p class="mountain-summary" role="status">'+ico("check")+' '+known.filter(x=>x.alive).length+' selamat · '+ico("cross")+' '+known.filter(x=>!x.alive).length+' gugur</p>':'';
+ if(result&&!animate){const dead=v.board.filter(cid=>cid&&!v.preview[cid].alive);if(dead.length)summary+='<p class="mountain-loss">Gugur: '+memberList(dead)+'</p>'}
+ return tools+(result?'':legend+'<p class="mountain-instruction" role="status">'+esc(instruction)+'</p>')+board+summary;
+}
+function showMountain(animation=""){
+ const v=data.mountain;if(!v)return;
+ const m=modal={type:"mountain",finished:false};
+ if(v.phase==="start"){
+  show("Longsoran Batu",storyText("Batu-batu mulai berjatuhan dari lereng. Rombongan harus bertahan melewati dua longsoran.")+'<p>Power harus lebih besar dari jumlah batu. Tank dan Melee selamat jika sama. Tank/Protect menahan semua batu; Agility menghindar jika tidak menahan. Sisa batu mengenai anggota di bawah.</p><p class="muted">1 Time · 2 ronde</p>'+(state().elapsed+1>=15?'<p class="river-warning">Waktu akan habis sebelum pendakian.</p>':'')+'<button class="primary mountain-next" data-action="mountain-start">Mulai Pendakian</button>',null);return;
+ }
+ const result=v.phase==="result", rolling=animation==="roll", falling=animation==="resolve";
+ const motion=(rolling||falling)&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ m.animating=motion;
+ const next={scout:["form","Susun Formasi"],form:["roll","Lempar Dadu"],adapt:["resolve","Hadapi Longsoran"],result:["next","Lanjutkan"]}[v.phase];
+ const header=result?"Longsoran "+v.round:"Longsoran Batu";
+ function markup(animated=false){
+  return mountainBoard(v,animated&&falling,animated&&rolling)+(v.phase==="adapt"&&v.swaps.length&&!animated?'<button class="mountain-undo" data-action="mountain-undo">↶ Undo</button>':'')+
+   '<button class="primary mountain-next" data-action="mountain-'+next[0]+'" '+(animated?'disabled':'')+'>'+next[1]+'</button>';
+ }
+ show(header,markup(motion)+(motion?'<button class="mountain-next" data-action="resolution-skip">Lewati animasi</button>':''),null,false,false);
+ sheet.classList.add("mountain-sheet");
+ if(!motion)return;
+ const valid=()=>modal===m&&sheet.open&&!m.finished;
+ const finish=()=>{if(!valid())return;m.finished=true;showMountain()};
+ m.finish=finish;
+ const lanes=[...sheet.querySelectorAll(".mountain-lane")];
+ if(rolling){
+  // Never animate an Information die a second time.
+  const prev=mMountainKnown;
+  lanes.forEach((lane,i)=>{if(prev[i]!=null){lane.querySelector(".mountain-die").textContent=v.dice[i];lane.querySelector(".mountain-rocks").innerHTML=Array.from({length:v.dice[i]},mountainRock).join("")}});
+  lanes.forEach((lane,i)=>{if(prev[i]!=null)return;setTimeout(()=>{if(!valid())return;const die=lane.querySelector(".mountain-die");die.textContent=v.dice[i];lane.querySelector(".mountain-rocks").innerHTML=Array.from({length:v.dice[i]},mountainRock).join("");die.animate([{transform:"scale(.82)"},{transform:"scale(1)"}],{duration:180});},i*180)});
+  setTimeout(finish,1080);return;
+ }
+ // Animate an engine-confirmed column; cosmetic counters never mutate state.
+ lanes.forEach((lane,col)=>setTimeout(()=>{
+  if(!valid())return;
+  lane.classList.add("mountain-impact");
+  const rocks=[...lane.querySelectorAll(".mountain-rock")],tiles=[...lane.querySelectorAll(".mountain-card")];
+  const top=v.board[col]?v.preview[v.board[col]]:null;
+  const residual=top?top.residual:rocks.length;
+  rocks.forEach((rock,j)=>{
+   const origin=rock.getBoundingClientRect().top,y1=tiles[0].getBoundingClientRect().top-origin+12,y2=tiles[1].getBoundingClientRect().top-origin+12;
+   const passes=j<residual;
+   const frames=passes?[{transform:"translateY(0)",opacity:1,offset:0},{transform:"translateY("+y1+"px)",opacity:1,offset:.45},{transform:"translateY("+y2+"px)",opacity:1,offset:.92},{transform:"translateY("+y2+"px)",opacity:0,offset:1}]:[{transform:"translateY(0)",opacity:1},{transform:"translateY("+y1+"px)",opacity:1},{transform:"translateY("+y1+"px)",opacity:0}];
+   rock.animate(frames,{duration:passes?540:260,delay:j*12,fill:"forwards"});
+  });
+  for(let row=0;row<2;row++){
+   const cid=v.board[col+row*5],tile=tiles[row],p=cid?v.preview[cid]:null,delay=row*290;
+   if(!p)continue;
+   setTimeout(()=>{if(!valid())return;if(p.incoming>0)tile.classList.add(p.mode==="hold"?"mountain-hold":p.mode==="dodge"?"mountain-dodge":"mountain-hit");
+    const power=tile.querySelector(".mountain-power");
+    for(let j=1;j<=p.power-p.remaining;j++)setTimeout(()=>{if(valid())power.textContent=p.power-j},j*24);
+    tile.classList.add(p.alive?"safe":"dead");tile.querySelector(".mountain-abilities").insertAdjacentHTML("beforeend",'<span class="mountain-outcome">'+ico(p.alive?"check":"cross")+'</span>');
+    if(row===0)lane.querySelector(".mountain-residual").textContent=p.residual;
+   },delay+220);
+  }
+ },col*610));
+ setTimeout(finish,5*610+430);
+}
+let mMountainKnown=[];
+async function mountainClick(action,value){
+ const v=data.mountain;if(!v||modal?.type==="mountain"&&modal.animating)return;
+ if(action==="mountain-open"){mountSelect=null;mountArm=null;showMountain();return}
+ if(action==="mountain-arm"){mountArm=mountArm===value?null:value;mountSelect=null;showMountain();return}
+ let op=null,i=Number(value);
+ if(action==="mountain-slot"){
+  const cid=v.board[i];
+  if(v.phase==="form"){
+   if(mountArm==="potion"){if(cid)op={kind:"boost",id:cid}}
+   else if(mountSelect===i){mountSelect=null;showMountain();return}
+   else if(mountSelect!=null){op={kind:"move",a:mountSelect,b:i}}
+   else if(cid){mountSelect=i;showMountain();return}
+  }else if(v.phase==="adapt"&&cid&&v.specs[cid].magic){mountSelect=mountSelect===i?null:i;showMountain();return}
+ }else if(action==="mountain-die"){
+  if(v.phase==="scout"&&mountArm==="information")op={kind:"scout",col:i};
+  if(v.phase==="adapt"&&mountSelect!=null)op={kind:"swap",id:v.board[mountSelect],col:i};
+ }else{
+  const kind=action.slice("mountain-".length);
+  if(["start","form","roll","undo","resolve","next"].includes(kind))op={kind};
+ }
+ if(!op)return;
+ if(op.kind==="roll")mMountainKnown=[...v.dice];
+ await run(async()=>{
+  const d=await rpc("mountain",{state:state(),revision:state().revision,operation:op});
+  mountSelect=null;if(!["boost","scout"].includes(op.kind))mountArm=null;
+  data=d;const saved=persist();render();
+  if(!data.mountain){close();window.scrollTo(0,0);return}
+  showMountain(saved?op.kind:"");
+ });
 }
 
 function riverLanding(){
@@ -582,7 +708,7 @@ async function riverClick(action,value){
   data=d;persist();render();showRiver(cmd!=="river_commit");
  })
 }
-function close(){riverClear();modal=null;sheet.classList.remove("resolution-sheet");sheet.close()}
+function close(){sheet.classList.remove("mountain-sheet");riverClear();modal=null;sheet.classList.remove("resolution-sheet");sheet.close()}
 function show(title,html,confirm,disabled=false,cancel=true){const active=document.activeElement, restore=sheet.open&&sheet.contains(active)&&active.dataset.action?{action:active.dataset.action,value:active.dataset.value}:null;const scroll=sheet.scrollTop;sheet.classList.toggle("activity-sheet",modal?.type==="activity");sheet.innerHTML='<div class="sheethead"><h2 id="sheet-title">'+esc(title)+'</h2>'+(cancel?'<button data-action="close" aria-label="Tutup">×</button>':'')+'</div>'+html+'<div id="modal-error" class="error" role="alert"></div><div class="sheetfoot">'+(confirm?'<button class="primary" data-action="confirm" '+(disabled?"disabled":"")+'>'+esc(confirm)+((modal?.type==="pending"&&state().pending?.kind==="route"||modal?.type==="activity"&&modal.stage==="form"&&modal.a.variants[modal.index].move||modal?.type==="outcome"&&state().last?.origin!==state().location)?ico("travel"):"")+'</button>':'')+'</div>';if(!sheet.open)sheet.showModal();else if(restore){const next=[...sheet.querySelectorAll('[data-action]')].find(el=>el.dataset.action===restore.action&&el.dataset.value===restore.value&&!el.disabled);if(next){next.focus({preventScroll:true});sheet.scrollTop=scroll}}}
 function lockedDetails(v){return summary(v,modal?.aid||"")}
 function openActivity(a){if(a.id==="event.ignore"){modal={type:"activity",a,index:0,inputs:{},deploy:[],potions:[],stage:"form"};commitModal();return}let i=a.variants.findIndex(v=>v.available);if(i<0){modal={type:'locked',aid:a.id};let n=narr(a.id);show(a.title,storyText((a.variants[0]?.tracker?.limit!=null&&a.variants[0].tracker.used>=a.variants[0].tracker.limit)||performed(a.id)?opportunity(a,n):n?.obstacle?.default||a.flavor||'')+'<hr class="sheet-divider"><div class="locked-details">'+a.variants.map(v=>(a.variants.length>1?'<strong class="decision-variant">'+esc(v.label)+'</strong>':'')+lockedDetails(v)).join('')+'</div>',null);return}modal={type:"activity",a,index:i,inputs:{},deploy:[],potions:[],stage:"form"};initVariant()}
@@ -748,12 +874,13 @@ async function confirm(){let m=modal;if(m.type==="resolution"){acknowledgeResolu
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function toggle(arr,x,max){let i=arr.indexOf(x);if(i>=0)arr.splice(i,1);else if(arr.length<max)arr.push(x)}
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches('.activity-row[role="button"]')){e.preventDefault();if(!e.repeat)e.target.click()}});
-document.addEventListener("click",async e=>{let b=e.target.closest("[data-action]");if(!b||b.disabled||busy)return;let a=b.dataset.action,v=b.dataset.value;if(a.startsWith("river-")){await riverClick(a,v);return}if(a==="volunteer"){toggle(selectedVolunteers,v,3);saveSetup();renderSetup();main.querySelector('[data-action="volunteer"][data-value="'+CSS.escape(v)+'"]')?.focus({preventScroll:true});return}if(a==="resource-tab"){resourceView=v;render();main.querySelector('[data-action="resource-tab"][data-value="'+v+'"]')?.focus({preventScroll:true});return}if(a==="adventure-return"){if(tab==="journal")navigateJournal(false);return}if(a==="journal-open"){if(sheet.open)close();navigateJournal(true);return}if(a==="primary-tab"){navigateView(v);return}if(a==="journal-back"){navigateJournal(false);return}if(a==="help"){showHelp(v);return}if(a==="session-menu"){openSessionMenu();return}if(a==="journal-view"){journalView=v;drawJournal();main.querySelector('[data-action="journal-view"][data-value="'+v+'"]')?.focus({preventScroll:true});return}if(a==="knowledge-list"||a==="knowledge-back"){openKnowledgeList();return}if(a==="knowledge-question"){if(modal?.type==="knowledge-list"&&locationTopics(state().location).includes(v))openKnowledge(v,state().location,"npc");return}if(a==="knowledge-recall"){const saved=savedKnowledge();if(Object.hasOwn(saved,v))openKnowledge(knowledgeTopicId(v),saved[v],"memory");return}if(a==="knowledge-save"){toggleKnowledge();return}if(a==="shuffle-nine"){shuffleNine();return}if(a==="setup-tab"){setupView=v==="stats"?"stats":"cards";saveSetup();renderSetup();main.querySelector('[data-action="setup-tab"][data-value="'+setupView+'"]')?.focus({preventScroll:true});return}if(a==="draw-three"){await revealParty();return}if(a==="debug"){await startRun(v);return}if(a==="restart"){requestRestart();return}if(a==="restart-cancel"){close();return}if(a==="restart-confirm"){newAdventure();return}if(a==="activity"){openActivity(data.activities.find(a=>a.id===v));return}if(a==="pending"){modal={type:"pending",selected:[]};drawModal();return}if(a==="result"){modal={type:"result"};drawModal();return}if(a==="close"){if(modal?.type==="river-board"&&data.river?.phase==="plan"){await riverClick("river-cancel");return}const eventAction=modal?.a?.id?.startsWith("event.")||modal?.aid?.startsWith("event.");close();if(eventAction&&data.encounter)showEncounter();return}if(a==="resolution-skip"){modal?.finish?.();return}if(a==="confirm"){await confirm();return}if(a==="rewind-locked"){modal={type:"locked-rewind"};show("Memutar Takdir",storyText(memory().rewind_used?"Kesempatan ini sudah digunakan.":"Belum ada titik perjalanan sebelumnya yang dapat dituju."),null);return}if(a==="rewind-open"){modal={type:"rewind",target:null};drawRewind();return}if(a==="rewind-select"){modal.target=Number(v);drawRewind();return}if(a==="rewind-confirm"){await run(async()=>{const d=await rpc("rewind",{state:state(),target:modal.target,revision:state().revision});close();journalMember="";tab="adventure";setData(d);showOutcome();window.scrollTo(0,0)});return}if(a==="retry-accept"||a==="retry-decline"){await run(async()=>{const d=await rpc("retry_decision",{state:state(),accept:a==="retry-accept",revision:state().revision});close();setData(d)});if(state().pending?.accepted){modal={type:"pending"};drawModal()}else window.scrollTo(0,0);return}if(a==="choose-potion"){const m=modal;await run(async()=>{m.inspect=await rpc("inspect",{state:state(),aid:m.a.id,index:m.index,deploy:m.deploy});m.stage="potion";drawModal();sheet.scrollTop=0});return}if(!modal)return;if(a==="variant"){modal.index=Number(v);await initVariant();return}if(a==="special-skill"){modal.inputs.special_skill=v}if(a==="special-owner"){modal.inputs.special_owner=v}if(a==="special-target"){const m=modal,target=m.inputs.special_target?.join()===v?null:v.split(",").map(Number);await run(async()=>{const preview=await rpc("inspect",{state:state(),aid:m.a.id,index:m.index,deploy:m.deploy,special_target:target});m.inputs.special_target=target;m.inspect=preview;m.potions=[];drawModal()});return}if(a==="recruit"){const opt=modal.a.variants[modal.index];if(opt.repeat?.kind==="hire")toggle(modal.inputs.recruit,v,modal.inputs.count);else modal.inputs.recruit=modal.inputs.recruit[0]===v?[]:[v]}if(a==="sacrifice")toggle(modal.inputs.selection,v,modal.a.variants[modal.index].selection.max);if(a==="pending-route"){modal.selected=[Number(v)];await confirm();return}if(a==="direct-route"){modal.inputs.destination=v;if(consequence(modal).valid)await confirm();return}if(a==="optional"){modal.inputs.free_bonus=v==="free";modal.inputs.bonus=v==="paid"}if(a==="step"){const [k,d]=v.split(":");const opt=modal.a.variants[modal.index];if(k==="count"){modal.inputs.count=Math.max(1,Math.min(opt.nmax,modal.inputs.count+Number(d)));if(opt.repeat?.kind==="hire")modal.inputs.recruit=modal.inputs.recruit.filter(id=>opt.choices.slice(0,modal.inputs.count+2).includes(id)).slice(0,modal.inputs.count)}else modal.inputs.exchange[Number(k)]=Math.max(0,Math.min(opt.exchange[Number(k)].max??999,modal.inputs.exchange[Number(k)]+Number(d)))}if(a==="destination")modal.inputs.destination=v;if(a==="back-deploy"){const m=modal;await run(async()=>{const preview=await rpc("inspect",{state:state(),aid:m.a.id,index:m.index});if(modal===m){m.inspect=preview;m.stage="deploy";m.potions=[];m.inputs.special_target=null;drawModal();sheet.scrollTop=0;sheet.querySelector('[data-action="deploy"][aria-pressed="true"]')?.focus({preventScroll:true})}});return}if(a==="deploy")toggle(modal.deploy,v,3);if(a==="pending-select")toggle(modal.selected,v,state().pending.count);if(a==="potion"){let [effect,pos]=v.split(":");modal.potions.push([effect,pos.split(",").map(Number)])}if(a==="unpot")modal.potions=modal.potions.filter(p=>p[1].join()!==v);drawModal()});
+document.addEventListener("click",async e=>{let b=e.target.closest("[data-action]");if(!b||b.disabled||busy)return;let a=b.dataset.action,v=b.dataset.value;if(a.startsWith("mountain-")){await mountainClick(a,v);return}if(a.startsWith("river-")){await riverClick(a,v);return}if(a==="volunteer"){toggle(selectedVolunteers,v,3);saveSetup();renderSetup();main.querySelector('[data-action="volunteer"][data-value="'+CSS.escape(v)+'"]')?.focus({preventScroll:true});return}if(a==="resource-tab"){resourceView=v;render();main.querySelector('[data-action="resource-tab"][data-value="'+v+'"]')?.focus({preventScroll:true});return}if(a==="adventure-return"){if(tab==="journal")navigateJournal(false);return}if(a==="journal-open"){if(sheet.open)close();navigateJournal(true);return}if(a==="primary-tab"){navigateView(v);return}if(a==="journal-back"){navigateJournal(false);return}if(a==="help"){showHelp(v);return}if(a==="session-menu"){openSessionMenu();return}if(a==="journal-view"){journalView=v;drawJournal();main.querySelector('[data-action="journal-view"][data-value="'+v+'"]')?.focus({preventScroll:true});return}if(a==="knowledge-list"||a==="knowledge-back"){openKnowledgeList();return}if(a==="knowledge-question"){if(modal?.type==="knowledge-list"&&locationTopics(state().location).includes(v))openKnowledge(v,state().location,"npc");return}if(a==="knowledge-recall"){const saved=savedKnowledge();if(Object.hasOwn(saved,v))openKnowledge(knowledgeTopicId(v),saved[v],"memory");return}if(a==="knowledge-save"){toggleKnowledge();return}if(a==="shuffle-nine"){shuffleNine();return}if(a==="setup-tab"){setupView=v==="stats"?"stats":"cards";saveSetup();renderSetup();main.querySelector('[data-action="setup-tab"][data-value="'+setupView+'"]')?.focus({preventScroll:true});return}if(a==="draw-three"){await revealParty();return}if(a==="debug"){await startRun(v);return}if(a==="restart"){requestRestart();return}if(a==="restart-cancel"){close();return}if(a==="restart-confirm"){newAdventure();return}if(a==="activity"){openActivity(data.activities.find(a=>a.id===v));return}if(a==="pending"){modal={type:"pending",selected:[]};drawModal();return}if(a==="result"){modal={type:"result"};drawModal();return}if(a==="close"){if(modal?.type==="river-board"&&data.river?.phase==="plan"){await riverClick("river-cancel");return}const eventAction=modal?.a?.id?.startsWith("event.")||modal?.aid?.startsWith("event.");close();if(eventAction&&data.encounter)showEncounter();return}if(a==="resolution-skip"){modal?.finish?.();return}if(a==="confirm"){await confirm();return}if(a==="rewind-locked"){modal={type:"locked-rewind"};show("Memutar Takdir",storyText(memory().rewind_used?"Kesempatan ini sudah digunakan.":"Belum ada titik perjalanan sebelumnya yang dapat dituju."),null);return}if(a==="rewind-open"){modal={type:"rewind",target:null};drawRewind();return}if(a==="rewind-select"){modal.target=Number(v);drawRewind();return}if(a==="rewind-confirm"){await run(async()=>{const d=await rpc("rewind",{state:state(),target:modal.target,revision:state().revision});close();journalMember="";tab="adventure";setData(d);showOutcome();window.scrollTo(0,0)});return}if(a==="retry-accept"||a==="retry-decline"){await run(async()=>{const d=await rpc("retry_decision",{state:state(),accept:a==="retry-accept",revision:state().revision});close();setData(d)});if(state().pending?.accepted){modal={type:"pending"};drawModal()}else window.scrollTo(0,0);return}if(a==="choose-potion"){const m=modal;await run(async()=>{m.inspect=await rpc("inspect",{state:state(),aid:m.a.id,index:m.index,deploy:m.deploy});m.stage="potion";drawModal();sheet.scrollTop=0});return}if(!modal)return;if(a==="variant"){modal.index=Number(v);await initVariant();return}if(a==="special-skill"){modal.inputs.special_skill=v}if(a==="special-owner"){modal.inputs.special_owner=v}if(a==="special-target"){const m=modal,target=m.inputs.special_target?.join()===v?null:v.split(",").map(Number);await run(async()=>{const preview=await rpc("inspect",{state:state(),aid:m.a.id,index:m.index,deploy:m.deploy,special_target:target});m.inputs.special_target=target;m.inspect=preview;m.potions=[];drawModal()});return}if(a==="recruit"){const opt=modal.a.variants[modal.index];if(opt.repeat?.kind==="hire")toggle(modal.inputs.recruit,v,modal.inputs.count);else modal.inputs.recruit=modal.inputs.recruit[0]===v?[]:[v]}if(a==="sacrifice")toggle(modal.inputs.selection,v,modal.a.variants[modal.index].selection.max);if(a==="pending-route"){modal.selected=[Number(v)];await confirm();return}if(a==="direct-route"){modal.inputs.destination=v;if(consequence(modal).valid)await confirm();return}if(a==="optional"){modal.inputs.free_bonus=v==="free";modal.inputs.bonus=v==="paid"}if(a==="step"){const [k,d]=v.split(":");const opt=modal.a.variants[modal.index];if(k==="count"){modal.inputs.count=Math.max(1,Math.min(opt.nmax,modal.inputs.count+Number(d)));if(opt.repeat?.kind==="hire")modal.inputs.recruit=modal.inputs.recruit.filter(id=>opt.choices.slice(0,modal.inputs.count+2).includes(id)).slice(0,modal.inputs.count)}else modal.inputs.exchange[Number(k)]=Math.max(0,Math.min(opt.exchange[Number(k)].max??999,modal.inputs.exchange[Number(k)]+Number(d)))}if(a==="destination")modal.inputs.destination=v;if(a==="back-deploy"){const m=modal;await run(async()=>{const preview=await rpc("inspect",{state:state(),aid:m.a.id,index:m.index});if(modal===m){m.inspect=preview;m.stage="deploy";m.potions=[];m.inputs.special_target=null;drawModal();sheet.scrollTop=0;sheet.querySelector('[data-action="deploy"][aria-pressed="true"]')?.focus({preventScroll:true})}});return}if(a==="deploy")toggle(modal.deploy,v,3);if(a==="pending-select")toggle(modal.selected,v,state().pending.count);if(a==="potion"){let [effect,pos]=v.split(":");modal.potions.push([effect,pos.split(",").map(Number)])}if(a==="unpot")modal.potions=modal.potions.filter(p=>p[1].join()!==v);drawModal()});
 function confirmRestart(){return window.confirm("Akhiri sesi ini dan mulai petualangan baru?")}
-sheet.addEventListener("cancel",e=>{if(modal?.type?.startsWith("river-")&&modal.type!=="river-departure"){e.preventDefault();if(!busy&&data.river?.phase==="plan"&&modal.type==="river-board")riverClick("river-cancel");return}if(busy||modal?.type==="pending"||modal?.type==="resolution"||modal?.retry){e.preventDefault();return}modal=null});
+sheet.addEventListener("cancel",e=>{if(modal?.type==="mountain"&&data.mountain?.phase!=="start"){e.preventDefault();return}if(modal?.type?.startsWith("river-")&&modal.type!=="river-departure"){e.preventDefault();if(!busy&&data.river?.phase==="plan"&&modal.type==="river-board")riverClick("river-cancel");return}if(busy||modal?.type==="pending"||modal?.type==="resolution"||modal?.retry){e.preventDefault();return}modal=null});
 sheet.addEventListener("input",e=>{if(!modal||modal.type!=="activity")return;let x=e.target;if(x.id==="bonus"){modal.inputs.bonus=x.checked;drawModal()}if(x.id==="rush"){modal.inputs.rush=x.checked;drawModal()}});
 
-(async()=>{try{cards=await rpc("catalog");byId=Object.fromEntries(cards.map(c=>[c.id,c]));$("loading").classList.add("hidden");let saved=null;try{saved=localStorage.getItem(key)}catch(e){};if(saved){try{const stored=JSON.parse(saved),presentation=stored._resolution;delete stored._resolution;data=await rpc("screen",{state:stored});render();if(presentation===state().revision&&hasResolution(state()))showResolution(true);else if(state().pending){modal={type:"pending",selected:[]};drawModal()}else if(data.river&&["reveal","rescue"].includes(data.river.phase))showRiver(true);else if(data.encounter)showEncounter()}catch(e){$("loading").classList.remove("hidden");$("loading").innerHTML='<h2>Progres tidak dapat dibuka</h2><p>'+esc(e.message)+'</p><button id="discard">Hapus progres dan mulai baru</button>';$("discard").onclick=()=>{if(confirmRestart()){localStorage.removeItem(key);clearSetup();location.reload()}}}}else await resumeSetup()}catch(e){$("loading").innerHTML='<h2>Game gagal dimuat</h2><p class="error">'+esc(e.message)+'</p><p>Periksa koneksi internet, lalu muat ulang halaman.</p>'}})();
+(async()=>{try{cards=await rpc("catalog");byId=Object.fromEntries(cards.map(c=>[c.id,c]));$("loading").classList.add("hidden");let saved=null;try{saved=localStorage.getItem(key)}catch(e){};if(saved){try{const stored=JSON.parse(saved),presentation=stored._resolution;delete stored._resolution;data=await rpc("screen",{state:stored});render();if(presentation===state().revision&&hasResolution(state()))showResolution(true);else if(state().pending){modal={type:"pending",selected:[]};drawModal()}else if(data.mountain&&data.mountain.phase!=="start")showMountain();else if(data.river&&["reveal","rescue"].includes(data.river.phase))showRiver(true);else if(data.encounter)showEncounter()}catch(e){$("loading").classList.remove("hidden");$("loading").innerHTML='<h2>Progres tidak dapat dibuka</h2><p>'+esc(e.message)+'</p><button id="discard">Hapus progres dan mulai baru</button>';$("discard").onclick=()=>{if(confirmRestart()){localStorage.removeItem(key);clearSetup();location.reload()}}}}else await resumeSetup()}catch(e){$("loading").innerHTML='<h2>Game gagal dimuat</h2><p class="error">'+esc(e.message)+'</p><p>Periksa koneksi internet, lalu muat ulang halaman.</p>'}})();
+
 
 
 

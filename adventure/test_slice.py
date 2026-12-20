@@ -16,7 +16,7 @@ class SliceTest(unittest.TestCase):
         s=d.new(deck(),1);self.assertEqual((len(s["party"]),len(s["pool"]),s["elapsed"],s["location"]),(3,6,0,"01"));self.assertEqual(d.new(deck(),1),s)
     def test_catalog(self):self.assertEqual(len(d.catalog()),188)
     def test_topology(self):
-        self.assertEqual(len(LOC),19)
+        self.assertEqual(len(LOC),20)
         self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),44)
         for k in LOC:
             for a in LOC[k][2]:

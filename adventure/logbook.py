@@ -53,6 +53,9 @@ def event_text(e,identities,names):
             if r["rescued"]:text+=" "+sentence("Kami menyelamatkan "+join([member(i,identities,names) for i in r["rescued"]]))
             if r["swept_away"]:text+=" "+sentence(join([member(i,identities,names) for i in r["swept_away"]])+" hilang terseret arus")
             removed=[member(i,identities,names) for i in r["left_behind"]]
+    elif aid=="mountain-slide":
+        text="Kami menghadapi longsoran di jalur pendakian."
+        if removed:text+=" "+sentence(join(removed)+" gugur tertimpa batu");removed=[]
     elif e.get("battle"):
         b=e["battle"];who=[member(i,identities,names) for i in b.get("participants",[])]
         subject=join(who) if who else "Kami"
@@ -127,4 +130,5 @@ def compose(memory,identities,names):
         visited.add(origin);visited.add(dest)
     flush_moves()
     return blocks
+
 
