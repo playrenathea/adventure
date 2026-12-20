@@ -380,7 +380,7 @@ try {
   assert.equal(await legend.locator('.ico-river-help').getAttribute("stroke-width"),"2");
   const helpSvg=await legend.locator('.ico-river-help').innerHTML();
   assert.equal(await riverAction("carry",riverParty[0]).locator(".ico-river-help").innerHTML(),helpSvg);
-  assert(await legend.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert(await legend.evaluate(el=>el.scrollWidth<=el.clientWidth+1&&el.getBoundingClientRect().height<=40));
   assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   assert.equal(await page.locator(".river-card .role").count(),0);
   assert.equal(await page.locator(".river-card .identity").count(),3);
