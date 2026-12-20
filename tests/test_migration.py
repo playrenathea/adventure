@@ -9,7 +9,8 @@ class MigrationTest(unittest.TestCase):
         self.assertEqual(set(list(LOC)[:10]),set(list(b["LOC"])[:10])) # v0.6.0 intentionally changes village declarations; exact topology tested separately
         self.assertEqual(TRAINING,b["TRAINING"])
         self.assertNotIn("15",NEXT)
-        self.assertEqual(set(NEXT),{"17","18","19","20"})\n        self.assertEqual(PAGES["16"]["kind"],"location")
+        self.assertEqual(set(NEXT),{"17","18","19","20"})
+        self.assertEqual(PAGES["16"]["kind"],"location")
     def test_narrative_coverage(self):
         n=narrative_pack()["locations"]
         self.assertEqual(len(PAGES),20)
