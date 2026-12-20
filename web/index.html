@@ -240,5 +240,37 @@ body:has(.primary-nav:not([hidden])) .wrap{padding-bottom:85px}
 .knowledge-bookmark[aria-pressed=true]{background:#e4ecdf;border-color:#769272;color:var(--green)}
 .knowledge-bookmark[aria-pressed=true] .ico{fill:#b7cdb2}
 .knowledge-journal .knowledge-list{margin-top:12px}
+
+/* M1: staged committed results. Preserve card, icon and editorial tokens. */
+.resolution-sheet::backdrop{background:var(--surface)}
+.resolution-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;text-align:center;color:var(--green);border-bottom:1px solid var(--line);padding:4px 0 10px}
+.resolution-scores .score{font-variant-numeric:tabular-nums;line-height:1.15;min-height:1.15em}
+.resolution-scores small{color:var(--muted)}
+.resolution .resolution-outcome{visibility:hidden;font-size:22px;line-height:1.25;margin:10px 0 4px}
+.resolution.outcome-visible .resolution-outcome,.resolution.done .resolution-outcome{visibility:visible}
+.resolution-outcome.win{color:var(--green)}.resolution-outcome.lose{color:#99372d}.resolution-outcome.draw{color:var(--muted)}
+.resolution-phase{text-align:center;font-size:13px;font-weight:650;color:var(--muted);min-height:1.6em;margin:6px 0 12px}
+.resolution-law-text{visibility:hidden;color:var(--story);font-size:13px;text-align:center;margin:4px 0 10px}
+.resolution.law-visible .resolution-law-text{visibility:visible}
+.resolution-teams.two,.resolution-breakdown.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.resolution-team{min-width:0}.resolution-team>strong{font-size:13px;color:var(--muted)}
+.resolution-teams.battle-recap .grid{grid-template-columns:1fr;gap:5px}
+.resolution-card.card{min-height:0;padding:7px 8px;gap:2px;transition:border-color .2s,background-color .2s}
+.resolution-card .rp{font-size:13px}.resolution-card .name{font-size:14px;line-height:1.25;margin:2px 0}
+.resolution-card .resolution-law,.resolution-card .resolution-status,.resolution-card .resolution-power{visibility:hidden;font-size:12px;line-height:1.3}
+.resolution-law:empty,.resolution-status:empty{display:none}
+.resolution.law-visible .resolution-law,.resolution.status-visible .resolution-status,.resolution.power-visible .resolution-power{visibility:visible}
+.resolution.law-visible .law-source{border-color:#a87a42;box-shadow:inset 0 0 0 1px #a87a42}
+.resolution-law{color:var(--story);font-weight:700}
+.resolution.status-visible .status-protected{background:#e4edf7;border-color:#245a89}
+.resolution.status-visible .status-silenced{background:#f6e4df;border-color:#99372d}
+.resolution-power{color:var(--green);font-weight:650}
+.resolution-breakdown{visibility:hidden;font-size:12px}.resolution.done .resolution-breakdown{visibility:visible}
+.resolution-consequence{display:none;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.resolution.done .resolution-consequence{display:block}
+.resolution-dice{justify-content:center;margin:24px 0 12px;gap:8px}
+.resolution-dice .die{text-align:center;min-width:2.1em;line-height:1.25;font-variant-numeric:tabular-nums;background:var(--surface)}
+.resolution-destination{color:var(--green);font-weight:650}
+@media(prefers-reduced-motion:reduce){.resolution-card.card{transition:none}}
 </style></head><body><div id="loading" class="loading" role="status"><h1>Desa Naga</h1><p>Menyiapkan permainan…</p></div><header id="header" class="header hidden"></header><main id="main" class="wrap hidden"></main><button id="adventure-floating" class="adventure-floating" data-action="adventure-return" aria-label="Kembali ke Cerita" hidden><span aria-hidden="true">←</span> Cerita</button><nav id="primary-nav" class="primary-nav" aria-label="Navigasi utama" hidden><button id="story-tab" data-action="primary-tab" data-value="adventure" aria-current="page">Cerita</button><button id="resources-tab" data-action="primary-tab" data-value="resources">Resources</button><button id="history-tab" data-action="primary-tab" data-value="journal">Catatan</button></nav><dialog id="sheet" class="sheet" aria-labelledby="sheet-title"></dialog><script type="application/json" id="narrative-content">__NARRATIVE_JSON__</script><script src="knowledge.js" defer></script><script src="app.js" defer></script></body></html>
 

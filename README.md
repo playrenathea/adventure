@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.13.1 — Immersion-first Tanya & Help, pages 01–15. River is the end of this playtest segment.
+Current game: Village and Forest v0.14.0 — Gameplay Experience Pass M1, pages 01–15. River is the end of this playtest segment.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -129,3 +129,7 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 
 - Approved narrative pass for locations 11–15: Bandit captive and motives, Crossroads navigation, spider habitat and escape, independent Witch, and the River checkpoint.
 - Replace nine generic locked messages with situational prose and remove six others. All activity variants, routes, rewards, Q&A, save and engine rules unchanged.
+
+## v0.14.0 — Gameplay Experience Pass M1
+
+Battle presentation reveals the engine's active LAW (if any), actual Protect/Silence status, then animates the committed Total Power and displays WIN/LOSE/DRAW. Lanjutkan opens existing recruit/route/retry or ending only after the result. Action dice animate cosmetic numbers before settling on the committed rolls. Skip and reduced-motion reveal the actual results immediately; reload before acknowledgement restores the result without rerolling/recommitting. No engine rules, story, costs, rewards, or RNG change. M2/M3 are out of scope.

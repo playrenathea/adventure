@@ -406,8 +406,19 @@ try {
   await act("fight-spiders");await page.locator('[data-action="deploy"]').first().click();
   assert.match(await page.locator(".battle-resources").innerText(),/2 Potion/);
   assert.doesNotMatch(await page.locator("#consequence-preview").innerText(),/Weapon: \+/);
+  await confirm();await page.locator('.resolution[data-kind="battle"]').waitFor();
+  assert.equal(await page.locator('[data-action="retry-accept"]').count(),0);
+  assert(await page.locator('#sheet [data-action="confirm"]').isDisabled());
+  await page.keyboard.press("Escape");assert(await page.locator("#sheet").isVisible());
+  await page.locator('.resolution.done').waitFor();
+  assert.deepEqual(await page.locator('[data-total]').allTextContents(),await page.evaluate(()=>state().last.battle.totals.map(String)));
+  assert.match(await page.locator('.resolution-outcome').innerText(),/LOSE/);
+  if(process.env.M1_SCREENSHOTS)await page.screenshot({path:process.env.M1_SCREENSHOTS+'/battle-'+width+'.png'});
+  const battleRevision=await page.evaluate(()=>state().revision);
+  await page.reload();await page.locator('.resolution.done').waitFor({timeout:60000});
+  assert.equal(await page.evaluate(()=>state().revision),battleRevision);
   await confirm();await page.locator('[data-action="retry-accept"]').waitFor();
-  assert.match(await page.locator("#sheet").innerText(),/Kalah/);
+  assert.match(await page.locator("#sheet").innerText(),/Menolak Tumbang/);
   await page.reload();await page.locator('[data-action="retry-accept"]').waitFor({timeout:60000});
   await page.locator('[data-action="retry-accept"]').click();
   await page.locator('[data-action="deploy"]').first().waitFor();
@@ -419,7 +430,7 @@ try {
   assert(await page.locator(".status-effect .ico-protect,.status-effect .ico-silence").count()>0);
   assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await page.locator('[data-action="back-deploy"]').click();await page.waitForFunction(()=>modal?.stage==="deploy"&&!busy);
-  await confirm();await page.waitForFunction(()=>state().status==="game_over"&&!busy);
+  await confirm();await page.locator(".resolution.done").waitFor();await confirm();await page.waitForFunction(()=>state().status==="game_over"&&!busy);
   assert.equal(await page.evaluate(()=>state().elapsed),2);assert.match(await page.locator(".epilogue .narrative").innerText(),/menjadi santapan/);assert.equal(await page.locator(".location-intro,.activity-row").count(),0);
   // Terminal timeout in a village suppresses ordinary ambience even on reload.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="05";s.elapsed=14;setData(await rpc("commit",{state:s,aid:"brew",index:0,inputs:{},revision:s.revision}));render()},deck);
@@ -475,6 +486,37 @@ try {
   assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await confirm();await page.waitForFunction(()=>state().special.potion.used&&!busy);
   assert.equal(await page.evaluate(()=>state().last.battle_evidence.special_potion.side),1);
+  await page.locator(".resolution.done").waitFor();
+  assert.match(await page.locator(".resolution-consequence").innerText(),/Digunakan pada/);
+  await confirm();
+  // M1: actual dice evidence, saved checkpoint, and route gating.
+  await page.evaluate(async deck=>{close();let s=(await rpc("new",{deck,seed:12})).state;s.location="12";s.inventory.information=12;setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
+  await act("unmarked-trail");await page.locator('[data-action="step"][data-value="count:1"]').click();
+  const expectedRolls=await page.evaluate(async()=>{const s=structuredClone(state());return (await rpc("commit",{state:s,aid:"unmarked-trail",index:0,inputs:{count:2},revision:s.revision})).state.last.rolls});
+  await confirm();await page.locator('.resolution[data-kind="dice"]').waitFor();
+  assert.equal(await page.locator('[data-action="pending-route"]').count(),0);
+  assert(await page.locator('#sheet [data-action="confirm"]').isDisabled());
+  await page.locator('.resolution.done').waitFor();
+  assert.deepEqual(await page.locator('.resolution-dice .die').allTextContents(),expectedRolls.map(String));
+  assert.deepEqual(await page.evaluate(()=>state().last.rolls),expectedRolls);
+  if(process.env.M1_SCREENSHOTS)await page.screenshot({path:process.env.M1_SCREENSHOTS+'/dice-'+width+'.png'});
+  await page.reload();await page.locator('.resolution.done').waitFor({timeout:60000});
+  assert.deepEqual(await page.locator('.resolution-dice .die').allTextContents(),expectedRolls.map(String));
+  await confirm();await page.locator('[data-action="pending-route"]').first().waitFor();
+  assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem(key))._resolution),undefined);
+  // LAW source, actual status, score, WIN and no early route choices.
+  await page.evaluate(async()=>{close();const ids=["Anchor","Immortal","Ronin","Arbitrator","Deflector","Blue Mage","Bard","Proctor","Technomancer"].map(n=>cards.find(c=>c.name===n).id);let s=(await rpc("new",{deck:ids,seed:42})).state;s.location="14";s.party=ids.slice(0,3);s.pool=ids.slice(3);s.inventory.weapon=30;setData(await rpc("screen",{state:s}));tab="adventure";render()});
+  await act("fight-witch");for(const btn of await page.locator('[data-action="deploy"]').all())await btn.click();
+  await confirm();await page.locator('.resolution[data-kind="battle"]').waitFor();
+  await page.locator('.resolution.done').waitFor();
+  const actual=await page.evaluate(()=>state().last.battle);
+  assert.equal(actual.outcome,"WIN");assert.equal(actual.active_law.side,1);
+  assert.equal(await page.locator('.resolution-card.law-source').count(),1);
+  assert.equal(await page.locator('.resolution-card.status-silenced').count(),actual.teams.flat().filter(c=>c.status==="Silenced").length);
+  assert.deepEqual(await page.locator('[data-total]').allTextContents(),actual.totals.map(String));
+  if(process.env.M1_SCREENSHOTS)await page.screenshot({path:process.env.M1_SCREENSHOTS+'/law-'+width+'.png'});
+  assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await confirm();
   assert.deepEqual(errors,[]);await page.close();
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
