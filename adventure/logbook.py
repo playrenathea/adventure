@@ -47,8 +47,12 @@ def event_text(e,identities,names):
     if kind=="recruit":return sentence(join(recruited)+" bergabung dengan kami") if recruited else "Pilihan perekrutan selesai."
     if aid=="move":return "Kami menuju "+label(dest)+"." if origin!=dest else "Kami tetap di "+label(origin)+"."
     if aid=="river-crossing":
-        text=sentence("Kami menyeberangi sungai menuju "+label(dest))
+        text=sentence("Kami menyeberangi sungai menuju "+label(dest)) if e.get("crossed") else "Kami gagal mencapai seberang sungai."
         if e.get("crossed"):text+=" "+sentence(join([member(i,identities,names) for i in e["crossed"]])+" berhasil menyeberang")
+        if r:=e.get("river"):
+            if r["rescued"]:text+=" "+sentence("Kami menyelamatkan "+join([member(i,identities,names) for i in r["rescued"]]))
+            if r["swept_away"]:text+=" "+sentence(join([member(i,identities,names) for i in r["swept_away"]])+" hilang terseret arus")
+            removed=[member(i,identities,names) for i in r["left_behind"]]
     elif e.get("battle"):
         b=e["battle"];who=[member(i,identities,names) for i in b.get("participants",[])]
         subject=join(who) if who else "Kami"

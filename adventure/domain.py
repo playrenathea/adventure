@@ -121,7 +121,7 @@ def memory_ready(s,partial=True):
 def snapshot(s):
     return copy.deepcopy({k:v for k,v in s.items() if k!="memory"})
 def stable(s):
-    return s["status"]=="active" and not s["pending"] and not s["debug"] and not ev.active(s)
+    return s["status"]=="active" and not s["pending"] and not s["debug"] and not ev.active(s) and not s.get("river_session")
 def save_checkpoint(s,m):
     if stable(s) and not m.get("rewind_used"):
         m["checkpoints"][str(s["revision"])]=snapshot(s)
@@ -155,6 +155,7 @@ def record_event(before,out,kind,aid=None):
         if "battle" in last:event["battle"]={"outcome":last["battle"]["outcome"],"totals":last["battle"]["totals"]}
         if "battle_evidence" in last:event["battle"].update(copy.deepcopy(last["battle_evidence"]))
         if "crossed" in last:event["crossed"]=list(last["crossed"])
+        if "river" in last:event["river"]=copy.deepcopy(last["river"])
         if "cost" in last:event["cost"]=copy.deepcopy(last["cost"])
         if "gain" in last:event["gain"]=copy.deepcopy(last["gain"])
         if "rolls" in last:event["rolls"]=list(last["rolls"])
@@ -187,7 +188,7 @@ def validate(s):
     req(s["status"]!="active" or (s["elapsed"]<15 and s["party"]),"Active state tidak valid.")
     req(s["status"]=="active" or s["pending"] is None,"Terminal pending.")
     req(type(s["revision"])==int and s["revision"]>=0 and type(s["rng"])==int and 0<=s["rng"]<2**32,"Save tidak valid.")
-    if "river_plan" in s:
+    if "river_plan" in s or "river_session" in s:
         req(s["location"]=="15" and s["status"]=="active" and not s["pending"],"Rencana sungai tidak tersedia.")
         river_view(s)
     for kind,item in s.get("special",{}).items():
@@ -456,35 +457,84 @@ def move(s,d):
     if d in ("16","17","18","19"):s["status"]="checkpoint"
     else:s["status"]="active"
 def river_view(s):
-    view=river.preview(s["party"],s["inventory"],lambda cid:[str(r) for r in CAT[cid].roles],s.get("river_plan",[]))
-    return {**view,"routes":PAGES["15"]["river_routes"]}
+    party=s["party"]; roles=lambda cid:[str(r) for r in CAT[cid].roles]
+    draft=s.get("river_plan",[])
+    session=s.get("river_session")
+    if not session:
+        view=river.preview(party,s["inventory"],roles,draft)
+        return {**view,"phase":"plan","safe":[],"drifting":[],"planned":view["crossed"],"rolls":{},"rescued":[],"routes":PAGES["15"]["river_routes"]}
+    phase=session["phase"]
+    req(phase in ("reveal","rescue","ready"),"Tahap sungai tidak valid.")
+    initial=river.preview(party,session["inventory"],roles,session["initial"])
+    rolls=session["rolls"]
+    proof={"rng":session["rng"]}
+    expected={op["target"]:rng(proof,6)+1 for op in session["initial"]}
+    req(rolls==expected and proof["rng"]==s["rng"],"Hasil dadu sungai tidak valid.")
+    req(type(session["revision"])==int and 0<=session["revision"]<s["revision"] and s["elapsed"]>0,"Sesi sungai tidak valid.")
+    safe=[i for i in party if rolls.get(i,0)>=2]
+    drifting=[i for i in party if rolls.get(i)==1]
+    post={k:v for k,v in initial["inventory"].items()}
+    rescue=session.get("rescue",[])
+    req(phase=="ready" or not rescue,"Rencana penyelamatan tidak valid.")
+    resolved=river.preview(party,post,roles,rescue,safe=safe,used=initial["used"],eligible=drifting,drifting=drifting)
+    req(resolved["inventory"]==s["inventory"],"Bekal sungai tidak valid.")
+    rescued=[i for i in drifting if i in resolved["crossed"]]
+    safe=resolved["crossed"]
+    drifting=[i for i in drifting if i not in rescued]
+    req(phase=="rescue" or not draft,"Rencana penyelamatan tidak tersedia.")
+    view=river.preview(party,s["inventory"],roles,draft,safe=safe,used=resolved["used"],eligible=drifting if phase in ("reveal","rescue") else [],drifting=drifting)
+    return {**view,"phase":phase,"safe":safe,"drifting":drifting,"planned":[i for i in view["crossed"] if i not in safe],"waiting":[i for i in party if i not in rolls],"rolls":rolls,"rescued":rescued,"routes":PAGES["15"]["river_routes"]}
 
 def river_command(s,command,revision,operation=None,destination=None):
     s=memory_ready(s);validate(s)
     req(s["location"]=="15" and s["status"]=="active" and not s["pending"] and revision==s["revision"],"Penyeberangan tidak tersedia.")
-    out=copy.deepcopy(s)
-    plan=out.setdefault("river_plan",[])
-    if command=="river_step":
-        plan.append(operation);river_view(out)
-        return out
-    if command=="river_undo":
-        req(bool(plan),"Belum ada aksi.");plan.pop();river_view(out)
-        return out
-    req(command=="river_finish" and destination in [r["destination"] for r in PAGES["15"]["river_routes"]],"Pilih jalur yang tersedia.")
-    view=river_view(out)
-    req(bool(view["crossed"]),"Minimal satu anggota harus menyeberang.")
-    out.pop("river_plan",None)
-    out["revision"]+=1;out["elapsed"]+=1
-    if out["elapsed"]>=15:
-        out["status"]="game_over"
-        out["last"]={"title":"Waktu habis","activity_id":"river-crossing","origin":"15","time":1,"messages":["Kalian terlambat mencapai tujuan."]}
-        before=copy.deepcopy(s);before.pop("river_plan",None)
-        return record_event(before,out,"timeout","river-crossing")
-    take(out,view["cost"]);remove_cards(out,view["waiting"])
-    out["last"]={"title":"Menyeberangi Sungai","activity_id":"river-crossing","origin":"15","time":1,"cost":view["cost"],"gain":{},"removed":view["waiting"],"crossed":view["crossed"],"messages":[]}
-    move(out,destination)
-    # One committed activity for the entire puzzle, including movement.
-    before=copy.deepcopy(s);before.pop("river_plan",None)
+    out=copy.deepcopy(s);view=river_view(out);phase=view["phase"]
+    if command in ("river_step","river_undo","river_cancel"):
+        req(phase in ("plan","rescue"),"Selesaikan hasil penyeberangan.")
+        plan=out.setdefault("river_plan",[])
+        if command=="river_step":plan.append(operation)
+        elif command=="river_undo":
+            req(bool(plan),"Belum ada aksi.");plan.pop()
+        else:
+            req(phase=="plan","Penyeberangan sudah dimulai.");out.pop("river_plan",None)
+        river_view(out);return out
+    if command=="river_commit":
+        req(phase=="plan" and (bool(view["planned"]) or not view["can_progress"]),"Pilih anggota yang akan menyeberang.")
+        initial=out.pop("river_plan",[])
+        out["revision"]+=1;out["elapsed"]+=1
+        if out["elapsed"]>=15:
+            out["status"]="game_over"
+            out["last"]={"title":"Waktu habis","activity_id":"river-crossing","origin":"15","time":1,"messages":["Kalian terlambat mencapai tujuan."]}
+            before=copy.deepcopy(s);before.pop("river_plan",None)
+            return record_event(before,out,"timeout","river-crossing")
+        session=out["river_session"]={"phase":"reveal","inventory":dict(s["inventory"]),"revision":s["revision"],"rng":s["rng"],"initial":initial,"rolls":{}}
+        take(out,view["cost"])
+        session["rolls"]={op["target"]:rng(out,6)+1 for op in initial}
+        return validate(out)
+    if command=="river_ack":
+        req(phase=="reveal","Hasil penyeberangan tidak tersedia.")
+        out["revision"]+=1
+        out["river_session"]["phase"]="rescue" if view["drifting"] and view["can_progress"] else "ready"
+        return validate(out)
+    if command=="river_rescue":
+        req(phase=="rescue","Penyelamatan tidak tersedia.")
+        out["revision"]+=1
+        out["river_session"]["rescue"]=out.pop("river_plan",[])
+        out["river_session"]["phase"]="ready"
+        take(out,view["cost"])
+        return validate(out)
+    req(command=="river_finish" and phase=="ready","Selesaikan penyeberangan terlebih dahulu.")
+    req((bool(view["safe"]) and destination in [r["destination"] for r in PAGES["15"]["river_routes"]]) or (not view["safe"] and destination is None),"Pilih jalur yang tersedia.")
+    session=out.pop("river_session");out.pop("river_plan",None)
+    before=copy.deepcopy(s);before.pop("river_session",None);before.pop("river_plan",None)
+    before["inventory"]=session["inventory"];before["elapsed"]-=1;before["revision"]=session["revision"];before["rng"]=session["rng"]
+    cost={k:before["inventory"][k]-out["inventory"][k] for k in RES if before["inventory"][k]!=out["inventory"][k]}
+    removed=[i for i in s["party"] if i not in view["safe"]]
+    remove_cards(out,removed)
+    out["revision"]+=1
+    out["last"]={"title":"Menyeberangi Sungai","activity_id":"river-crossing","origin":"15","time":1,"cost":cost,"gain":{},"removed":removed,"crossed":view["safe"],"messages":[],"river":{"rolls":session["rolls"],"rescued":view["rescued"],"left_behind":view["waiting"],"swept_away":view["drifting"]}}
+    if destination:move(out,destination)
+    else:out["status"]="game_over"
     return record_event(before,out,"activity","river-crossing")
 
 def allowed(s):
@@ -686,7 +736,7 @@ def dispatch(payload):
     if cmd=="new":return json.dumps(screen(new(p["deck"],p["seed"],p.get("debug"),p.get("selected"),p.get("encounters",False))))
     validate(s)
     if cmd=="screen":return json.dumps(screen(s))
-    if cmd in ("river_step","river_undo","river_finish"):return json.dumps(screen(river_command(s,cmd,p["revision"],p.get("operation"),p.get("destination"))))
+    if cmd in ("river_step","river_undo","river_cancel","river_commit","river_ack","river_rescue","river_finish"):return json.dumps(screen(river_command(s,cmd,p["revision"],p.get("operation"),p.get("destination"))))
     if cmd=="logbook":
         from adventure.logbook import compose, member, label
         m=memory_ready(s)["memory"];ids=s.get("identities",{});names={c["id"]:c["name"] for c in catalog()}
