@@ -32,7 +32,7 @@ try {
   assert.equal(await page.evaluate(()=>localStorage.getItem(setupKey)),null);
   // Encounters are enabled for actual new games; skipping is a free RUSH.
   assert(await page.evaluate(()=>!!state().encounters));
-  await page.evaluate(async()=>{let s=structuredClone(state());s.elapsed=5;s.location="04";s.encounters={seen:["lost"],last:5,checked:5,active:{id:"lost",stage:"initial",used:[],loot:{gold:5}}};setData(await rpc("screen",{state:s}));showEncounter()});
+  await page.evaluate(async()=>{let s=structuredClone(state());s.elapsed=5;s.location="04";s.encounters={...s.encounters,seen:["lost"],last:5,checked:5,active:{id:"lost",stage:"initial",used:[],loot:{gold:5}}};setData(await rpc("screen",{state:s}));showEncounter()});
   assert.equal(await page.locator("#sheet-title").innerText(),"Barang Temuan");
   assert.match(await page.locator("#sheet").innerText(),/5 Gold/);
   await page.reload();await page.locator("#sheet-title").waitFor({timeout:60000});
