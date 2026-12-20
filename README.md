@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village, Forest and River v0.15.0, pages 01–15 playable. Pages 16–19 are saved mountain-entry checkpoints.
+Current game: Village, Forest and River v0.15.1, pages 01–15 playable. Pages 16–19 are saved mountain-entry checkpoints.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -148,3 +148,6 @@ Village refinement: Tinggal di Balai, Tinggal di Pondok and Tinggal di Gerbang r
 Page 15 is now a playable deterministic crossing puzzle, using existing Role, Potion, Information, party/identity and history systems. Each capable member has one Action; another costs 1 Potion to refresh, plus any Magic cost (1 Potion per Action). Carry moves only the target and works from either shore; Tank cannot be carried. Hybrid roles combine capabilities and use the cheapest legal Action; only Tank's explicit restriction overrides. Information bypasses Action: pure Ranged 1, hybrid Ranged 2, otherwise 3. A plan can be undone and survives reload; no permanent changes until departure. One Time and one committed activity include crossing and onward movement. If Time reaches 15, existing timeout-before-effects applies. At least one member must cross; others leave the party through the existing removal path. No Deed awarded.
 
 Pages 16–19 are **saved checkpoints**, not implemented mountain encounters. The four visible route descriptions provide sensory clues without naming enemies. Older saves at the former River checkpoint resume the puzzle without new Time or history. Existing village/forest rules and random encounters are unchanged.
+
+## v0.15.1 — River Crossing and Rescue
+Plan in the existing activity sheet, commit once (1 Time), and roll exactly one d6 per planned target. A 1 leaves the target in the river; 2–6 reaches the far shore. Rescue uses the remaining Action, Potion and Information under the same role rules, without rolling again. Members who did not attempt crossing can help rescue but cannot join the rescue as new crossing targets. Save the actual result before presenting animation; Undo affects only the uncommitted round. Any unrescued member is swept away; waiting members are left behind. Choose an existing mountain route without additional Time. Legacy drafts are uncommitted; earlier mountain checkpoints remain unchanged.
