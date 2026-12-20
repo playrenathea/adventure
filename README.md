@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village, Forest and River v0.15.3, pages 01–15 playable. Pages 16–19 are saved mountain-entry checkpoints.
+Current game: Village, Forest, River and Mountain Trail v0.16.0, pages 01–16 playable. Pages 17–19 remain mountain-entry checkpoints.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -157,3 +157,7 @@ Select crossing or help directly on each card; help highlights legal targets in 
 
 ## v0.15.3 — River icon clarity
 Use the standard Lucide Helping Hand icon (ISC, license in app.js) consistently for help and target selection. One compact responsive legend identifies Seberang, Bantu, Rush (free Action), Potion and Information using the actual card icons. No gameplay, state or card layout changes.
+
+## v0.16.0 — Mountain Trail
+Two rockslide rounds on five fixed columns. Scout dice with Information, arrange the party, toggle one Potion boost per member, roll the remaining dice, then swap using Magic (one Potion per swap and one swap per Magic per round). Raw Power equal to the incoming stones survives; Tank/Protect stops residual, Agility dodges unless protected, and ordinary cards reduce the stone count. The engine replays saved actions and persists the actual result before animation. One Time covers both rounds. Survivors reach a saved checkpoint; no further route is added. Existing River and alternate routes remain unchanged.
+

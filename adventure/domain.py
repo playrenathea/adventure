@@ -4,7 +4,7 @@ Based on Batch 02 state contract; no arbitrary client-supplied effects.
 """
 import copy,json,operator
 from adventure import events as ev
-from adventure import river
+from adventure import river, mountain
 from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
@@ -121,7 +121,7 @@ def memory_ready(s,partial=True):
 def snapshot(s):
     return copy.deepcopy({k:v for k,v in s.items() if k!="memory"})
 def stable(s):
-    return s["status"]=="active" and not s["pending"] and not s["debug"] and not ev.active(s) and not s.get("river_session")
+    return s["status"]=="active" and not s["pending"] and not s["debug"] and not ev.active(s) and not s.get("river_session") and not s.get("mountain_session")
 def save_checkpoint(s,m):
     if stable(s) and not m.get("rewind_used"):
         m["checkpoints"][str(s["revision"])]=snapshot(s)
@@ -156,6 +156,7 @@ def record_event(before,out,kind,aid=None):
         if "battle_evidence" in last:event["battle"].update(copy.deepcopy(last["battle_evidence"]))
         if "crossed" in last:event["crossed"]=list(last["crossed"])
         if "river" in last:event["river"]=copy.deepcopy(last["river"])
+        if "mountain" in last:event["mountain"]=copy.deepcopy(last["mountain"])
         if "cost" in last:event["cost"]=copy.deepcopy(last["cost"])
         if "gain" in last:event["gain"]=copy.deepcopy(last["gain"])
         if "rolls" in last:event["rolls"]=list(last["rolls"])
@@ -191,6 +192,10 @@ def validate(s):
     if "river_plan" in s or "river_session" in s:
         req(s["location"]=="15" and s["status"]=="active" and not s["pending"],"Rencana sungai tidak tersedia.")
         river_view(s)
+    if "mountain_session" in s:
+        req(s["location"]=="16" and s["status"]=="active" and not s["pending"],"Sesi pendakian tidak valid.")
+        v=mountain_view(s)
+        req(v["inventory"]==s["inventory"] and v["rng"]==s["rng"],"Bekal atau dadu pendakian tidak valid.")
     for kind,item in s.get("special",{}).items():
         req(kind in SPECIAL and isinstance(item,dict) and item.get("id") in special_choices(s,kind),"Item spesial tidak valid.")
         if kind=="weapon":req(item.get("target") in s["party"]+s["removed"],"Pemilik Senjata Spesial tidak valid.")
@@ -422,11 +427,13 @@ def screen(s):
     s=memory_ready(s)
     if ((s["status"]=="checkpoint" and s["location"] in ("11","12","13","14","15")) or (s["status"]=="segment_complete" and s["location"]=="15")) and s["elapsed"]<15 and s["party"]:
         s=copy.deepcopy(s);s["status"]="active"
+    if s["status"]=="checkpoint" and s["location"]=="16" and not s.get("mountain_complete") and s["elapsed"]<15 and s["party"]:
+        s=copy.deepcopy(s);s["status"]="active"
     name,story,_=LOC[s["location"]]
     out=[]
     for a in activities(s):
         out.append({**a,"variants":[options(s,v,a["id"]) for v in a["variants"]]})
-    return {"state":s,"location":name,"story":story,"encounter":ev.describe(s),"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"river":river_view(s) if s["location"]=="15" and s["status"]=="active" else None,"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"special":{k:item_view(s,k) for k in SPECIAL},"party_cards":{cid:viewcard(party_class(s,cid)) for cid in s["party"]},"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
+    return {"state":s,"location":name,"story":story,"encounter":ev.describe(s),"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"mountain":mountain_view(s) if s["location"]=="16" and s["status"]=="active" else None,"river":river_view(s) if s["location"]=="15" and s["status"]=="active" else None,"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"special":{k:item_view(s,k) for k in SPECIAL},"party_cards":{cid:viewcard(party_class(s,cid)) for cid in s["party"]},"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
 def take(s,cost):
     req(affordable(s,cost),"Resource tidak cukup.")
     for k,n in cost.items():s["inventory"][k]-=n
@@ -456,6 +463,47 @@ def move(s,d):
     if s.get("global_pool"):s["visit_serial"]=s.get("visit_serial",0)+1
     if d in ("16","17","18","19"):s["status"]="checkpoint"
     else:s["status"]="active"
+def mountain_view(s):
+    session=s.get("mountain_session")
+    if not session:return {"phase":"start"}
+    before=session["before"]
+    req(before["party"]==s["party"] and before["elapsed"]+1==s["elapsed"],"Rombongan pendakian tidak valid.")
+    specs={}
+    for cid in before["party"]:
+        c=party_class(before,cid)
+        specs[cid]=mountain.capability(c.raw_power,[str(r) for r in c.roles],[str(k.skill_type) for k in c.skills])
+    return mountain.replay(before["party"],before["inventory"],before["rng"],specs,session["actions"],rng)
+
+def mountain_command(s,revision,op):
+    s=memory_ready(s);validate(s)
+    req(s["location"]=="16" and s["status"]=="active" and not s["pending"] and revision==s["revision"],"Pendakian tidak tersedia.")
+    req(isinstance(op,dict),"Aksi pendakian tidak valid.")
+    out=copy.deepcopy(s);out["revision"]+=1
+    if not s.get("mountain_session"):
+        req(op.get("kind")=="start","Mulai pendakian terlebih dahulu.")
+        out["elapsed"]+=1
+        if out["elapsed"]>=15:
+            out["status"]="game_over"
+            out["last"]={"title":"Waktu habis","activity_id":"mountain-slide","origin":"16","time":1,"messages":["Waktu kalian habis sebelum pendakian."]}
+            return record_event(s,out,"timeout","mountain-slide")
+        out["mountain_session"]={"before":snapshot(s),"actions":[]}
+        return validate(out)
+    session=out["mountain_session"];session["actions"].append(op)
+    v=mountain_view(out);out["inventory"]=v["inventory"];out["rng"]=v["rng"]
+    if v["phase"]!="done":return validate(out)
+    before={**session["before"],"memory":copy.deepcopy(s["memory"])}
+    survivors=[i for i in v["board"] if i is not None]
+    removed=[i for i in s["party"] if i not in survivors]
+    remove_cards(out,removed)
+    out.pop("mountain_session")
+    out["mountain_complete"]=True
+    out["status"]="checkpoint" if survivors else "game_over"
+    out["last"]={"title":"Longsoran Batu","activity_id":"mountain-slide","origin":"16","time":1,
+        "cost":{k:before["inventory"][k]-out["inventory"][k] for k in RES if before["inventory"][k]!=out["inventory"][k]},
+        "gain":{},"removed":removed,"messages":["Rombongan berhasil melewati longsoran." if survivors else "Tak seorang pun berhasil melewati longsoran."],
+        "mountain":{"rounds":v["rounds"],"survivors":survivors}}
+    return record_event(before,out,"activity","mountain-slide")
+
 def river_view(s):
     party=s["party"]; roles=lambda cid:[str(r) for r in CAT[cid].roles]
     draft=s.get("river_plan",[])
@@ -736,6 +784,7 @@ def dispatch(payload):
     if cmd=="new":return json.dumps(screen(new(p["deck"],p["seed"],p.get("debug"),p.get("selected"),p.get("encounters",False))))
     validate(s)
     if cmd=="screen":return json.dumps(screen(s))
+    if cmd=="mountain":return json.dumps(screen(mountain_command(s,p["revision"],p["operation"])))
     if cmd in ("river_step","river_undo","river_cancel","river_commit","river_ack","river_rescue","river_finish"):return json.dumps(screen(river_command(s,cmd,p["revision"],p.get("operation"),p.get("destination"))))
     if cmd=="logbook":
         from adventure.logbook import compose, member, label
@@ -747,6 +796,7 @@ def dispatch(payload):
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))
     raise ValueError("Command tidak dikenal.")
+
 
 
 
