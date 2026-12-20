@@ -133,3 +133,9 @@ Battle preparation displays Weapon and Potion, supports direct Battle, and uses 
 ## v0.14.0 — Gameplay Experience Pass M1
 
 Battle presentation reveals the engine's active LAW (if any), actual Protect/Silence status, then animates the committed Total Power and displays WIN/LOSE/DRAW. Lanjutkan opens existing recruit/route/retry or ending only after the result. Action dice animate cosmetic numbers before settling on the committed rolls. Skip and reduced-motion reveal the actual results immediately; reload before acknowledgement restores the result without rerolling/recommitting. No engine rules, story, costs, rewards, or RNG change. M2/M3 are out of scope.
+
+## Village incidental encounters
+
+New browser adventures enable six location-specific encounters. Completed activities and travel check an independent seeded roll at most once per elapsed Time, only where an unseen encounter is available. Time since last appearance: 1 = 0%, 2 = 10%, 3 = 30%, 4 = 60%, 5+ = 100%. Each encounter is shown at most once per active timeline; rewind restores the checkpoint as usual. Ignoring costs no Time or Information and does not change the normal movement allowance. Existing saves and legacy API fixtures retain their previous behavior.
+
+The six encounters reuse the existing activity, recruitment, battle, special-item and deed resolvers. Preman opponents are three distinct real available Melee + Silence classes; all three remain candidates after victory or intimidation. Ordinary location activities are retained. The location narrative stays intact; the encounter appears as a separate decision. No new battle rules or resource types are introduced.
