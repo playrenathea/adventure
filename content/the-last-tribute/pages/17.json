@@ -1,10 +1,49 @@
 {
   "id": "17",
   "title": "Lembah Batu",
-  "kind": "ending",
-  "narrative": "Bongkah batu memenuhi dasar lembah. Dentuman berat terdengar dari balik tebing.",
-  "activities": [],
-  "checkpoint_notes": [
-    "Mountain encounter pending; river crossing complete"
+  "kind": "location",
+  "narrative": "Bongkahan batu besar memenuhi lembah. Di antara bebatuan itu, sesosok raksasa berdiri mengawasi wilayahnya.",
+  "activities": [
+    {
+      "id": "fight-giant",
+      "title": "Hadapi Raksasa",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "once": true,
+          "battle": "giant",
+          "battle_results": {
+            "WIN": {
+              "gain": {
+                "weapon": 1
+              },
+              "move": "20"
+            },
+            "DRAW": {
+              "gain": {
+                "weapon": 1
+              },
+              "move": "20"
+            },
+            "LOSE": {
+              "terminal": true,
+              "retry": false
+            }
+          }
+        }
+      ],
+      "narrative": {
+        "opportunity": "Raksasa itu menghadang jalan.",
+        "action": "Kalian harus menghadapinya untuk dapat melintas.",
+        "obstacle": null,
+        "outcome": {
+          "win": "Raksasa itu mundur dan membiarkan kalian lewat. Di antara bebatuan, kalian menemukan sebuah senjata.",
+          "draw": "Raksasa itu berhenti menyerang. Kalian berhasil melintas dan menemukan sebuah senjata di antara bebatuan.",
+          "lose": "Tak seorang pun mampu melewati raksasa itu."
+        }
+      }
+    }
   ]
 }

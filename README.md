@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village, Forest, River, Mountain Trail and Ruins v0.17.0. Pages 17–18 remain mountain-entry checkpoints; 20–21 are distinct Dragon Lair entrance checkpoints.
+Current game: Village, Forest, River and all four Mountain routes v0.18.0. Pages 20–21 are distinct Dragon Lair entrance checkpoints.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -147,7 +147,7 @@ Village refinement: Tinggal di Balai, Tinggal di Pondok and Tinggal di Gerbang r
 ## v0.15.0 — River Crossing
 Page 15 is now a playable deterministic crossing puzzle, using existing Role, Potion, Information, party/identity and history systems. Each capable member has one Action; another costs 1 Potion to refresh, plus any Magic cost (1 Potion per Action). Carry moves only the target and works from either shore; Tank cannot be carried. Hybrid roles combine capabilities and use the cheapest legal Action; only Tank's explicit restriction overrides. Information bypasses Action: pure Ranged 1, hybrid Ranged 2, otherwise 3. A plan can be undone and survives reload; no permanent changes until departure. One Time and one committed activity include crossing and onward movement. If Time reaches 15, existing timeout-before-effects applies. At least one member must cross; others leave the party through the existing removal path. No Deed awarded.
 
-Pages 17–19 are **saved checkpoints**, not implemented mountain encounters. The four visible route descriptions provide sensory clues without naming enemies. Older saves at the former River checkpoint resume the puzzle without new Time or history. Existing village/forest rules and random encounters are unchanged.
+Pages 17–19 were originally saved checkpoints; they now contain playable encounters. The four visible route descriptions provide sensory clues without naming enemies. Older saves at the former River checkpoint resume the puzzle without new Time or history. Existing village/forest rules and random encounters are unchanged.
 
 ## v0.15.1 — River Crossing and Rescue
 Plan in the existing activity sheet, commit once (1 Time), and roll exactly one d6 per planned target. A 1 leaves the target in the river; 2–6 reaches the far shore. Rescue uses the remaining Action, Potion and Information under the same role rules, without rolling again. Members who did not attempt crossing can help rescue but cannot join the rescue as new crossing targets. Save the actual result before presenting animation; Undo affects only the uncommitted round. Any unrescued member is swept away; waiting members are left behind. Choose an existing mountain route without additional Time. Legacy drafts are uncommitted; earlier mountain checkpoints remain unchanged.
@@ -162,3 +162,9 @@ Use the standard Lucide Helping Hand icon (ISC, license in app.js) consistently 
 Two rockslide rounds on five fixed columns. Scout dice with Information, arrange the party, toggle one Potion boost per member, roll the remaining dice, then swap using Magic (one Potion per swap and one swap per Magic per round). Raw Power must exceed incoming stones (Tank/Melee also survive a tie; zero incoming stones never harms a member); Tank/Protect stops residual, Agility dodges unless protected, and ordinary cards reduce the stone count. The engine replays saved actions and persists the actual result before animation. One Time covers both rounds. Survivors proceed directly to page 20, Mulut Gua (main entrance to the Dragon Lair), as a saved checkpoint without further Time. Existing River and alternate routes remain unchanged.
 
 
+
+## Mountain battles (v0.18.0)
+
+- Lembah Batu (17): one randomized Raksasa, sorted 20-point partition, Passive DirectPower and rounded-up 1.5× POWERUP. Win or draw → 1 Weapon and page 20. Loss → Game Over.
+- Tambang Tua (18): six Kurcaci, independently distributed 8 Raw Power and 24 POWERUP, random single/no Role. Win → 6 Gold and page 20. Draw or loss → Game Over.
+- Both use standard Battle, one Time, deterministic visit-specific enemy rosters, and legacy checkpoint migration. No additional movement cost or retry on terminal outcomes.

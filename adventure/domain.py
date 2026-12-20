@@ -10,7 +10,7 @@ from functools import lru_cache
 from hashlib import sha256
 from renathea.arena_core.parser import load_class_catalog
 from adventure.content import LOC,TRAINING,NEXT,MANIFEST,PAGES
-from adventure.battle_adapter import ROSTERS,enemy_for,battle,accepts,detail,display_name
+from adventure.battle_adapter import ROSTERS,enemy_for,battle,accepts,detail,display_name,mountain_enemies
 CAT={c.class_id:c for p in (1,2) for c in load_class_catalog(f"data/classes/pool{p}.json")}
 RES=("gold","information","potion","weapon")
 VERSION="slice-0.1:f8ad96d"
@@ -432,7 +432,7 @@ def get_activity(s,aid):
 def screen(s):
     validate(s)
     s=memory_ready(s)
-    if ((s["status"]=="checkpoint" and s["location"] in ("11","12","13","14","15","19")) or (s["status"]=="segment_complete" and s["location"]=="15")) and s["elapsed"]<15 and s["party"]:
+    if ((s["status"]=="checkpoint" and s["location"] in ("11","12","13","14","15","17","18","19")) or (s["status"]=="segment_complete" and s["location"]=="15")) and s["elapsed"]<15 and s["party"]:
         s=copy.deepcopy(s);s["status"]="active"
     if s["status"]=="checkpoint" and s["location"]=="16" and not s.get("mountain_complete") and s["elapsed"]<15 and s["party"]:
         s=copy.deepcopy(s);s["status"]="active"
@@ -468,7 +468,7 @@ def random_recruit(s,ids,n):
 def move(s,d):
     req(d in LOC,"Destinasi tidak valid.");s["location"]=d;s["visit"]={"attempts":{},"successes":{}}
     if s.get("global_pool"):s["visit_serial"]=s.get("visit_serial",0)+1
-    if d in ("16","17","18","20","21"):s["status"]="checkpoint"
+    if d in ("16","20","21"):s["status"]="checkpoint"
     else:s["status"]="active"
 def mountain_view(s):
     session=s.get("mountain_session")
@@ -596,9 +596,18 @@ def river_command(s,command,revision,operation=None,destination=None):
 def allowed(s):
     g,b=s["deeds"]["good"],s["deeds"]["bad"]
     return ["Protect"] if g and not b else ["Silence"] if b and not g else ["Protect","Silence"]
+def encounter_enemies(s,kind,deploy=()):
+    if kind=="event-preman":return event_enemies(s)
+    if kind in ("giant","dwarves"):
+        # A visit-specific RNG stream: preview, reload, formation and commit
+        # reconstruct the same roster without advancing the run RNG.
+        salt=f"{s.get('special_seed',s['rng'])}:{s['location']}:{s.get('visit_serial',0)}:{kind}"
+        local={"rng":int.from_bytes(sha256(salt.encode()).digest()[:4],"little")}
+        return mountain_enemies(kind,lambda n:rng(local,n))
+    return enemy_for(kind,[party_class(s,i) for i in s["party"]],deploy)
 def formation(s,kind,deploy):
     req(1<=len(deploy)<=3 and len(set(deploy))==len(deploy) and set(deploy)<=set(s["party"]),"DEPLOY 1–3 kartu unik.")
-    p=[party_class(s,i) for i in deploy];en=event_enemies(s) if kind=="event-preman" else enemy_for(kind,[party_class(s,i) for i in s["party"]],p);return p,en
+    p=[party_class(s,i) for i in deploy];en=encounter_enemies(s,kind,p);return p,en
 def retry_activity(s):
     p=s["pending"];a=next(a for a in LOC[s["location"]][2] if a["id"]==p["aid"])
     v=options(s,a["variants"][p["index"]],a["id"])
@@ -623,7 +632,7 @@ def retry_decision(s,accept,revision):
     return record_event(s,out,"retry_declined",p["aid"])
 def inspect(s,aid,index,deploy=None,special_target=None):
     a,o,_=battle_context(s,aid,index);req(o["available"] and o["battle"],"Battle tidak tersedia.")
-    kind=o["battle"];en=event_enemies(s) if kind=="event-preman" else ROSTERS[kind]
+    kind=o["battle"];en=ROSTERS[kind] if kind=="witch" else encounter_enemies(s,kind)
     if not deploy:return {"enemy":[viewcard(c) for c in en],"effects":allowed(s),"targets":[]}
     p,en=formation(s,kind,deploy)
     item=special_item(s,"potion")

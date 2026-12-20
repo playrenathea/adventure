@@ -467,7 +467,7 @@ try {
   assert(await page.locator("#sheet").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
   await page.locator('[data-action="river-finish"]').click();
   await page.waitForFunction(()=>state().location==="17"&&!busy);
-  assert.equal(await page.evaluate(()=>state().status),"checkpoint");
+  assert.equal(await page.evaluate(()=>state().status),"active");
   assert.equal(await page.evaluate(()=>state().elapsed),9);
   assert.deepEqual(await page.evaluate(()=>state().party),riverParty.slice(0,2));
   assert.equal(await page.evaluate(()=>state().memory.events.length),1);
@@ -577,6 +577,39 @@ try {
   await page.waitForFunction(()=>state().location==="21"&&!busy);
   assert.equal(await page.evaluate(()=>state().elapsed),10);
   await confirm();
+  // Mountain battles: legacy checkpoint, stable roster, actual resolution,
+  // reward and arrival at the main entrance, on both mobile viewport widths.
+  for(const [loc,aid,count,resource,amount] of [["17","fight-giant",1,"weapon",1],["18","fight-dwarves",6,"gold",6]]){
+   await page.evaluate(async loc=>{
+    const ids=["Anchor","Arbitrator","Immortal","Ronin","Deflector","Blue Mage","Bard","Proctor","Technomancer"].map(n=>cards.find(c=>c.name===n).id);
+    const s=(await rpc("new",{deck:ids,seed:42})).state;
+    s.location=loc;s.status="checkpoint";s.elapsed=8;s.inventory.weapon=50;
+    setData(await rpc("screen",{state:s}));tab="adventure";render();
+   },loc);
+   assert.equal(await page.evaluate(()=>state().status),"active");
+   await act(aid);
+   await page.waitForFunction(()=>modal?.inspect?.enemy?.length>0&&!busy);
+   assert.equal(await page.evaluate(()=>modal.inspect.enemy.length),count);
+   const enemy=await page.evaluate(()=>modal.inspect.enemy);
+   await page.locator('#sheet [data-action="close"]').click();
+   await page.reload();
+   await page.locator('[data-value="'+aid+'"]').waitFor({timeout:60000});
+   await act(aid);
+   await page.waitForFunction(()=>modal?.inspect?.enemy?.length>0&&!busy);
+   assert.deepEqual(await page.evaluate(()=>modal.inspect.enemy),enemy);
+   await page.locator('[data-action="deploy"]').first().click();
+   assert.match(await page.locator("#consequence-preview").innerText(),loc==="17"?/Menang \/ Seri/:/Seri:\s*Game Over/);
+   assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   if(process.env.M1_SCREENSHOTS)await page.screenshot({path:process.env.M1_SCREENSHOTS+"/mountain-battle-"+loc+"-"+width+".png"});
+   await confirm();await page.locator('.resolution.done').waitFor();
+   assert.equal(await page.evaluate(()=>state().last.battle.teams[1].length),count);
+   assert.equal(await page.evaluate(()=>state().last.battle.outcome),"WIN");
+   assert.equal(await page.evaluate(k=>state().last.gain[k],resource),amount);
+   assert.equal(await page.evaluate(()=>state().elapsed),9);
+   assert.equal(await page.evaluate(()=>state().location),"20");
+   assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+   await confirm();
+  }
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
   await page.evaluate(async()=>{let s=structuredClone(state());s.inventory.gold=6;setData(await rpc("screen",{state:s}))});

@@ -18,7 +18,7 @@ def display_name(c):
     prefix="Adventure NPC: "
     if c.class_name.startswith(prefix):
         name=c.class_name[len(prefix):]
-        return NPC_DISPLAY.get(name,name)
+        return "Kurcaci" if name.startswith("Kurcaci ") else NPC_DISPLAY.get(name,name)
     return c.class_name
 def battle(player, enemy, weapons=0, potions=()):
     s = ArenaState([list(player),list(enemy)])
@@ -54,6 +54,25 @@ SPIRITS = [
     npc("Arwah II",0,[],{"type":"Passive","effect":"DirectPower","value":10,"text":"PASSIVE: Kartu ini mendapat Power +10."}),
     npc("Arwah III",0,[],power(10),action("Protect",f("All",subject="This"),"PROTECT kartu ini!"))
 ]
+GIANT_ROLES=((),("Tank","Magic","Support"),("Tank","Melee"),("Magic","Support"))
+DWARF_ROLES=((),("Tank",),("Melee",),("Agility",),("Ranged",),("Magic",),("Support",))
+def partition(total, count, rand):
+    """Uniform weak composition, with zero and uneven allocations allowed."""
+    slots=list(range(total+count-1))
+    bars=sorted(slots.pop(rand(len(slots))) for _ in range(count-1))
+    return [b-a-1 for a,b in zip([-1,*bars],[*bars,total+count-1])]
+def mountain_enemies(kind, rand):
+    if kind=="giant":
+        raw, passive, boost=sorted(partition(20,3,rand),reverse=True)
+        return [npc("Raksasa",raw,list(GIANT_ROLES[rand(len(GIANT_ROLES))]),
+                    {"type":"Passive","effect":"DirectPower","value":passive,"text":f"PASSIVE: Kartu ini mendapat Power +{passive}."},
+                    power((3*boost+1)//2))]
+    if kind=="dwarves":
+        raw=partition(8,6,rand)
+        boost=partition(24,6,rand)
+        return [npc(f"Kurcaci {i+1}",r,list(DWARF_ROLES[rand(len(DWARF_ROLES))]),power(b))
+                for i,(r,b) in enumerate(zip(raw,boost))]
+    raise ValueError("Encounter tidak dikenal.")
 ROSTERS={"spirits":SPIRITS,"training":TRAIN,"bandit":BANDITS,"woods":SPIDERS,"witch":[WITCH]}
 def enemy_for(kind,party,deploy):
     return list(ROSTERS[kind])+([c for c in party if c not in deploy] if kind=="witch" else [])

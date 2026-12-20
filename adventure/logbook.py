@@ -2,7 +2,7 @@
 from adventure.content import PAGES, LOC
 
 ORIGINS={"Preman":"preman","Companion":"pengembara","Village Chief":"kepala desa","Temple Resident":"penghuni kuil","Adventurer":"petualang","Thief":"pencuri","Apothecary":"peracik ramuan","Farmer":"petani","Hunter":"pemburu","Instructor":"instruktur","Traveller":"pengembara","Guardian":"penjaga","Trainee":"peserta latihan","Captive":"tawanan","Bandit":"penyamun","Witch's Ally":"sekutu penyihir","Summoned Ally":"sekutu hasil ritual"}
-ENEMIES={"ruins-spirits":"ketiga arwah","event.preman-fight":"ketiga preman","fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fight-witch":"sang penyihir","duel":"para petarung dalam tanding persahabatan"}
+ENEMIES={"fight-giant":"sang raksasa","fight-dwarves":"gerombolan kurcaci","ruins-spirits":"ketiga arwah","event.preman-fight":"ketiga preman","fight-spiders":"kawanan laba-laba","fight-bandits":"para penyamun","fight-witch":"sang penyihir","duel":"para petarung dalam tanding persahabatan"}
 def join(xs):
     return ", ".join(xs[:-1])+" dan "+xs[-1] if len(xs)>1 else next(iter(xs),"")
 def label(i):return LOC.get(i,(i,))[0]
@@ -93,7 +93,7 @@ def event_text(e,identities,names):
         text=first_person(n.get(key,n.get("default",""))) or sentence("Kami menyelesaikan "+str(e.get("title") or "sebuah aktivitas"))
     if removed:text+=(" " if text else "")+sentence("Kami meninggalkan "+join(removed))
     if recruited:text+=(" " if text else "")+sentence(join(recruited)+" bergabung dengan kami")
-    if e.get("battle") and e["battle"].get("outcome")=="WIN":
+    if e.get("battle") and (e["battle"].get("outcome")=="WIN" or (aid=="fight-giant" and e["battle"].get("outcome")=="DRAW")):
         rewards=[str(delta[k])+" "+v for k,v in (("weapon","senjata"),("gold","emas"),("information","petunjuk"),("potion","ramuan")) if delta.get(k,0)>0]
         if rewards:text+=" "+sentence("Kami memperoleh "+join(rewards))
     if e.get("pending"):text+=" Pilihan berikutnya belum diselesaikan."

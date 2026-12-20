@@ -22,7 +22,7 @@ class CommunicationTest(unittest.TestCase):
                                 self.assertTrue(all(x["text"] for x in c["checks"]))
                                 self.assertEqual(c["bonuses"] and [b["met"] for b in c["bonuses"]] or [],[b["met"] for b in v["bonuses"]])
                         self.assertEqual(s,before)
-        self.assertEqual(len(seen),73)
+        self.assertEqual(len(seen),75)
         self.assertIn(("12","retreat",0),seen)
 
     def test_condition_language(self):
