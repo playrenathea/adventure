@@ -5,55 +5,6 @@
   "narrative": "Pasar menjadi tempat bertemunya warga dari berbagai penjuru desa. Petani membawa hasil panen, pedagang menawarkan barang dagangan, dan orang-orang berlalu-lalang di antara lapak. Sebagian datang untuk berbelanja, sebagian hanya melintas.",
   "activities": [
     {
-      "id": "catch",
-      "title": "Tangkap Pencuri",
-      "flavor": "",
-      "variants": [
-        {
-          "id": "v1",
-          "label": "",
-          "recruit": {
-            "any": [
-              {
-                "role": "Agility"
-              },
-              {
-                "skill": "Silence"
-              }
-            ]
-          },
-          "when": [
-            {
-              "size": [
-                ">=",
-                4
-              ]
-            },
-            {
-              "skill": "Silence"
-            },
-            {
-              "skill": "Protect"
-            }
-          ],
-          "limit": 2
-        }
-      ],
-      "narrative": {
-        "opportunity": "Seorang pencuri menyelipkan barang dagangan ke balik jubahnya. Ia menyusup di antara kerumunan pasar.",
-        "action": "Kalian mengejar pencuri itu sebelum ia menghilang di antara kerumunan.",
-        "obstacle": {
-          "default": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang.",
-          "no_candidate": "Ia membaur dengan orang-orang yang berdesakan, selalu mencari celah untuk menghilang."
-        },
-        "outcome": {
-          "default": "Pencuri itu mengembalikan barang yang diambilnya.\n\n“Aku tahu cara melewati tempat-tempat berbahaya tanpa terlihat. Kalau kalian bersedia memberiku kesempatan, aku bisa ikut.”"
-        },
-        "opportunity_revisited": "Seorang pedagang berseru ketika pencuri lain menyusup di antara kerumunan.",
-        "opportunity_exhausted": "Para pedagang kini dapat berniaga dengan lebih tenang. Tak terlihat lagi pencuri berkeliaran."
-      }
-    },
-    {
       "id": "pickpocket",
       "title": "Mencopet",
       "flavor": "",

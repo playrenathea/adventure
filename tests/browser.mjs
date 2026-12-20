@@ -39,7 +39,28 @@ try {
   await page.locator('#sheet [data-value="event.ignore"]').click();
   await page.waitForFunction('!state().encounters.active && !busy');
   assert.equal(await page.evaluate(()=>state().elapsed),5);
-  assert.deepEqual(await page.evaluate(()=>state().visit.attempts),{});
+  assert.deepEqual(await page.evaluate(()=>state().visit.attempts),{"event.ignore":1});
+  assert.equal(await page.evaluate(()=>data.activities.find(a=>a.id==="move").variants[0].time),0);
+  // Shop bundles use existing quantity controls and one transaction.
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="05";s.visit={attempts:{},successes:{}};s.inventory.gold=10;setData(await rpc("screen",{state:s}))});
+  await page.locator('[data-value="buy"]').click();
+  await page.locator('#sheet [data-value="0:1"]').click();
+  await page.locator('#sheet [data-value="1:1"]').click();
+  await page.locator('#sheet [data-value="1:1"]').click();
+  await page.locator('#sheet [data-action="confirm"]').click();
+  await page.waitForFunction('state().inventory.potion===7 && !busy');
+  assert.equal(await page.evaluate(()=>state().inventory.gold),0);
+  await page.locator('#sheet [data-action="confirm"]').click();
+  // Same selection component, voluntary stay costs no Time after an activity.
+  await page.evaluate(async()=>{let s=structuredClone(state());s.location="08";s.visit={attempts:{scout:1},successes:{scout:1}};setData(await rpc("screen",{state:s}))});
+  await page.locator('[data-value="stay"]').click();
+  assert.equal(await page.locator("#sheet-title").innerText(),"Tinggal di Pondok");
+  assert.match(await page.locator("#sheet").innerText(),/Pilih anggota yang tinggal/);
+  await page.locator('#sheet [data-action="sacrifice"]').first().click();
+  await page.locator('#sheet [data-action="confirm"]').click();
+  await page.waitForFunction('state().party.length===2 && !busy');
+  assert.equal(await page.evaluate(()=>state().elapsed),6);
+  await page.locator('#sheet [data-action="confirm"]').click();
   // Restore a clean new game for the baseline UI fixtures below.
   await page.evaluate(async({offered,party})=>setData(await rpc("new",{deck:offered,selected:party,seed:42,encounters:true})),{offered,party});
   // New global pool recruitment: choose 2 from 4, stable after reopening.
@@ -304,7 +325,7 @@ try {
   await openJournal();assert.equal(await page.locator(".journal-entry").count(),3);assert.match(await page.locator(".journal").innerText(),/Bergabung:.*Witch.*\(Penghuni Kuil\)/);await page.locator("#journal-member").selectOption("P1 - Witch");assert.equal(await page.locator(".journal-entry").count(),1);await page.locator("#story-tab").click();assert(await page.locator('[data-value="calling"]').isVisible());
   await act("move");await choose("01");await page.waitForFunction('state().location==="01" && !busy');assert.equal(await page.locator(".page-memory").count(),1);assert.equal(await page.locator('[data-value="move"] .activity-memory').count(),0);assert.doesNotMatch(await page.locator(".location-intro").innerText(),/Lihat jam di pojok kanan atas/);
   await act("move");await choose("04");await page.waitForFunction('state().location==="04" && !busy');
-  for(const aid of ["catch","pickpocket","trade","move"]){
+  for(const aid of ["pickpocket","trade","move"]){
     const flavor=page.locator('[data-action="activity"][data-value="'+aid+'"] .flavor');
     assert(await flavor.isVisible());assert((await flavor.innerText()).length>0);
     await act(aid);assert((await page.locator("#sheet").innerText()).length>0);await page.locator('#sheet [data-action="close"]').click();
@@ -533,5 +554,6 @@ try {
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
 } finally {await browser.close()}
+
 
 

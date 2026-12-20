@@ -5,42 +5,6 @@
   "narrative": "Para penjaga memeriksa barang bawaan orang-orang yang melintas. Di luar gerbang, jalan menuju hutan terbentang.\n\n“Kalau kalian masih memerlukan bekal, sebaiknya lengkapi sekarang. Perjalanan dari sini tidak akan mudah.”",
   "activities": [
     {
-      "id": "fellow",
-      "title": "Pengelana",
-      "flavor": "",
-      "variants": [
-        {
-          "id": "v1",
-          "label": "",
-          "recruit": {},
-          "when": [
-            {
-              "elapsed": 4
-            }
-          ],
-          "random": true,
-          "time": 0,
-          "move": [
-            "12"
-          ],
-          "limit": 1
-        }
-      ],
-      "narrative": {
-        "opportunity": "Seorang pengembara memeriksa petanya. Ia mendengar kalian hendak menghadapi naga dan berniat menyertai perjalanan itu.",
-        "action": "“Aku juga akan menempuh jalan itu. Lebih aman kalau kita berangkat bersama.”",
-        "obstacle": {
-          "default": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
-          "time_requirement": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin.",
-          "no_candidate": "Sang pengembara memeriksa petanya, sesekali mencocokkannya dengan arah mata angin."
-        },
-        "outcome": {
-          "default": "Pengembara itu bergabung dan kalian melanjutkan perjalanan menuju persimpangan hutan."
-        },
-        "opportunity_exhausted": "Pengembara itu telah bergabung dengan rombongan kalian."
-      }
-    },
-    {
       "id": "guardian",
       "title": "Penjaga",
       "flavor": "",
@@ -217,6 +181,39 @@
         "outcome": {
           "river": "Suara gemericik air terdengar di antara pepohonan. Sungai akhirnya terlihat.",
           "bandit": "Di tengah perjalanan, sekelompok penyamun menghadang jalan. Rupanya jalan lama ini tak seaman yang diharapkan."
+        }
+      }
+    },
+    {
+      "id": "stay",
+      "title": "Tinggal di Gerbang",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "time": "move",
+          "sacrifice": {
+            "kind": "voluntary"
+          },
+          "when": [
+            {
+              "size": [
+                ">=",
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Para penjaga terus mengawasi jalan menuju hutan.",
+        "action": "Beberapa anggota dapat memilih tinggal untuk membantu menjaga desa, sementara yang lain melanjutkan perjalanan.",
+        "obstacle": {
+          "default": "Setidaknya satu anggota harus melanjutkan perjalanan."
+        },
+        "outcome": {
+          "default": "Anggota yang dipilih berpamitan dan tinggal bersama para penjaga."
         }
       }
     },
