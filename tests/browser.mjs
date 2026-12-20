@@ -418,7 +418,7 @@ try {
   await page.reload();await page.locator('.resolution.done').waitFor({timeout:60000});
   assert.equal(await page.evaluate(()=>state().revision),battleRevision);
   await confirm();await page.locator('[data-action="retry-accept"]').waitFor();
-  assert.match(await page.locator("#sheet").innerText(),/Kalah/);
+  assert.match(await page.locator("#sheet").innerText(),/Menolak Tumbang/);
   await page.reload();await page.locator('[data-action="retry-accept"]').waitFor({timeout:60000});
   await page.locator('[data-action="retry-accept"]').click();
   await page.locator('[data-action="deploy"]').first().waitFor();
