@@ -472,7 +472,7 @@ function battleRevealMarkup(b){
  const cardsHtml=teams.map((team,i)=>'<div class="resolution-team"><strong>'+(i?"Lawan":"Rombongan")+'</strong><div class="grid">'+team.map((c,j)=>{
   const isLaw=law?.side===i&&law?.index===j, status=c.status==="Protected"||c.status==="Silenced";
   const base=card({name:c.name,raw:c.original_raw??c.raw,roles:[],skills:[]},{identity:null});
-  const evidence='<span class="resolution-law">'+(isLaw?'LAW':'')+'</span><span class="resolution-status status '+esc(c.status)+'">'+(status?effectIcon(c.status)+esc(c.status):'')+'</span><span class="resolution-power">Final Power '+esc(c.power)+(c.original_raw!=null&&c.original_raw!==c.raw?' · Raw '+esc(c.original_raw)+' → '+esc(c.raw):'')+'</span>';
+  const evidence='<span class="resolution-law">'+(isLaw?'LAW':'')+'</span><span class="resolution-status status '+esc(c.status)+'">'+(status?effectIcon(c.status)+esc(c.status):'')+'</span><span class="resolution-power">Final Power '+esc(c.power)+(c.original_raw!=null&&c.original_raw!==c.raw?' · Raw Power '+esc(c.original_raw)+' → '+esc(c.raw):'')+'</span>';
   return base.replace('class="card"','class="card resolution-card'+(isLaw?' law-source':'')+(status?' status-'+c.status.toLowerCase():'')+'"').replace('<span class="role">—</span>','').replace('</article>',evidence+'</article>');
  }).join("")+'</div></div>').join("");
  return '<div class="resolution-scores">'+scores+'</div><h3 class="battle-result resolution-outcome '+esc(b.outcome.toLowerCase())+'">'+esc(b.outcome)+' · '+esc(battleName(b.outcome))+'</h3><p class="resolution-phase" role="status"></p>'+(law?'<p class="resolution-law-text">'+esc(law.text)+'</p>':'')+'<div class="two battle-recap resolution-teams">'+cardsHtml+'</div><div class="resolution-breakdown two">'+teams.map((_,i)=>'<div>'+arenaBreakdown(b,i)+'</div>').join("")+'</div>';
@@ -543,7 +543,7 @@ function showResolution(resume=false){
 function acknowledgeResolution(){
  if(!modal?.finished)return;
  // Clear the UI-only checkpoint atomically with the already committed save.
- persist(); close(); render(); window.scrollTo(0,0);
+ persist(); close(); sheet.innerHTML=""; render(); window.scrollTo(0,0);
  if(state().pending){modal={type:"pending",selected:[],resolved:true};drawModal()}
 }
 function rewindItemChanges(cp){
