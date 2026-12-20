@@ -573,7 +573,7 @@ try {
   assert.equal(await page.locator('[aria-label="Selesai"]').count(),2);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/ruins-"+width+".png"});
-  await act("ruins-secret");await confirm();
+  await act("ruins-secret");await page.locator('#sheet [data-action="direct-route"][data-value="21"]').click();
   await page.waitForFunction(()=>state().location==="21"&&!busy);
   assert.equal(await page.evaluate(()=>state().elapsed),10);
   await confirm();
