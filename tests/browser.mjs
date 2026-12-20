@@ -131,7 +131,7 @@ try {
   const preQuestion=await page.evaluate(()=>JSON.stringify(state()));
   const preSave=await page.evaluate(()=>localStorage.getItem(key));
   assert.match(await page.locator(".story.location-intro .knowledge-entry").innerText(),/^Tanya Kepala Desa\s*\(gratis\)$/);
-  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[35,69,13]);
+  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[38,72,14]);
   await page.locator(".knowledge-entry").click();
   assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),["M01","M02","M03","M07","M05","M04","M28"]);
   assert(await page.evaluate(()=>new Set(Object.values(knowledgeBank.placements).flat()).size===Object.keys(knowledgeTopics).length));
@@ -169,7 +169,7 @@ try {
    ["03",["M09","M07","M31","M03","M11","M12","M21"],["Pengelana dan petualang","Bekal perjalanan"]],
    ["08",["M10","M19","M06","M29","M05","M12","M20"],["Rombongan dan perjalanan","Jalur dan pengetahuan"]],
    ["09",["M08","M16","M17","M15","M14","M13","M23","M26"],["Mengenali kemampuan","Pertarungan","Latihan dan pengalaman"]],
-   ["11",["M19","M11"],[]]]){
+   ["11",["M19","M11"],[]],["19",["U01","U02","U03"],[]]]){
    await page.evaluate(async loc=>{let s=structuredClone(state());s.location=loc;setData(await rpc("screen",{state:s}))},loc);
    await page.locator(".location-intro .knowledge-entry").click();
    assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),order);
