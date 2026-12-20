@@ -8,8 +8,25 @@ const rpc=(cmd,fields={})=>new Promise((resolve,reject)=>{let id=++seq;requests.
 const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const icons={bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',gold:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-3-6h5a2 2 0 0 1 0 4H9"/>',potion:'<path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8"/>',information:'<path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/>',weapon:'<path d="m14 3 7-1-1 7L9 20l-5-5L14 3ZM3 12l9 9M3 21l4-4"/>',party:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',time:'<path d="M6 3h12M6 21h12M8 3v4l4 5-4 5v4M16 3v4l-4 5 4 5v4"/>',rush:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',battle:'<path d="m3 3 5 1 12 12-4 4L4 8 3 3Zm9 7 7-7 2 5-5 5M3 21l5-5m-6-1 7 7m6-6 6 6"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>',check:'<path d="m5 12 4 4L19 6"/>',cross:'<path d="m6 6 12 12M18 6 6 18"/>',good:'<ellipse cx="12" cy="3.5" rx="4.5" ry="1.5"/><circle cx="12" cy="14" r="7.5"/><path d="M9 16q3 3 6 0M9 12h.01M15 12h.01"/>',bad:'<path d="M5 10Q1 6 4 2L9 6M19 10q4-4 1-8l-5 4"/><circle cx="12" cy="14" r="7.5"/><path d="m8 11 3 1m5-1-3 1M9 16q3 3 6 0"/>',terminal:'<path d="M7 14C1 9 5 2 12 2s11 7 5 12v3H7zM9 14v3m6-3v3M12 10l-1 2h2M4 19l16 4M4 23l16-4"/><circle cx="9" cy="8" r="1.5"/><circle cx="15" cy="8" r="1.5"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01" stroke-width="3"/>',recruit:'<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M18 8v8m-4-4h8"/>',travel:'<path d="M3 12h17m-6-6 6 6-6 6"/>',book:'<path d="M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1zM12 5v15"/>',pack:'<rect x="5" y="6" width="14" height="16" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/>',loss:'<path d="M4 12h16M12 4v16" transform="rotate(45 12 12)"/>'};
 icons["river-up"]='<path d="M12 20V4m-6 6 6-6 6 6"/>';
-icons["river-help"]='<path d="M3 12h4l3-4 3 3 3-3 5 4M3 12l4 5 5 3 5-3 4-5M10 13l3 3m-5-1 2 2"/>';
-const ico=k=>icons[k]?'<svg class="ico ico-'+k+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[k]+'</svg>':'';
+/* Lucide hand-helping, v0.456.0.
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+*/
+icons["river-help"]='<path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/>';
+const ico=k=>icons[k]?'<svg class="ico ico-'+k+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="'+(k==="river-help"?2:1.7)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[k]+'</svg>':'';
 const resourceLabel=k=>({gold:"Gold",potion:"Potion",information:"Information",weapon:"Weapon",party:"Party"})[k]||k;
 const amt=o=>Object.entries(o||{}).filter(([,v])=>v).map(([k,v])=>esc(v)+" "+esc(resourceLabel(k))).join(" · ");
 const richAmt=o=>Object.entries(o||{}).filter(([,v])=>v).map(([k,v])=>'<span class="amount">'+ico(k)+esc(v)+' '+esc(resourceLabel(k))+'</span>').join(" · ");
@@ -282,7 +299,7 @@ function fullDeck(s){if(s.global_pool){const ids=[...new Set(s.removed)].filter(
 function partyContent(s){return viewTabs("resource-tab",[["party","Party"],["stats","Statistik"],["deck",s.global_pool?"Sudah keluar":"Seluruh Kartu"]],resourceView)+(resourceView==="stats"?compositionMarkup(partyGroups(s)):resourceView==="deck"?fullDeck(s):'<section class="party-cards">'+grid(s.party)+'</section>')+deedsPanel(s)}
 function specialResources(){const p=data.special?.potion,w=data.special?.weapon;return p||w?'<section class="special-inventory">'+(p?'<div>'+specialSkill({...p,kind:"potion"})+'<small>'+(p.used?"Sudah digunakan":"Siap digunakan dalam Battle")+'</small></div>':'')+(w?'<div>'+specialSkill({...w,kind:"weapon"})+'<small>'+(w.lost?"Hilang bersama "+esc(cardName(w.target)):"Dipasang pada "+esc(cardName(w.target)))+'</small></div>':'')+'</section>':""}
 function resourcesPage(s){return '<section class="resources-page"><div class="resource-strip">'+resourceOrder.map(k=>'<button class="resource-detail-row '+(!s.inventory[k]?"resource-zero":"")+'" data-action="help" data-value="'+k+'" aria-label="'+esc(resourceLabel(k)+" "+s.inventory[k])+'"><span>'+ico(k)+'<b>'+s.inventory[k]+'</b></span><small>'+esc(resourceLabel(k))+'</small></button>').join("")+'</div>'+specialResources()+partyContent(s)+'</section>'}
-function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.15.2</p>',null);sheet.scrollTop=0}
+function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.15.3</p>',null);sheet.scrollTop=0}
 let adventureScroll=0;
 const alignment=s=>s.deeds.good===s.deeds.bad?"neutral":s.deeds.good?"good":"bad";
 const potionEffects=s=>alignment(s)==="good"?"Protect saja":alignment(s)==="bad"?"Silence saja":"Protect dan Silence";
@@ -490,9 +507,10 @@ function riverBoard(rolling=false){
  const shore=(title,ids)=>'<section class="river-shore"><div class="river-shore-head"><b>'+title+'</b><small>'+ids.length+' anggota</small></div>'+(ids.length?'<div class="river-grid">'+ids.map(cardMarkup).join("")+'</div>':'<p class="muted river-empty">Belum ada anggota.</p>')+'</section>';
  const upper=rolling?[]:state().party.filter(id=>safe.has(id)||planned.has(id)),middle=rolling?state().party.filter(id=>Object.hasOwn(r.rolls,id)):r.drifting.filter(id=>!planned.has(id)),lower=state().party.filter(id=>!upper.includes(id)&&!middle.includes(id));
  const reservation=riverArm?{[riverArm.kind==="info"?"information":"potion"]:riverArm.kind==="info"?r.options[riverArm.id].information_cost:1}:{};
- const instruction=targetMode?'Pilih anggota yang ingin dibantu oleh '+esc(cardName(riverHelper))+'.':riverArm?riverArm.kind==="info"?'Ketuk Seberang untuk menggunakan Information.':'Pilih Seberang atau Bantu untuk menggunakan Potion.':'Ketuk ikon menyala: '+ico("river-up")+' Seberang · '+ico("river-help")+' Bantu';
+ const instruction=targetMode?'Pilih anggota yang ingin dibantu oleh '+esc(cardName(riverHelper))+'.':riverArm?riverArm.kind==="info"?'Ketuk Seberang untuk menggunakan Information.':'Pilih Seberang atau Bantu untuk menggunakan Potion.':'Ketuk ikon yang menyala.';
+ const legend=planning?'<div class="river-legend" role="list" aria-label="Arti ikon">'+[["river-up","Seberang"],["river-help","Bantu"],["rush","Rush (gratis)"],["potion",resourceLabel("potion")],["information",resourceLabel("information")]].map(([kind,label])=>'<span role="listitem">'+ico(kind)+esc(label)+'</span>').join("")+'</div>':"";
  return '<section class="river-puzzle" aria-label="Penyeberangan sungai"><div class="river-tools"><div>'+["potion","information"].map(k=>'<span class="amount '+(!(r.inventory[k]-(reservation[k]||0))?"muted":"")+'">'+ico(k)+esc(r.inventory[k]-(reservation[k]||0))+'<span class="river-resource-label"> '+resourceLabel(k)+'</span></span>').join("")+'</div>'+(planning?'<button data-action="river-undo" '+(!r.undo&&!riverArm&&!riverHelper?'disabled':'')+'>↶ Undo</button>':'')+'</div>'+
- (planning?'<div class="river-instruction" aria-live="polite"><span>'+instruction+'</span>'+(targetMode||riverArm?'<button data-action="river-clear">Batal</button>':'')+'</div>':'')+
+ (planning?'<div class="river-instruction" aria-live="polite"><span>'+instruction+'</span>'+(targetMode||riverArm?'<button data-action="river-clear">Batal</button>':'')+'</div>':'')+legend+
  shore(r.phase==="plan"?"Seberang · rencana":"Seberang",upper)+'<div class="river-water '+(middle.length?'river-has-drifters':'')+'"><span></span><span></span><span></span>'+(middle.length?'<div class="river-drifters"><b>'+(rolling?"Menyeberang":r.phase==="ready"?"Hilang terseret arus":"Terseret arus")+'</b><div class="river-grid">'+middle.map(cardMarkup).join("")+'</div></div>':ico("travel"))+'</div>'+shore("Tepian awal",lower)+'</section>'
 }
 function riverControls(r){
