@@ -461,7 +461,7 @@ def random_recruit(s,ids,n):
 def move(s,d):
     req(d in LOC,"Destinasi tidak valid.");s["location"]=d;s["visit"]={"attempts":{},"successes":{}}
     if s.get("global_pool"):s["visit_serial"]=s.get("visit_serial",0)+1
-    if d in ("16","17","18","19"):s["status"]="checkpoint"
+    if d in ("16","17","18","19","20"):s["status"]="checkpoint"
     else:s["status"]="active"
 def mountain_view(s):
     session=s.get("mountain_session")
@@ -497,7 +497,8 @@ def mountain_command(s,revision,op):
     remove_cards(out,removed)
     out.pop("mountain_session")
     out["mountain_complete"]=True
-    out["status"]="checkpoint" if survivors else "game_over"
+    if survivors:move(out,"20")
+    else:out["status"]="game_over"
     out["last"]={"title":"Longsoran Batu","activity_id":"mountain-slide","origin":"16","time":1,
         "cost":{k:before["inventory"][k]-out["inventory"][k] for k in RES if before["inventory"][k]!=out["inventory"][k]},
         "gain":{},"removed":removed,"messages":["Rombongan berhasil melewati longsoran." if survivors else "Tak seorang pun berhasil melewati longsoran."],

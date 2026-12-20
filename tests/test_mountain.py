@@ -59,6 +59,7 @@ class MountainTest(unittest.TestCase):
         self.assertEqual(s["memory"]["events"][-1]["activity_id"],"mountain-slide")
         self.assertEqual(len(s["memory"]["events"][-1]["mountain"]["rounds"]),2)
         self.assertIn(s["status"],("checkpoint","game_over"))
+        self.assertEqual(s["location"],"20" if s["party"] else "16")
         self.assertIsNone(d.screen(s)["mountain"])
 
     def test_timeout(self):

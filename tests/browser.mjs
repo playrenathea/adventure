@@ -547,6 +547,7 @@ try {
   await mt("next").click();await page.waitForFunction(()=>state().mountain_complete&&!busy);
   assert.equal(await page.evaluate(()=>state().elapsed),9);
   assert.equal(await page.evaluate(()=>state().memory.events.at(-1).mountain.rounds.length),2);
+  assert.equal(await page.evaluate(()=>state().location),"20");
   await page.emulateMedia({reducedMotion:"no-preference"});
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
