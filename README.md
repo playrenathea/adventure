@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village, Forest and River v0.15.1, pages 01–15 playable. Pages 16–19 are saved mountain-entry checkpoints.
+Current game: Village, Forest and River v0.15.2, pages 01–15 playable. Pages 16–19 are saved mountain-entry checkpoints.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -151,3 +151,6 @@ Pages 16–19 are **saved checkpoints**, not implemented mountain encounters. Th
 
 ## v0.15.1 — River Crossing and Rescue
 Plan in the existing activity sheet, commit once (1 Time), and roll exactly one d6 per planned target. A 1 leaves the target in the river; 2–6 reaches the far shore. Rescue uses the remaining Action, Potion and Information under the same role rules, without rolling again. Members who did not attempt crossing can help rescue but cannot join the rescue as new crossing targets. Save the actual result before presenting animation; Undo affects only the uncommitted round. Any unrescued member is swept away; waiting members are left behind. Choose an existing mountain route without additional Time. Legacy drafts are uncommitted; earlier mountain checkpoints remain unchanged.
+
+## v0.15.2 — Direct river board
+Select crossing or help directly on each card; help highlights legal targets in place. Information and Potion are reversible selections until an action is chosen; the engine applies the existing costs atomically. Rush indicates unused free Action. Identity, position and contextual icons replace the role and action text on card faces. Draft Undo, save/resume, one-roll commit and deterministic rescue are unchanged.
