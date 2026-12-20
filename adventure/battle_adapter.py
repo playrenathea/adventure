@@ -58,7 +58,13 @@ def accepts(player,enemy,kind,pos):
     (e._apply_protect if kind=="Protect" else e._apply_silence)(s,pos)
     return s.status_at(pos)==(Status.PROTECTED if kind=="Protect" else Status.SILENCED)
 def detail(s,totals,weapons=0):
+    # Expose the canonical active Law and its source, never infer from skill text.
+    active = s.special_environment.active_law if s.special_environment else None
+    source = next(({"side": i, "index": j, "text": active.text}
+                   for i, team in enumerate(s.arena) for j, card in enumerate(team)
+                   if active is not None and any(skill is active for skill in card.skills)), None)
     return {"totals":totals,"outcome":"WIN" if totals[0]>totals[1] else "LOSE" if totals[0]<totals[1] else "DRAW",
             "subtotal":[sum(e.effective_power_at(s,(i,j)) for j in range(len(team))) for i,team in enumerate(s.arena)],
             "weapon_bonus":[3*weapons,0],
+            "active_law":source,
             "teams":[[{"original_raw":c.raw_power,"name":display_name(c),"raw":e.effective_raw_power(s,(i,j)),"power":e.effective_power_at(s,(i,j)),"status":str(s.status_at((i,j)))} for j,c in enumerate(team)] for i,team in enumerate(s.arena)]}
