@@ -306,8 +306,25 @@ def finish_encounter(s,aid,success):
         e["used"].append(key)
     else:
         s["encounters"]["active"]=None
-    if key=="ignore":s["last"]["messages"]=["Kalian melanjutkan perjalanan."]
-    elif key=="preman-fight" and not success:s["last"]["messages"]=["Ketiga preman tidak menyerah. Kalian mundur."]
+    message={
+        "preman-talk":"Ketiga preman mengurungkan niatnya.",
+        "preman-recruit":"Salah satu preman memutuskan ikut menghadapi Naga.",
+        "preman-release":"Warga selamat. Ketiga preman pergi.",
+        "catch":"Kalian berhasil menghentikan pencuri dan mengembalikan barang curian.",
+        "thief-recruit":"Pencuri itu setuju menebus kesalahannya dengan membantu kalian.",
+        "thief-release":"Pencuri berjanji tidak mengulang perbuatannya.",
+        "merchant-help":"Roda berhasil diangkat. Pedagang berterima kasih dan menyiapkan kembali keretanya.",
+        "directions":"Pengelana berterima kasih dan segera melanjutkan perjalanan.",
+        "traveller-recruit":"Pengelana setuju melanjutkan perjalanan bersama kalian.",
+        "lost-return":"Pemilik tas menyambut kalian dengan lega.",
+        "lost-keep":"Kalian menyimpan isi tas sebagai bekal perjalanan.",
+        "repair-work":"Kerusakan berhasil diperbaiki.",
+        "repair-gold":"Warga memberikan sejumlah uang sebagai tanda terima kasih.",
+        "repair-good":"Warga berterima kasih atas bantuan kalian.",
+        "ignore":"Kalian melanjutkan perjalanan."
+    }.get(key)
+    if key=="preman-fight" and not success:message="Ketiga preman tidak menyerah. Kalian mundur."
+    if message:s["last"]["messages"]=[message]
 def shortlist(s,ids,aid,count):
     if not s.get("global_pool"):return ids
     # Stable for the same opportunity, independent of UI opens and battle RNG.

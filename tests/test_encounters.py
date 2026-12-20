@@ -76,6 +76,9 @@ class EncounterTest(unittest.TestCase):
         self.assertEqual(apply(s,"event.repair-gold")["inventory"]["gold"],5)
         self.assertTrue(apply(s,"event.repair-good")["deeds"]["good"])
         s=force(run_at("10"),"traveller")
+        self.assertFalse(variant(s,"directions")["available"])
+        s["inventory"]["information"]=1
+        informed=apply(s,"event.directions");self.assertTrue(informed["deeds"]["good"]);self.assertEqual(informed["inventory"]["information"],0)
         out=apply(s,"event.traveller-recruit",recruit=variant(s,"traveller-recruit")["choices"][:1],destination="12")
         self.assertEqual((out["location"],out["elapsed"]),("12",0));self.assertIsNone(e.active(out))
     def test_existing_save_unchanged(self):

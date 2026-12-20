@@ -55,7 +55,7 @@ def actions(s):
         a("merchant-potion","Beli Ramuan Spesial","Pedagang menawarkan ramuan dengan harga biasa.",{"special":"potion","special_price":2})
         a("merchant-weapon","Beli Senjata Spesial","Pedagang menawarkan senjata dengan harga biasa.",{"special":"weapon","special_price":5})
     elif kind=="traveller":
-        a("directions","Beri Petunjuk","Jelaskan jalan menuju hutan dan sungai.",{"deed":"good"})
+        a("directions","Beri Petunjuk","Jelaskan jalan menuju hutan dan sungai.",{"cost":{"information":1},"deed":"good"})
         route={"move":["12"],"time":0} if s["location"]!="12" else {"time":0}
         a("traveller-recruit","Ajak Bergabung","Lanjutkan perjalanan bersama pengelana.",{"recruit":{},"identity":"Traveller",**route})
     elif kind=="lost":
