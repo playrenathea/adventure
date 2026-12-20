@@ -32,7 +32,7 @@ class ForestTest(unittest.TestCase):
         self.assertEqual((len(x["party"]),len(x["removed"]),x["inventory"]["weapon"],x["inventory"]["information"]),(2,3,1,12))
         self.assertEqual(d.activities(x),[])
         z=d.continuation(x,[0],x["revision"])
-        self.assertEqual((z["status"],z["location"],z["elapsed"],z["inventory"]["information"]),("segment_complete","15",1,0))
+        self.assertEqual((z["status"],z["location"],z["elapsed"],z["inventory"]["information"]),("active","15",1,0))
     def test_brew(self):
         s=at("13");s["inventory"]["potion"]=6;s["elapsed"]=14
         x=apply(s,"sleeping-brew")
@@ -42,7 +42,7 @@ class ForestTest(unittest.TestCase):
         s=at("11",deck()[:5]);s["inventory"]["gold"]=6
         with self.assertRaises(ValueError):apply(s,"toll",selection=s["party"][:3],destination="15")
         x=apply(s,"toll",selection=s["party"][:2],destination="15")
-        self.assertEqual((len(x["party"]),len(x["removed"]),x["inventory"]["gold"],x["status"]),(2,3,0,"segment_complete"))
+        self.assertEqual((len(x["party"]),len(x["removed"]),x["inventory"]["gold"],x["status"]),(2,3,0,"active"))
     def test_ritual(self):
         s=at("14",deck()[:3]);s["inventory"].update(information=14)
         x=apply(s,"ritual",selection=s["party"][:2],recruit=[s["pool"][0]])
@@ -50,7 +50,7 @@ class ForestTest(unittest.TestCase):
         self.assertEqual(len(x["party"]),2)
         with self.assertRaises(ValueError):apply(x,"ritual",selection=x["party"],recruit=[x["pool"][0]])
         z=apply(x,"find-river",destination="15")
-        self.assertEqual(z["status"],"segment_complete")
+        self.assertEqual(z["status"],"active")
     def test_bargain(self):
         s=at("14");s["inventory"]["information"]=14
         with self.assertRaises(ValueError):apply(s,"bargain")
@@ -69,7 +69,7 @@ class ForestTest(unittest.TestCase):
             self.assertEqual(result["subtotal"],[sum(c["power"] for c in team) for team in result["teams"]])
             self.assertEqual([c["original_raw"] for c in result["teams"][0]],[d.CAT[i].raw_power for i in s["party"]])
             self.assertEqual(d.screen(json.loads(json.dumps(x)))["state"]["last"]["battle"],result)
-            if loc=="11":self.assertEqual(x["status"],"segment_complete")
+            if loc=="11":self.assertEqual(x["status"],"active")
             if loc=="13":self.assertEqual(x["pending"]["kind"],"route")
             if loc=="14":self.assertEqual(x["location"],"14")
     def test_time_first(self):
@@ -78,3 +78,4 @@ class ForestTest(unittest.TestCase):
         self.assertEqual(x["status"],"game_over")
         self.assertEqual(x["party"],s["party"])
         self.assertEqual(x["inventory"],s["inventory"])
+

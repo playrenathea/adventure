@@ -4,7 +4,7 @@
 
 GitHub Pages serves the tested browser build from main. No backend, account, database, or additional hosting required. Save games use browser localStorage. Source, runtime and content are public in this playtest arrangement.
 
-Current game: Village and Forest v0.14.0 — Gameplay Experience Pass M1, pages 01–15. River is the end of this playtest segment.
+Current game: Village, Forest and River v0.15.0, pages 01–15 playable. Pages 16–19 are saved mountain-entry checkpoints.
 
 ## Development
 - `content/the-last-tribute/manifest.json`: content pack metadata.
@@ -142,3 +142,9 @@ The six encounters reuse the existing activity, recruitment, battle, special-ite
 
 
 Village refinement: Tinggal di Balai, Tinggal di Pondok and Tinggal di Gerbang reuse the existing selection/removal mechanism; choose one or more members but retain at least one. Cost 1 Time, or RUSH after an activity at that visit; no additional reward or Deed. Toko Ramuan uses existing exchange controls: 1 Potion for 2 Gold or 3 Potion for 4 Gold, both repeatable in one transaction.
+
+
+## v0.15.0 — River Crossing
+Page 15 is now a playable deterministic crossing puzzle, using existing Role, Potion, Information, party/identity and history systems. Each capable member has one Action; another costs 1 Potion to refresh, plus any Magic cost (1 Potion per Action). Carry moves only the target and works from either shore; Tank cannot be carried. Hybrid roles combine capabilities and use the cheapest legal Action; only Tank's explicit restriction overrides. Information bypasses Action: pure Ranged 1, hybrid Ranged 2, otherwise 3. A plan can be undone and survives reload; no permanent changes until departure. One Time and one committed activity include crossing and onward movement. If Time reaches 15, existing timeout-before-effects applies. At least one member must cross; others leave the party through the existing removal path. No Deed awarded.
+
+Pages 16–19 are **saved checkpoints**, not implemented mountain encounters. The four visible route descriptions provide sensory clues without naming enemies. Older saves at the former River checkpoint resume the puzzle without new Time or history. Existing village/forest rules and random encounters are unchanged.

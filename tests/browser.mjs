@@ -131,7 +131,7 @@ try {
   const preQuestion=await page.evaluate(()=>JSON.stringify(state()));
   const preSave=await page.evaluate(()=>localStorage.getItem(key));
   assert.match(await page.locator(".story.location-intro .knowledge-entry").innerText(),/^Tanya Kepala Desa\s*\(gratis\)$/);
-  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[31,65,12]);
+  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[35,69,13]);
   await page.locator(".knowledge-entry").click();
   assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),["M01","M02","M03","M07","M05","M04","M28"]);
   assert(await page.evaluate(()=>new Set(Object.values(knowledgeBank.placements).flat()).size===Object.keys(knowledgeTopics).length));
@@ -176,7 +176,7 @@ try {
    assert.deepEqual(await page.locator(".knowledge-group h3").allInnerTexts(),headings);
    await page.locator('#sheet [data-action="close"]').click();
   }
-  for(const loc of ["12","13","15"]){
+  for(const loc of ["12","13"]){
    await page.evaluate(async loc=>{let s=structuredClone(state());s.location=loc;setData(await rpc("screen",{state:s}))},loc);
    assert.equal(await page.locator(".knowledge-entry").count(),0);
   }
@@ -350,12 +350,56 @@ try {
   assert.equal(await page.evaluate(()=>JSON.stringify(state())),beforeBattle);
   await page.locator('#sheet [data-action="close"]').click();assert.doesNotMatch(await page.locator('[data-action="activity"][data-value="sleeping-brew"] .summary').innerText(),/12 Information|6 Potion|tanpa biaya/);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="terminal"]').count(),1);assert.equal(await page.locator('[data-value="fight-spiders"] [data-icon="battle"]').count(),1);await act("sleeping-brew");assert.match(await page.locator("#consequence-preview").innerText(),/Potion.*−6/s);assert.equal(await page.locator("#sheet .relevant-inventory").count(),0);assert.match(await page.locator("#consequence-preview").innerText(),/RUSH/);await confirm();await page.waitForFunction('state().pending?.kind==="route" && !busy');
   await page.reload();await page.locator("#sheet-title").filter({hasText:"Keluar dari Hutan"}).waitFor({timeout:60000});
-  await page.locator('[data-action="pending-route"][data-value="0"]').click();await page.waitForFunction('state().status==="segment_complete" && !busy');
+  await page.locator('[data-action="pending-route"][data-value="0"]').click();await page.waitForFunction('state().status==="active" && state().location==="15" && !busy');
   assert.equal(await page.evaluate(()=>state().location),"15");
-  assert.equal(await page.locator(".location-intro p").first().textContent(),"Pepohonan mulai merenggang. Suara gemericik yang samar berubah menjadi deru air ketika kalian mencapai tepian sungai.\n\nKini hutan berada di belakang kalian. Di seberang sungai, pegunungan menjulang.");
+  assert.match(await page.locator(".location-intro p").first().textContent(),/Sungai yang deras memisahkan hutan dari kaki pegunungan/);
   await confirm();await page.locator("#sheet").waitFor({state:"hidden"});
-  await openJournal();await page.locator("#journal-member").selectOption("");assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Hutan Gelap → Tepi Sungai/);await page.locator("#story-tab").click();
+  await openJournal();await page.locator("#journal-member").selectOption("");assert.match(await page.locator(".journal").innerText(),/Pilihan perjalanan/);assert.match(await page.locator(".journal").innerText(),/Hutan Gelap → Sungai/);await page.locator("#story-tab").click();
   assert(await page.evaluate("document.documentElement.scrollWidth<=innerWidth"));
+  // River puzzle: cross, help from the far shore, reload, undo, information,
+  // immersive route hints, and a single atomic departure.
+  const riverParty=await page.evaluate(async()=>{
+   const pick=r=>cards.find(c=>c.roles.length===1&&c.roles[0]===r).id;
+   const party=["Tank","Ranged","Support"].map(pick);
+   const extra=cards.filter(c=>!party.includes(c.id)).slice(0,6).map(c=>c.id);
+   const s=(await rpc("new",{deck:[...party,...extra],seed:123,selected:party})).state;
+   s.location="15";s.elapsed=8;s.inventory.potion=2;s.inventory.information=2;
+   setData(await rpc("screen",{state:s}));return party
+  });
+  await page.locator(".knowledge-entry").click();
+  assert.equal(await page.locator('[data-action="knowledge-question"]').count(),4);
+  await page.locator('#sheet [data-action="close"]').click();
+  assert.equal(await page.locator('.river-route:not([disabled])').count(),0);
+  const openRiver=id=>page.locator('[data-action="river-card"][data-value="'+id+'"]').click();
+  await openRiver(riverParty[0]);await page.locator('[data-action="river-cross"]').click();
+  await page.waitForFunction(()=>data.river.crossed.length===1&&!busy);
+  await openRiver(riverParty[0]);await page.locator('[data-action="river-carry"]').click();
+  await page.locator('[data-action="river-target"][data-value="'+riverParty[1]+'"]').click();
+  await page.waitForFunction(()=>data.river.crossed.length===2&&!busy);
+  assert.equal(await page.evaluate(()=>data.river.inventory.potion),1);
+  await page.reload();await page.locator(".river-puzzle").waitFor({timeout:60000});
+  assert.equal(await page.evaluate(()=>data.river.crossed.length),2);
+  await page.locator('[data-action="river-undo"]').click();
+  await page.waitForFunction(()=>data.river.crossed.length===1&&!busy);
+  assert.equal(await page.evaluate(()=>data.river.inventory.potion),2);
+  await openRiver(riverParty[1]);await page.locator('[data-action="river-info"]').click();
+  await page.waitForFunction(()=>data.river.crossed.length===2&&!busy);
+  assert.equal(await page.evaluate(()=>data.river.inventory.information),1);
+  assert.equal(await page.evaluate(()=>state().inventory.information),2);
+  assert.equal(await page.locator('.river-route:not([disabled])').count(),4);
+  assert.doesNotMatch(await page.locator(".river-routes").innerText(),/Raksasa|Goblin/i);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/river-"+width+".png",fullPage:true});
+  await page.locator('[data-action="river-route"][data-value="17"]').click();
+  assert.match(await page.locator("#sheet").innerText(),/Ditinggalkan \(1\)/);
+  assert(await page.locator("#sheet").evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await page.locator('[data-action="river-finish"]').click();
+  await page.waitForFunction(()=>state().location==="17"&&!busy);
+  assert.equal(await page.evaluate(()=>state().status),"checkpoint");
+  assert.equal(await page.evaluate(()=>state().elapsed),9);
+  assert.deepEqual(await page.evaluate(()=>state().party),riverParty.slice(0,2));
+  assert.equal(await page.evaluate(()=>state().memory.events.length),1);
+  await confirm();
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
   await page.evaluate(async()=>{let s=structuredClone(state());s.inventory.gold=6;setData(await rpc("screen",{state:s}))});
@@ -554,6 +598,7 @@ try {
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
 } finally {await browser.close()}
+
 
 
 

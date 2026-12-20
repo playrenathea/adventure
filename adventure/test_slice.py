@@ -16,7 +16,7 @@ class SliceTest(unittest.TestCase):
         s=d.new(deck(),1);self.assertEqual((len(s["party"]),len(s["pool"]),s["elapsed"],s["location"]),(3,6,0,"01"));self.assertEqual(d.new(deck(),1),s)
     def test_catalog(self):self.assertEqual(len(d.catalog()),188)
     def test_topology(self):
-        self.assertEqual(len(LOC),15)
+        self.assertEqual(len(LOC),19)
         self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),44)
         for k in LOC:
             for a in LOC[k][2]:
@@ -85,9 +85,10 @@ class SliceTest(unittest.TestCase):
             self.assertEqual(len(inspect["enemy"]),5 if kind=="woods" else 4)
     def test_escort(self):
         s=at("10");s["inventory"]["gold"]=10
-        x=apply(s,"escort");self.assertIn(x["location"],("11","15"));self.assertIn(x["status"],("active","segment_complete"))
+        x=apply(s,"escort");self.assertIn(x["location"],("11","15"));self.assertEqual(x["status"],"active")
     def test_checkpoint(self):
         s=at("10");x=apply(s,"move",destination="12")
         self.assertEqual(x["status"],"active");self.assertEqual({a["id"] for a in d.activities(x)},{"left-path","right-path","unmarked-trail","retreat"})
 if __name__=="__main__":unittest.main()
+
 

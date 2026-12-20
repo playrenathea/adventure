@@ -20,7 +20,7 @@ class LogbookTest(unittest.TestCase):
         b=event(2,kind="route",aid="fight-spiders",origin="13",dest="15",delta={"information":-12})
         es=normalize([a,b]);self.assertEqual(len(es),1);self.assertFalse(es[0]["pending"])
         txt=compose({"events":[a,b]},{"mage":"Temple Resident"},{"mage":"Blue Mage"})[0]["text"]
-        self.assertIn("seorang diri",txt);self.assertIn("perlindungan pada penghuni kuil (Blue Mage)",txt);self.assertIn("Tepi Sungai",txt);self.assertNotIn("belum diselesaikan",txt)
+        self.assertIn("seorang diri",txt);self.assertIn("perlindungan pada penghuni kuil (Blue Mage)",txt);self.assertIn("Sungai",txt);self.assertNotIn("belum diselesaikan",txt)
     def test_timeout(self):
         a=event(1,kind="timeout",aid="calling",origin="02",dest="02",status="game_over")
         self.assertNotIn("bergabung",event_text(a,{},{}))
@@ -40,3 +40,4 @@ class LogbookTest(unittest.TestCase):
         es=[event(1,origin="01",dest="02"),event(2,origin="02",dest="05")]
         blocks=compose({"events":es,"start":{"location":"01"}},{},{})
         self.assertEqual(len(blocks),1);self.assertIn("melalui Kuil",blocks[0]["text"])
+

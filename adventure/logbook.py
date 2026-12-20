@@ -6,7 +6,7 @@ ENEMIES={"event.preman-fight":"ketiga preman","fight-spiders":"kawanan laba-laba
 def join(xs):
     return ", ".join(xs[:-1])+" dan "+xs[-1] if len(xs)>1 else next(iter(xs),"")
 def label(i):return LOC.get(i,(i,))[0]
-def region(i):return "Desa" if i<="10" else "Hutan" if i<="14" else "Sungai"
+def region(i):return "Desa" if i<="10" else "Hutan" if i<="14" else "Sungai" if i=="15" else "Pegunungan"
 def member(i,identities,names):
     name=names.get(i,i)
     origin=ORIGINS.get(identities.get(i))
@@ -46,7 +46,10 @@ def event_text(e,identities,names):
     if kind=="route":return "Kami memilih tetap di tempat." if origin==dest else "Kami melanjutkan perjalanan menuju "+label(dest)+"."
     if kind=="recruit":return sentence(join(recruited)+" bergabung dengan kami") if recruited else "Pilihan perekrutan selesai."
     if aid=="move":return "Kami menuju "+label(dest)+"." if origin!=dest else "Kami tetap di "+label(origin)+"."
-    if e.get("battle"):
+    if aid=="river-crossing":
+        text=sentence("Kami menyeberangi sungai menuju "+label(dest))
+        if e.get("crossed"):text+=" "+sentence(join([member(i,identities,names) for i in e["crossed"]])+" berhasil menyeberang")
+    elif e.get("battle"):
         b=e["battle"];who=[member(i,identities,names) for i in b.get("participants",[])]
         subject=join(who) if who else "Kami"
         opponent=ENEMIES.get(aid,"lawan")
@@ -120,3 +123,4 @@ def compose(memory,identities,names):
         visited.add(origin);visited.add(dest)
     flush_moves()
     return blocks
+
