@@ -7,6 +7,8 @@ worker.onerror=e=>{for(const p of requests.values())p.reject(Error(e.message||"G
 const rpc=(cmd,fields={})=>new Promise((resolve,reject)=>{let id=++seq;requests.set(id,{resolve,reject});worker.postMessage({id,payload:{cmd,...fields}})});
 const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
 const icons={bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',gold:'<circle cx="12" cy="12" r="8"/><path d="M12 8v8m-3-6h5a2 2 0 0 1 0 4H9"/>',potion:'<path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8"/>',information:'<path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h4"/>',weapon:'<path d="m14 3 7-1-1 7L9 20l-5-5L14 3ZM3 12l9 9M3 21l4-4"/>',party:'<circle cx="9" cy="8" r="3"/><path d="M2 20v-2a7 7 0 0 1 14 0v2M17 5a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 4v2"/>',time:'<path d="M6 3h12M6 21h12M8 3v4l4 5-4 5v4M16 3v4l-4 5 4 5v4"/>',rush:'<path d="m13 2-9 12h7l-1 8 10-13h-7z"/>',battle:'<path d="m3 3 5 1 12 12-4 4L4 8 3 3Zm9 7 7-7 2 5-5 5M3 21l5-5m-6-1 7 7m6-6 6 6"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V6a4 4 0 0 1 8 0v4"/>',check:'<path d="m5 12 4 4L19 6"/>',cross:'<path d="m6 6 12 12M18 6 6 18"/>',good:'<ellipse cx="12" cy="3.5" rx="4.5" ry="1.5"/><circle cx="12" cy="14" r="7.5"/><path d="M9 16q3 3 6 0M9 12h.01M15 12h.01"/>',bad:'<path d="M5 10Q1 6 4 2L9 6M19 10q4-4 1-8l-5 4"/><circle cx="12" cy="14" r="7.5"/><path d="m8 11 3 1m5-1-3 1M9 16q3 3 6 0"/>',terminal:'<path d="M7 14C1 9 5 2 12 2s11 7 5 12v3H7zM9 14v3m6-3v3M12 10l-1 2h2M4 19l16 4M4 23l16-4"/><circle cx="9" cy="8" r="1.5"/><circle cx="15" cy="8" r="1.5"/>',dice:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01" stroke-width="3"/>',recruit:'<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a7 7 0 0 1 14 0v3M18 8v8m-4-4h8"/>',travel:'<path d="M3 12h17m-6-6 6 6-6 6"/>',book:'<path d="M12 5C9 3 5 3 2 4v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1zM12 5v15"/>',pack:'<rect x="5" y="6" width="14" height="16" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 13h14M10 13v3h4v-3"/>',loss:'<path d="M4 12h16M12 4v16" transform="rotate(45 12 12)"/>'};
+icons["river-up"]='<path d="M12 20V4m-6 6 6-6 6 6"/>';
+icons["river-help"]='<path d="M3 12h4l3-4 3 3 3-3 5 4M3 12l4 5 5 3 5-3 4-5M10 13l3 3m-5-1 2 2"/>';
 const ico=k=>icons[k]?'<svg class="ico ico-'+k+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'+icons[k]+'</svg>':'';
 const resourceLabel=k=>({gold:"Gold",potion:"Potion",information:"Information",weapon:"Weapon",party:"Party"})[k]||k;
 const amt=o=>Object.entries(o||{}).filter(([,v])=>v).map(([k,v])=>esc(v)+" "+esc(resourceLabel(k))).join(" · ");
@@ -280,7 +282,7 @@ function fullDeck(s){if(s.global_pool){const ids=[...new Set(s.removed)].filter(
 function partyContent(s){return viewTabs("resource-tab",[["party","Party"],["stats","Statistik"],["deck",s.global_pool?"Sudah keluar":"Seluruh Kartu"]],resourceView)+(resourceView==="stats"?compositionMarkup(partyGroups(s)):resourceView==="deck"?fullDeck(s):'<section class="party-cards">'+grid(s.party)+'</section>')+deedsPanel(s)}
 function specialResources(){const p=data.special?.potion,w=data.special?.weapon;return p||w?'<section class="special-inventory">'+(p?'<div>'+specialSkill({...p,kind:"potion"})+'<small>'+(p.used?"Sudah digunakan":"Siap digunakan dalam Battle")+'</small></div>':'')+(w?'<div>'+specialSkill({...w,kind:"weapon"})+'<small>'+(w.lost?"Hilang bersama "+esc(cardName(w.target)):"Dipasang pada "+esc(cardName(w.target)))+'</small></div>':'')+'</section>':""}
 function resourcesPage(s){return '<section class="resources-page"><div class="resource-strip">'+resourceOrder.map(k=>'<button class="resource-detail-row '+(!s.inventory[k]?"resource-zero":"")+'" data-action="help" data-value="'+k+'" aria-label="'+esc(resourceLabel(k)+" "+s.inventory[k])+'"><span>'+ico(k)+'<b>'+s.inventory[k]+'</b></span><small>'+esc(resourceLabel(k))+'</small></button>').join("")+'</div>'+specialResources()+partyContent(s)+'</section>'}
-function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.15.1</p>',null);sheet.scrollTop=0}
+function openSessionMenu(){if(sheet.open)return;modal={type:"menu"};show("Menu",'<div class="session-menu"><button data-action="restart">Mulai Petualangan Baru</button></div><p class="muted">Renathea Adventure · v0.15.2</p>',null);sheet.scrollTop=0}
 let adventureScroll=0;
 const alignment=s=>s.deeds.good===s.deeds.bad?"neutral":s.deeds.good?"good":"bad";
 const potionEffects=s=>alignment(s)==="good"?"Protect saja":alignment(s)==="bad"?"Silence saja":"Protect dan Silence";
@@ -440,23 +442,58 @@ function riverLanding(){
  return '<button class="activity-row" data-action="river-open"><span class="row"><h3>Menyeberangi Sungai</h3><span class="amount">'+ico("time")+(r.phase==="plan"?"1 Time":"")+'</span></span><span class="flavor">'+(r.phase==="plan"?"Cari cara untuk mencapai seberang.":"Selesaikan penyeberangan.")+'</span></button>'
 }
 function riverNarrative(r){
- if(r.phase==="plan")return "Pilih cara menyeberang untuk anggota rombongan. Arus deras dapat menggagalkan penyeberangan.";
+ if(r.phase==="plan")return "Arusnya deras. Pilih anggota yang akan menyeberang.";
  if(r.phase==="reveal")return !Object.keys(r.rolls).length?"Rombongan tidak menemukan cara untuk menyeberang.":r.drifting.length===0?"Penyeberangan berlangsung lancar.":r.safe.length===0?"Tak seorang pun yang mencoba berhasil mencapai seberang.":"Derasnya arus menghambat penyeberangan.";
  if(r.phase==="rescue")return "Rekan yang terseret arus masih berusaha bertahan. Gunakan sisa bekal dan Action untuk membantu.";
  return r.rescued.length?"Anggota yang berhasil diselamatkan akhirnya mencapai seberang.":r.safe.length?"Penyeberangan selesai.":"Tak seorang pun berhasil mencapai seberang."
 }
+// A single, reversible tool selection; the engine charges only completed draft actions.
+let riverArm=null,riverHelper=null;
+function riverClear(){riverArm=null;riverHelper=null}
+function riverAvailability(id){
+ const r=data.river,o=r.options[id],arm=riverArm?.id===id?riverArm.kind:null;
+ const enough=n=>n!=null&&r.inventory.potion>=n;
+ const nativeCross=!o.used&&enough(o.cross_cost);
+ const refresh=o.used&&(enough(o.cross_cost)||(o.targets.length>0&&enough(o.carry_cost)));
+ return {o,arm,cross:arm==="info"||((!o.used||arm==="potion")&&enough(o.cross_cost)),
+  help:arm!=="info"&&(!o.used||arm==="potion")&&o.targets.length>0&&enough(o.carry_cost),
+  info:o.information_cost!=null&&!nativeCross&&!(arm==="potion"&&enough(o.cross_cost))&&r.inventory.information>=o.information_cost,
+  potion:refresh, nativeCross};
+}
 function riverBoard(rolling=false){
- const r=data.river, planning=["plan","rescue"].includes(r.phase), planned=new Set(r.planned), safe=new Set(r.safe);
- const cardMarkup=(id)=>{
-   const o=r.options[id],c=currentCard(id),stateText=!o.can_act?'Pasif':o.used?'Action habis':'1 Action', die=r.rolls[id];
+ const r=data.river,planning=["plan","rescue"].includes(r.phase),planned=new Set(r.planned),safe=new Set(r.safe);
+ const targets=riverHelper?r.options[riverHelper].targets:[],targetMode=!!riverHelper;
+ const button=(id,action,label,icon,enabled,cost=0,costIcon="potion",pressed=false,toggle=false)=>'<button type="button" class="river-action '+(pressed?'river-active':'')+'" data-action="river-'+action+'" data-value="'+esc(id)+'" aria-label="'+esc(label+' — '+memberName(id)+(cost?' · '+cost+' '+resourceLabel(costIcon):''))+'" title="'+esc(label+(cost?' · '+cost+' '+resourceLabel(costIcon):''))+'" '+(toggle?'aria-pressed="'+pressed+'" ':'')+(enabled?'':'disabled')+'>'+ico(icon)+(cost?'<span class="river-action-cost">'+(action==="cross"||action==="carry"?ico(costIcon):"")+cost+'</span>':'')+'</button>';
+ const cardMarkup=id=>{
+   const c=currentCard(id),{o,arm,cross,help,info,potion,nativeCross}=riverAvailability(id),die=r.rolls[id],isTarget=targetMode&&targets.includes(id),isHelper=riverHelper===id;
    const variant=rolling?"":planned.has(id)?" river-planned":r.drifting.includes(id)?" river-drifting":"";
-   const tag=planning?"button":"article";
-   return '<'+tag+' class="card river-card'+variant+'" data-river-id="'+esc(id)+'" '+(planning?'data-action="river-card" data-value="'+esc(id)+'"':'')+'><span class="name">'+esc(c.name)+'</span><span class="role">'+esc(c.roles.join(" · ")||"—")+'</span><span class="river-action-state '+(!o.can_act||o.used?'muted':'')+'">'+(safe.has(id)?ico("check"):"")+esc(rolling&&die!=null?"Menyeberang":planning&&planned.has(id)?"Direncanakan":planning?stateText:r.rescued.includes(id)?"Diselamatkan":safe.has(id)?"Selamat":r.drifting.includes(id)?"Terseret arus":"Di tepian")+'</span>'+(die!=null&&r.phase==="reveal"?'<span class="die river-die" data-roll="'+die+'" '+(rolling?'aria-hidden="true"':'aria-label="Dadu '+die+'"')+'>'+(rolling?'?':die)+'</span>':"")+'</'+tag+'>';
+   const identity=state().identities?.[id];
+   const header='<div class="river-card-header"><span class="name">'+esc(c.name)+'</span>'+(planning&&o.can_act&&!o.used?'<span class="river-rush" title="Action gratis tersedia" aria-label="Action gratis tersedia">'+ico("rush")+'</span>':'')+'</div>'+(identity?'<span class="identity">'+esc(identityLabel(identity))+'</span>':'');
+   let actions="";
+   if(planning){
+    const showCross=o.information_cost!=null,showHelp=o.carry_cost!=null;
+    const showInfo=showCross&&!nativeCross,showPotion=o.used&&(o.cross_cost!=null||o.carry_cost!=null&&o.targets.length);
+    const crossBase=arm==="info"?0:Math.max(0,(o.cross_cost??0)-Number(o.used));
+    const helpBase=Math.max(0,(o.carry_cost??0)-Number(o.used));
+    const slot=(visible,html)=>visible?html:'<span class="river-action-empty" aria-hidden="true"></span>';
+    if(showCross||showHelp||showInfo||showPotion)actions='<div class="river-actions">'+
+     slot(showCross,button(id,"cross",r.phase==="rescue"?"Selamatkan diri":"Seberang","river-up",cross&&!targetMode,crossBase))+
+     slot(showHelp,button(id,"carry",isHelper?"Batal memilih target":"Bantu","river-help",isHelper||help&&!targetMode,helpBase,"potion",isHelper,true))+
+     (showInfo||showPotion?slot(showInfo,button(id,"info","Information","information",!targetMode&&(arm==="info"||info),o.information_cost??0,"information",arm==="info",true))+slot(showPotion,button(id,"potion","Refresh Action","potion",!targetMode&&(arm==="potion"||potion),1,"potion",arm==="potion",true)):"")+'</div>';
+   }
+   const status=rolling&&die!=null?"Menyeberang":planned.has(id)?(r.phase==="rescue"?"Direncanakan":""):r.rescued.includes(id)?"Diselamatkan":safe.has(id)?"Selamat":r.drifting.includes(id)?"Terseret arus":"";
+   const statusMarkup=status?'<span class="river-action-state">'+(safe.has(id)?ico("check"):"")+esc(status)+'</span>':'';
+   const dice=die!=null&&r.phase==="reveal"?'<span class="die river-die" data-roll="'+die+'" '+(rolling?'aria-hidden="true"':'aria-label="Dadu '+die+'"')+'>'+(rolling?'?':die)+'</span>':"";
+
+   return '<article class="card river-card'+variant+(isTarget?' river-target':targetMode&&!isHelper?' river-ineligible':'')+(isHelper?' river-helper':'')+'" data-river-id="'+esc(id)+'">'+header+statusMarkup+actions+dice+(isTarget?'<button class="river-target-overlay" data-action="river-target" data-value="'+esc(id)+'" aria-label="Bantu '+esc(memberName(id))+'">'+ico("river-help")+'<span>Bantu</span></button>':"")+'</article>';
  };
  const shore=(title,ids)=>'<section class="river-shore"><div class="river-shore-head"><b>'+title+'</b><small>'+ids.length+' anggota</small></div>'+(ids.length?'<div class="river-grid">'+ids.map(cardMarkup).join("")+'</div>':'<p class="muted river-empty">Belum ada anggota.</p>')+'</section>';
- const upper=rolling?[]:state().party.filter(id=>safe.has(id)||planned.has(id)), middle=rolling?state().party.filter(id=>Object.hasOwn(r.rolls,id)):r.drifting.filter(id=>!planned.has(id)), lower=state().party.filter(id=>!upper.includes(id)&&!middle.includes(id));
- return '<section class="river-puzzle" aria-label="Penyeberangan sungai"><div class="river-tools"><div>'+["potion","information"].map(k=>'<span class="amount '+(!r.inventory[k]?"muted":"")+'">'+ico(k)+esc(r.inventory[k])+' '+resourceLabel(k)+'</span>').join("")+'</div>'+(planning?'<button data-action="river-undo" '+(!r.undo?'disabled':'')+'>↶ Undo</button>':'')+'</div>'+
- shore(r.phase==="plan"?"Direncanakan menyeberang":"Seberang",upper)+'<div class="river-water '+(middle.length?'river-has-drifters':'')+'"><span></span><span></span><span></span>'+(middle.length?'<div class="river-drifters"><b>'+(rolling?"Menyeberang":r.phase==="ready"?"Hilang terseret arus":"Terseret arus")+'</b><div class="river-grid">'+middle.map(cardMarkup).join("")+'</div></div>':ico("travel"))+'</div>'+shore("Tepian awal",lower)+'</section>'
+ const upper=rolling?[]:state().party.filter(id=>safe.has(id)||planned.has(id)),middle=rolling?state().party.filter(id=>Object.hasOwn(r.rolls,id)):r.drifting.filter(id=>!planned.has(id)),lower=state().party.filter(id=>!upper.includes(id)&&!middle.includes(id));
+ const reservation=riverArm?{[riverArm.kind==="info"?"information":"potion"]:riverArm.kind==="info"?r.options[riverArm.id].information_cost:1}:{};
+ const instruction=targetMode?'Pilih anggota yang ingin dibantu oleh '+esc(cardName(riverHelper))+'.':riverArm?riverArm.kind==="info"?'Ketuk Seberang untuk menggunakan Information.':'Pilih Seberang atau Bantu untuk menggunakan Potion.':'Ketuk ikon menyala: '+ico("river-up")+' Seberang · '+ico("river-help")+' Bantu';
+ return '<section class="river-puzzle" aria-label="Penyeberangan sungai"><div class="river-tools"><div>'+["potion","information"].map(k=>'<span class="amount '+(!(r.inventory[k]-(reservation[k]||0))?"muted":"")+'">'+ico(k)+esc(r.inventory[k]-(reservation[k]||0))+'<span class="river-resource-label"> '+resourceLabel(k)+'</span></span>').join("")+'</div>'+(planning?'<button data-action="river-undo" '+(!r.undo&&!riverArm&&!riverHelper?'disabled':'')+'>↶ Undo</button>':'')+'</div>'+
+ (planning?'<div class="river-instruction" aria-live="polite"><span>'+instruction+'</span>'+(targetMode||riverArm?'<button data-action="river-clear">Batal</button>':'')+'</div>':'')+
+ shore(r.phase==="plan"?"Seberang · rencana":"Seberang",upper)+'<div class="river-water '+(middle.length?'river-has-drifters':'')+'"><span></span><span></span><span></span>'+(middle.length?'<div class="river-drifters"><b>'+(rolling?"Menyeberang":r.phase==="ready"?"Hilang terseret arus":"Terseret arus")+'</b><div class="river-grid">'+middle.map(cardMarkup).join("")+'</div></div>':ico("travel"))+'</div>'+shore("Tepian awal",lower)+'</section>'
 }
 function riverControls(r){
  if(r.phase==="plan")return '<p class="muted">Dadu 1: terseret arus. Dadu 2–6: berhasil. Setelah mulai, percobaan tidak dapat dibatalkan.</p><button class="primary river-depart" data-action="river-commit" '+(!r.planned.length&&r.can_progress?'disabled':'')+'>'+(r.planned.length||r.can_progress?"Menyeberang":"Akhiri perjalanan")+'</button>'+(state().elapsed+1>=15?'<p class="river-warning">Waktu akan habis sebelum penyeberangan.</p>':'')+(!r.can_progress&&!r.planned.length?'<p class="muted">Bekal dan kemampuan rombongan belum cukup untuk menyeberang.</p>':'');
@@ -468,7 +505,7 @@ function showRiver(resume=false){
  const r=data.river; if(!r)return;
  const m=modal={type:"river-board",phase:r.phase};
  const animate=r.phase==="reveal"&&!resume&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
- show("Menyeberangi Sungai",storyText(animate?"Rombongan mulai menyeberang.":riverNarrative(r))+riverBoard(animate)+riverControls(r),null,false,r.phase==="plan");
+ show("Penyeberangan",storyText(animate?"Rombongan mulai menyeberang.":riverNarrative(r))+riverBoard(animate)+riverControls(r),null,false,r.phase==="plan");
  if(animate){
   const board=sheet.querySelector(".river-puzzle"),next=sheet.querySelector('[data-action="river-ack"]'),dice=[...board.querySelectorAll(".river-die")];
   board.classList.add("river-revealing");next.disabled=true;
@@ -492,25 +529,6 @@ function showRiver(resume=false){
   const spin=()=>{if(modal!==m||!board.isConnected)return;dice.forEach((el,i)=>el.textContent=1+(tick+i*3)%6);if(tick===ticks.length){dice.forEach(el=>el.textContent=el.dataset.roll);setTimeout(()=>finish(true),350);return}setTimeout(spin,ticks[tick++])};spin();
  }
 }
-function riverCost(n,kind){return n?richAmt({[kind]:n}):"Gratis"}
-function riverOption(label,description,action,value,enabled){
- return '<button class="option river-option" data-action="'+action+'" data-value="'+esc(value)+'" '+(!enabled?'disabled':'')+'><span><b>'+label+'</b><small>'+description+'</small></span><span aria-hidden="true">›</span></button>'
-}
-function riverCard(id){
- const r=data.river,o=r.options[id],c=currentCard(id);if(!o||!["plan","rescue"].includes(r.phase))return;
- modal={type:"river-card",id};
- let h='<div class="river-member">'+card(c)+'<div><p class="muted">'+(!o.can_act?'Pasif':o.used?'Action habis':'1 Action tersedia')+'</p>'+(!o.helpable?'<small>Tidak bisa diseberangkan oleh anggota lain.</small>':"")+'</div></div><hr class="sheet-divider">';
- const cost=n=>riverCost(n,"potion")+(o.used?' · Termasuk Refresh':"");
- if(o.cross_cost!=null)h+=riverOption(r.phase==="rescue"?"Selamatkan diri":"Menyeberang sendiri",cost(o.cross_cost),"river-cross",id,r.inventory.potion>=o.cross_cost);
- if(o.carry_cost!=null&&o.targets.length)h+=riverOption(r.phase==="rescue"?"Selamatkan anggota lain":"Menyeberangkan anggota lain",cost(o.carry_cost),"river-carry",id,r.inventory.potion>=o.carry_cost);
- if(o.information_cost!=null)h+=riverOption("Gunakan petunjuk",riverCost(o.information_cost,"information"),"river-info",id,r.inventory.information>=o.information_cost);
- if(o.cross_cost==null&&(!o.targets.length||o.carry_cost==null)&&o.information_cost==null)h+='<p class="muted">Tidak ada aksi yang tersedia.</p>';
- show(c.name,h+'<button class="river-back" data-action="river-open">Kembali</button>',null,false,false)
-}
-function riverCarry(id){
- const r=data.river,o=r.options[id];modal={type:"river-carry",id};
- show("Pilih anggota yang dibantu",'<p>'+esc(cardName(id))+' akan membantu satu anggota. '+riverCost(o.carry_cost,"potion")+(o.used?' · Termasuk Refresh':"")+'</p><div class="grid">'+o.targets.map(i=>card(currentCard(i),{action:"river-target",value:i})).join("")+'</div><button class="river-back" data-action="river-card" data-value="'+esc(id)+'">Kembali</button>',null,false,false)
-}
 function riverDeparture(id){
  const r=data.river,route=r.routes.find(x=>x.destination===id);if(!route||!r.safe.length)return;
  modal={type:"river-departure",destination:id};
@@ -519,23 +537,34 @@ function riverDeparture(id){
 }
 async function riverClick(action,value){
  if(!data.river)return;
- if(action==="river-open"){showRiver(true);return}
- if(action==="river-card"){riverCard(value);return}
- if(action==="river-carry"){riverCarry(value);return}
+ if(action==="river-open"){riverClear();showRiver(true);return}
+ if(action==="river-clear"||action==="river-undo"&&(riverArm||riverHelper)){riverClear();showRiver(true);return}
+ const planning=["plan","rescue"].includes(data.river.phase),a=planning&&data.river.options[value]?riverAvailability(value):null;
+ if(action==="river-info"||action==="river-potion"){
+  const kind=action==="river-info"?"info":"potion";
+  if(!a||riverHelper||!(a.arm===kind||a[kind]))return;
+  riverArm=a.arm===kind?null:{id:value,kind};showRiver(true);return;
+ }
+ if(action==="river-carry"){
+  if(riverHelper===value){riverHelper=null;showRiver(true);return}
+  if(!a?.help||riverHelper)return;
+  if(riverArm?.id!==value)riverArm=null;
+  riverHelper=value;showRiver(true);return;
+ }
  if(action==="river-route"){riverDeparture(value);return}
  if(action==="river-summary-close"){close();render();return}
  let op=null,cmd={"river-undo":"river_undo","river-commit":"river_commit","river-ack":"river_ack","river-rescue":"river_rescue","river-finish":"river_finish","river-cancel":"river_cancel"}[action]||"river_step";
- if(action==="river-cross")op={kind:"cross",actor:value,target:value};
- if(action==="river-info")op={kind:"information",actor:value,target:value};
- if(action==="river-target"&&modal?.type==="river-carry")op={kind:"carry",actor:modal.id,target:value};
+ if(action==="river-cross"&&a?.cross&&!riverHelper)op={kind:a.arm==="info"?"information":"cross",actor:value,target:value};
+ if(action==="river-target"&&planning&&riverHelper&&data.river.options[riverHelper].targets.includes(value))op={kind:"carry",actor:riverHelper,target:value};
  if(!op&&cmd==="river_step")return;
  await run(async()=>{
   const d=await rpc(cmd,{state:state(),revision:state().revision,operation:op,destination:cmd==="river_finish"?(value||null):null});
+  riverClear();
   if(cmd==="river_finish"||cmd==="river_cancel"||d.state.status==="game_over"){close();setData(d);window.scrollTo(0,0);if(cmd==="river_finish"&&state().status!=="game_over")showOutcome();return;}
   data=d;persist();render();showRiver(cmd!=="river_commit");
  })
 }
-function close(){modal=null;sheet.classList.remove("resolution-sheet");sheet.close()}
+function close(){riverClear();modal=null;sheet.classList.remove("resolution-sheet");sheet.close()}
 function show(title,html,confirm,disabled=false,cancel=true){const active=document.activeElement, restore=sheet.open&&sheet.contains(active)&&active.dataset.action?{action:active.dataset.action,value:active.dataset.value}:null;const scroll=sheet.scrollTop;sheet.classList.toggle("activity-sheet",modal?.type==="activity");sheet.innerHTML='<div class="sheethead"><h2 id="sheet-title">'+esc(title)+'</h2>'+(cancel?'<button data-action="close" aria-label="Tutup">×</button>':'')+'</div>'+html+'<div id="modal-error" class="error" role="alert"></div><div class="sheetfoot">'+(confirm?'<button class="primary" data-action="confirm" '+(disabled?"disabled":"")+'>'+esc(confirm)+((modal?.type==="pending"&&state().pending?.kind==="route"||modal?.type==="activity"&&modal.stage==="form"&&modal.a.variants[modal.index].move||modal?.type==="outcome"&&state().last?.origin!==state().location)?ico("travel"):"")+'</button>':'')+'</div>';if(!sheet.open)sheet.showModal();else if(restore){const next=[...sheet.querySelectorAll('[data-action]')].find(el=>el.dataset.action===restore.action&&el.dataset.value===restore.value&&!el.disabled);if(next){next.focus({preventScroll:true});sheet.scrollTop=scroll}}}
 function lockedDetails(v){return summary(v,modal?.aid||"")}
 function openActivity(a){if(a.id==="event.ignore"){modal={type:"activity",a,index:0,inputs:{},deploy:[],potions:[],stage:"form"};commitModal();return}let i=a.variants.findIndex(v=>v.available);if(i<0){modal={type:'locked',aid:a.id};let n=narr(a.id);show(a.title,storyText((a.variants[0]?.tracker?.limit!=null&&a.variants[0].tracker.used>=a.variants[0].tracker.limit)||performed(a.id)?opportunity(a,n):n?.obstacle?.default||a.flavor||'')+'<hr class="sheet-divider"><div class="locked-details">'+a.variants.map(v=>(a.variants.length>1?'<strong class="decision-variant">'+esc(v.label)+'</strong>':'')+lockedDetails(v)).join('')+'</div>',null);return}modal={type:"activity",a,index:i,inputs:{},deploy:[],potions:[],stage:"form"};initVariant()}
