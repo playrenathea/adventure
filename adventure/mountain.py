@@ -10,13 +10,13 @@ def require(ok, message="Aksi pendakian tidak valid."):
 def capability(raw, roles, skills):
     roles = set(roles)
     mode = "hold" if "Tank" in roles or "Protect" in skills else "dodge" if "Agility" in roles else "normal"
-    return {"raw": raw, "mode": mode, "magic": "Magic" in roles}
+    return {"raw": raw, "mode": mode, "magic": "Magic" in roles, "tie": bool(roles & {"Tank", "Melee"})}
 
 
 def impact(spec, incoming, boosted=False):
     power = spec["raw"] + int(boosted)
     mode = spec["mode"]
-    alive = mode == "dodge" or power >= incoming
+    alive = incoming == 0 or mode == "dodge" or power > incoming or (power == incoming and spec["tie"])
     used = 0 if mode == "dodge" else min(power, incoming)
     residual = 0 if mode == "hold" else incoming - used
     return {"incoming": incoming, "power": power, "remaining": power - used,

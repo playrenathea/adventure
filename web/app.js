@@ -464,20 +464,20 @@ function mountainLanding(){
 function mountainRock(){return '<span class="mountain-rock" aria-hidden="true"></span>'}
 function mountainBoard(v,animate=false,rolling=false){
  const phase=v.phase, form=phase==="form", scout=phase==="scout", adapt=phase==="adapt", result=phase==="result";
- const selected=mountSelect, source=selected!=null?v.board[selected]:null;
+ const selected=mountSelect;
  const mode=(spec)=>spec.mode==="hold"?"protect":spec.mode==="dodge"?"mountain-dodge":"";
  const label=(spec)=>spec.mode==="hold"?"Tahan":spec.mode==="dodge"?"Hindar":"";
- const eligible=(i)=>adapt&&selected!=null&&i!==selected%5;
+ const eligible=(i)=>adapt&&!rolling&&selected!=null&&i!==selected%5;
  const die=(n,i)=>'<button class="mountain-die '+(eligible(i)?"selected":"")+'" data-action="mountain-die" data-value="'+i+'" aria-label="'+esc(n==null?'Intai kolom '+(i+1):'Batu '+n+' kolom '+(i+1))+'" '+((scout&&mountArm==="information"&&n==null&&v.inventory.information>0)||eligible(i)?'':'disabled')+'>'+ (rolling&&n!=null?'?':n??'?')+'</button>';
  const tile=(cid,i)=>{
   const spec=cid?v.specs[cid]:null,card=cid?currentCard(cid):null,p=cid?v.preview[cid]:null,boost=cid&&v.boosts.includes(cid);
-  const canMagic=adapt&&spec?.magic&&v.inventory.potion>0&&!v.swaps.some(s=>s.id===cid);
-  const enabled=form||canMagic;
-  const selectedClass=selected===i?' selected':'';
+  const canMagic=adapt&&!rolling&&spec?.magic&&v.inventory.potion>0&&!v.swaps.some(s=>s.id===cid);
+  const enabled=(form&&(mountArm!=="potion"||(cid&&(boost||v.inventory.potion>0))))||canMagic;
+  const selectedClass=selected===i?' selected':canMagic?' mountain-magic-ready':'';
   const faded=adapt&&selected!=null&&!canMagic&&selected!==i?' mountain-muted':'';
   const status=p&&!rolling&&!animate&&(form||adapt||result)?(p.alive?" safe":" dead"):"";
   const outcome=p&&!rolling&&!animate&&(form||adapt||result)?'<span class="mountain-outcome">'+ico(p.alive?"check":"cross")+'</span>':'';
-  return '<button class="card mountain-card'+selectedClass+faded+status+(cid?'':' mountain-empty')+'" data-action="mountain-slot" data-value="'+i+'" '+(enabled?'':'disabled')+' aria-label="'+esc(cid?memberName(cid)+' Power '+(spec.raw+Number(boost))+(label(spec)?' '+label(spec):'')+(spec.magic?' Tukar':'')+(p&&!animate&&!rolling?(p.alive?' Selamat':' Gugur'):''):'Slot kosong '+(i+1))+'" aria-pressed="'+(selected===i)+'">'+(cid?'<span class="mountain-power">'+(spec.raw+Number(boost))+(boost?'<small>+'+ico("potion")+'</small>':'')+'</span><span class="name">'+esc(card.name)+'</span><span class="identity">'+esc(identityLabel(state().identities?.[cid]||""))+'</span><span class="mountain-abilities">'+(mode(spec)?ico(mode(spec)):'')+(spec.magic?ico("mountain-swap"):'')+outcome+'</span>':'<span>–</span>')+'</button>';
+  return '<button class="card mountain-card'+selectedClass+faded+status+(cid?'':' mountain-empty')+'" data-action="mountain-slot" data-value="'+i+'" '+(enabled?'':'disabled')+' aria-label="'+esc(cid?memberName(cid)+' Power '+(spec.raw+Number(boost))+(label(spec)?' '+label(spec):'')+(spec.magic?' Tukar':'')+(spec.tie?' Selamat jika Power sama dengan batu':'')+(p&&!animate&&!rolling?(p.alive?' Selamat':' Gugur'):''):'Slot kosong '+(i+1))+'" aria-pressed="'+(selected===i)+'">'+(cid?'<span class="mountain-power">'+(result&&!animate&&p?p.remaining:spec.raw+Number(boost))+(boost?'<small>+1'+ico("potion")+'</small>':'')+'</span><span class="name">'+esc(card.name)+'</span><span class="identity">'+esc(identityLabel(state().identities?.[cid]||""))+'</span><span class="mountain-abilities">'+(mode(spec)?ico(mode(spec)):'')+(spec.magic?ico("mountain-swap"):'')+outcome+'</span>':'<span>–</span>')+'</button>';
  };
  const residual=i=>{const cid=v.board[i],p=cid?v.preview[cid]:null;return '<div class="mountain-residual">'+(rolling||animate?'':p?p.residual:v.dice[i]??'')+'</div>'};
  const tools='<div class="mountain-tools"><button data-action="mountain-arm" data-value="information" aria-pressed="'+(mountArm==="information")+'" class="'+(mountArm==="information"?"selected":"")+'" '+(scout&&v.inventory.information&&v.dice.includes(null)?'':'disabled')+'>'+ico("information")+' '+v.inventory.information+'</button><button data-action="mountain-arm" data-value="potion" aria-pressed="'+(mountArm==="potion")+'" class="'+(mountArm==="potion"?"selected":"")+'" '+(form&&(v.inventory.potion||v.boosts.length)?'':'disabled')+'>'+ico("potion")+' '+v.inventory.potion+'</button><span class="amount">'+ico("party")+v.board.filter(Boolean).length+'</span><span>Ronde '+v.round+'/2</span></div>';
@@ -493,10 +493,11 @@ function showMountain(animation=""){
  const v=data.mountain;if(!v)return;
  const m=modal={type:"mountain",finished:false};
  if(v.phase==="start"){
-  show("Longsoran Batu",storyText("Batu-batu mulai berjatuhan dari lereng. Rombongan harus bertahan melewati dua longsoran.")+'<p>Power yang sama atau lebih besar dari batu membuat anggota selamat. Tahan menghentikan batu, Hindar melewatkannya. Sisa batu mengenai anggota di bawah.</p><p class="muted">1 Time · 2 ronde</p>'+(state().elapsed+1>=15?'<p class="river-warning">Waktu akan habis sebelum pendakian.</p>':'')+'<button class="primary mountain-next" data-action="mountain-start">Mulai Pendakian</button>',null);return;
+  show("Longsoran Batu",storyText("Batu-batu mulai berjatuhan dari lereng. Rombongan harus bertahan melewati dua longsoran.")+'<p>Power harus lebih besar dari jumlah batu. Tank dan Melee selamat jika sama. Tank/Protect menahan semua batu; Agility menghindar jika tidak menahan. Sisa batu mengenai anggota di bawah.</p><p class="muted">1 Time · 2 ronde</p>'+(state().elapsed+1>=15?'<p class="river-warning">Waktu akan habis sebelum pendakian.</p>':'')+'<button class="primary mountain-next" data-action="mountain-start">Mulai Pendakian</button>',null);return;
  }
  const result=v.phase==="result", rolling=animation==="roll", falling=animation==="resolve";
  const motion=(rolling||falling)&&!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ m.animating=motion;
  const next={scout:["form","Susun Formasi"],form:["roll","Lempar Dadu"],adapt:["resolve","Hadapi Longsoran"],result:["next","Lanjutkan"]}[v.phase];
  const header=result?"Longsoran "+v.round:"Longsoran Batu";
  function markup(animated=false){
@@ -545,7 +546,7 @@ function showMountain(animation=""){
 }
 let mMountainKnown=[];
 async function mountainClick(action,value){
- const v=data.mountain;if(!v)return;
+ const v=data.mountain;if(!v||modal?.type==="mountain"&&modal.animating)return;
  if(action==="mountain-open"){mountSelect=null;mountArm=null;showMountain();return}
  if(action==="mountain-arm"){mountArm=mountArm===value?null:value;mountSelect=null;showMountain();return}
  let op=null,i=Number(value);

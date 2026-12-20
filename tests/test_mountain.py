@@ -9,6 +9,13 @@ class MountainTest(unittest.TestCase):
         self.assertEqual(mountain.impact(normal,5),{"incoming":5,"power":3,"remaining":0,"residual":2,"alive":False,"mode":"normal"})
         self.assertTrue(mountain.impact(normal,3)["alive"])
         self.assertTrue(mountain.impact(normal,4,True)["alive"])
+        for role in ("Magic","Support","Ranged"):
+            fragile=mountain.capability(3,[role],[])
+            self.assertFalse(mountain.impact(fragile,3)["alive"])
+            self.assertTrue(mountain.impact(fragile,3,True)["alive"])
+            self.assertEqual(mountain.impact(fragile,3)["residual"],0)
+        self.assertTrue(mountain.impact(mountain.capability(3,["Tank"],[]),3)["alive"])
+        self.assertFalse(mountain.impact(mountain.capability(3,["Support"],["Protect"]),3)["alive"])
         shield=mountain.capability(0,["Agility","Magic"],["Protect"])
         self.assertEqual((shield["mode"],shield["magic"]),("hold",True))
         self.assertFalse(mountain.impact(shield,1)["alive"])
