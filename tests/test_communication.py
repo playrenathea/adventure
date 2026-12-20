@@ -22,7 +22,7 @@ class CommunicationTest(unittest.TestCase):
                                 self.assertTrue(all(x["text"] for x in c["checks"]))
                                 self.assertEqual(c["bonuses"] and [b["met"] for b in c["bonuses"]] or [],[b["met"] for b in v["bonuses"]])
                         self.assertEqual(s,before)
-        self.assertEqual(len(seen),68)
+        self.assertEqual(len(seen),73)
         self.assertIn(("12","retreat",0),seen)
 
     def test_condition_language(self):
@@ -33,4 +33,5 @@ class CommunicationTest(unittest.TestCase):
         self.assertEqual(d.communication_label(s,{"not":{"role":"Tank"}}),"Tidak punya Tank")
         self.assertEqual(d.communication_label(s,{"role":"Magic"}),"Punya Magic")
         self.assertEqual(d.communication_label(s,{"all":[{"any":[{"role":"Agility"},{"role":"Melee"}]},{"skill":"Silence"}]},True),"(Punya Agility atau Punya Melee) dan Punya Silence")
+
 
