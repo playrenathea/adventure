@@ -1,10 +1,29 @@
 {
   "id": "15",
-  "title": "Tepi Sungai",
-  "kind": "ending",
-  "narrative": "Pepohonan mulai merenggang. Suara gemericik yang samar berubah menjadi deru air ketika kalian mencapai tepian sungai.\n\nKini hutan berada di belakang kalian. Di seberang sungai, pegunungan menjulang.",
+  "title": "Sungai",
+  "kind": "location",
+  "narrative": "Pepohonan mulai merenggang. Suara gemericik yang samar berubah menjadi deru air ketika kalian mencapai tepian sungai.\n\nSungai yang deras memisahkan hutan dari kaki pegunungan. Tidak terlihat jembatan ataupun tempat penyeberangan. Para petualang harus mencari cara untuk mencapai seberang.",
   "activities": [],
-  "checkpoint_notes": [
-    "Narrative segment complete, not dragon victory"
+  "river_routes": [
+    {
+      "destination": "16",
+      "label": "Jalur Pendakian",
+      "hint": "Angin bertiup dari lereng yang terjal. Kerikil berjatuhan di sepanjang setapak."
+    },
+    {
+      "destination": "17",
+      "label": "Lembah Batu",
+      "hint": "Di antara bongkah batu yang besar, sesekali terdengar dentuman dari balik tebing."
+    },
+    {
+      "destination": "18",
+      "label": "Tambang Tua",
+      "hint": "Hembusan udara dingin keluar dari terowongan. Jejak-jejak kecil tampak di tanah lembap."
+    },
+    {
+      "destination": "19",
+      "label": "Reruntuhan",
+      "hint": "Di lereng terlihat sisa dinding batu dengan pahatan yang nyaris tertutup lumut."
+    }
   ]
 }

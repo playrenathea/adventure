@@ -4,6 +4,7 @@ Based on Batch 02 state contract; no arbitrary client-supplied effects.
 """
 import copy,json,operator
 from adventure import events as ev
+from adventure import river
 from dataclasses import replace
 from functools import lru_cache
 from hashlib import sha256
@@ -153,6 +154,7 @@ def record_event(before,out,kind,aid=None):
     if kind=="activity":
         if "battle" in last:event["battle"]={"outcome":last["battle"]["outcome"],"totals":last["battle"]["totals"]}
         if "battle_evidence" in last:event["battle"].update(copy.deepcopy(last["battle_evidence"]))
+        if "crossed" in last:event["crossed"]=list(last["crossed"])
         if "cost" in last:event["cost"]=copy.deepcopy(last["cost"])
         if "gain" in last:event["gain"]=copy.deepcopy(last["gain"])
         if "rolls" in last:event["rolls"]=list(last["rolls"])
@@ -185,6 +187,9 @@ def validate(s):
     req(s["status"]!="active" or (s["elapsed"]<15 and s["party"]),"Active state tidak valid.")
     req(s["status"]=="active" or s["pending"] is None,"Terminal pending.")
     req(type(s["revision"])==int and s["revision"]>=0 and type(s["rng"])==int and 0<=s["rng"]<2**32,"Save tidak valid.")
+    if "river_plan" in s:
+        req(s["location"]=="15" and s["status"]=="active" and not s["pending"],"Rencana sungai tidak tersedia.")
+        river_view(s)
     for kind,item in s.get("special",{}).items():
         req(kind in SPECIAL and isinstance(item,dict) and item.get("id") in special_choices(s,kind),"Item spesial tidak valid.")
         if kind=="weapon":req(item.get("target") in s["party"]+s["removed"],"Pemilik Senjata Spesial tidak valid.")
@@ -414,13 +419,13 @@ def get_activity(s,aid):
 def screen(s):
     validate(s)
     s=memory_ready(s)
-    if s["status"]=="checkpoint" and s["location"] in ("11","12","13","14"):
+    if ((s["status"]=="checkpoint" and s["location"] in ("11","12","13","14","15")) or (s["status"]=="segment_complete" and s["location"]=="15")) and s["elapsed"]<15 and s["party"]:
         s=copy.deepcopy(s);s["status"]="active"
     name,story,_=LOC[s["location"]]
     out=[]
     for a in activities(s):
         out.append({**a,"variants":[options(s,v,a["id"]) for v in a["variants"]]})
-    return {"state":s,"location":name,"story":story,"encounter":ev.describe(s),"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"special":{k:item_view(s,k) for k in SPECIAL},"party_cards":{cid:viewcard(party_class(s,cid)) for cid in s["party"]},"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
+    return {"state":s,"location":name,"story":story,"encounter":ev.describe(s),"activities":out,"locations":{k:v[0] for k,v in LOC.items()},"river":river_view(s) if s["location"]=="15" and s["status"]=="active" else None,"rewind_place":PAGES[s["location"]].get("rewind") if stable(s) else None,"rewind":rewind_choices(s),"special":{k:item_view(s,k) for k in SPECIAL},"party_cards":{cid:viewcard(party_class(s,cid)) for cid in s["party"]},"retry":retry_activity(s) if s.get("pending",{} ) and s["pending"]["kind"]=="retry" else None}
 def take(s,cost):
     req(affordable(s,cost),"Resource tidak cukup.")
     for k,n in cost.items():s["inventory"][k]-=n
@@ -448,8 +453,40 @@ def random_recruit(s,ids,n):
 def move(s,d):
     req(d in LOC,"Destinasi tidak valid.");s["location"]=d;s["visit"]={"attempts":{},"successes":{}}
     if s.get("global_pool"):s["visit_serial"]=s.get("visit_serial",0)+1
-    if d=="15":s["status"]="segment_complete"
+    if d in ("16","17","18","19"):s["status"]="checkpoint"
     else:s["status"]="active"
+def river_view(s):
+    view=river.preview(s["party"],s["inventory"],lambda cid:[str(r) for r in CAT[cid].roles],s.get("river_plan",[]))
+    return {**view,"routes":PAGES["15"]["river_routes"]}
+
+def river_command(s,command,revision,operation=None,destination=None):
+    s=memory_ready(s);validate(s)
+    req(s["location"]=="15" and s["status"]=="active" and not s["pending"] and revision==s["revision"],"Penyeberangan tidak tersedia.")
+    out=copy.deepcopy(s)
+    plan=out.setdefault("river_plan",[])
+    if command=="river_step":
+        plan.append(operation);river_view(out)
+        return out
+    if command=="river_undo":
+        req(bool(plan),"Belum ada aksi.");plan.pop();river_view(out)
+        return out
+    req(command=="river_finish" and destination in [r["destination"] for r in PAGES["15"]["river_routes"]],"Pilih jalur yang tersedia.")
+    view=river_view(out)
+    req(bool(view["crossed"]),"Minimal satu anggota harus menyeberang.")
+    out.pop("river_plan",None)
+    out["revision"]+=1;out["elapsed"]+=1
+    if out["elapsed"]>=15:
+        out["status"]="game_over"
+        out["last"]={"title":"Waktu habis","activity_id":"river-crossing","origin":"15","time":1,"messages":["Kalian terlambat mencapai tujuan."]}
+        before=copy.deepcopy(s);before.pop("river_plan",None)
+        return record_event(before,out,"timeout","river-crossing")
+    take(out,view["cost"]);remove_cards(out,view["waiting"])
+    out["last"]={"title":"Menyeberangi Sungai","activity_id":"river-crossing","origin":"15","time":1,"cost":view["cost"],"gain":{},"removed":view["waiting"],"crossed":view["crossed"],"messages":[]}
+    move(out,destination)
+    # One committed activity for the entire puzzle, including movement.
+    before=copy.deepcopy(s);before.pop("river_plan",None)
+    return record_event(before,out,"activity","river-crossing")
+
 def allowed(s):
     g,b=s["deeds"]["good"],s["deeds"]["bad"]
     return ["Protect"] if g and not b else ["Silence"] if b and not g else ["Protect","Silence"]
@@ -649,6 +686,7 @@ def dispatch(payload):
     if cmd=="new":return json.dumps(screen(new(p["deck"],p["seed"],p.get("debug"),p.get("selected"),p.get("encounters",False))))
     validate(s)
     if cmd=="screen":return json.dumps(screen(s))
+    if cmd in ("river_step","river_undo","river_finish"):return json.dumps(screen(river_command(s,cmd,p["revision"],p.get("operation"),p.get("destination"))))
     if cmd=="logbook":
         from adventure.logbook import compose, member, label
         m=memory_ready(s)["memory"];ids=s.get("identities",{});names={c["id"]:c["name"] for c in catalog()}
@@ -659,5 +697,6 @@ def dispatch(payload):
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))
     raise ValueError("Command tidak dikenal.")
+
 
 

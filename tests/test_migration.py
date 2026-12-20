@@ -8,10 +8,11 @@ class MigrationTest(unittest.TestCase):
         b=runpy.run_path(str(ROOT/"tests/fixtures/baseline_content.py"))
         self.assertEqual(set(list(LOC)[:10]),set(list(b["LOC"])[:10])) # v0.6.0 intentionally changes village declarations; exact topology tested separately
         self.assertEqual(TRAINING,b["TRAINING"])
-        self.assertEqual(NEXT["15"],b["NEXT"]["15"])
+        self.assertNotIn("15",NEXT)
+        self.assertEqual(set(NEXT),{"16","17","18","19"})
     def test_narrative_coverage(self):
         n=narrative_pack()["locations"]
-        self.assertEqual(len(PAGES),15)
+        self.assertEqual(len(PAGES),19)
         self.assertEqual(sum(len(a[2]) for a in list(LOC.values())[:10]),44)
         self.assertEqual(sum(len(a["variants"]) for _,_,acts in list(LOC.values())[:10] for a in acts),49)
         for i,p in PAGES.items():
@@ -26,4 +27,5 @@ class MigrationTest(unittest.TestCase):
         self.assertEqual(v["bonuses"],[{"when":[{"role":"Tank"}],"gain":{"potion":1}},{"when":[{"skill":"Protect"}],"gain":{"potion":1}},{"when":[{"role":"Ranged"}],"gain":{"information":3}}])
         self.assertTrue(v["require_bonus"])
 if __name__=="__main__":unittest.main()
+
 
