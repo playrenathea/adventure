@@ -131,7 +131,7 @@ try {
   const preQuestion=await page.evaluate(()=>JSON.stringify(state()));
   const preSave=await page.evaluate(()=>localStorage.getItem(key));
   assert.match(await page.locator(".story.location-intro .knowledge-entry").innerText(),/^Tanya Kepala Desa\s*\(gratis\)$/);
-  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[35,69,13]);
+  assert.deepEqual(await page.evaluate(()=>[Object.keys(knowledgeTopics).length,Object.values(knowledgeBank.placements).reduce((a,t)=>a+t.length,0),Object.keys(knowledgeBank.speakers).length]),[38,72,14]);
   await page.locator(".knowledge-entry").click();
   assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),["M01","M02","M03","M07","M05","M04","M28"]);
   assert(await page.evaluate(()=>new Set(Object.values(knowledgeBank.placements).flat()).size===Object.keys(knowledgeTopics).length));
@@ -169,7 +169,7 @@ try {
    ["03",["M09","M07","M31","M03","M11","M12","M21"],["Pengelana dan petualang","Bekal perjalanan"]],
    ["08",["M10","M19","M06","M29","M05","M12","M20"],["Rombongan dan perjalanan","Jalur dan pengetahuan"]],
    ["09",["M08","M16","M17","M15","M14","M13","M23","M26"],["Mengenali kemampuan","Pertarungan","Latihan dan pengalaman"]],
-   ["11",["M19","M11"],[]]]){
+   ["11",["M19","M11"],[]],["19",["U01","U02","U03"],[]]]){
    await page.evaluate(async loc=>{let s=structuredClone(state());s.location=loc;setData(await rpc("screen",{state:s}))},loc);
    await page.locator(".location-intro .knowledge-entry").click();
    assert.deepEqual(await page.locator('[data-action="knowledge-question"]').evaluateAll(rows=>rows.map(r=>r.dataset.value)),order);
@@ -549,6 +549,34 @@ try {
   assert.equal(await page.evaluate(()=>state().memory.events.at(-1).mountain.rounds.length),2);
   assert.equal(await page.evaluate(()=>state().location),"20");
   await page.emulateMedia({reducedMotion:"no-preference"});
+  // Ruins: migrate legacy checkpoint, two peaceful activities, route gating and reload.
+  await page.evaluate(async()=>{
+   const party=[...new Set([cards.find(c=>c.roles.includes("Magic")).id,cards.find(c=>c.roles.includes("Support")).id,cards.find(c=>c.skill_types.includes("Protect")).id,cards.find(c=>c.skill_types.includes("Silence")).id])];
+   const ids=[...party,...cards.filter(c=>!party.includes(c.id)).slice(0,9-party.length).map(c=>c.id)];
+   const s=(await rpc("new",{deck:ids,selected:ids.slice(0,3),seed:42})).state;
+   s.party=party;s.pool=cards.filter(c=>!party.includes(c.id)).map(c=>c.id);
+   s.location="19";s.status="checkpoint";s.elapsed=8;s.deeds.good=true;s.inventory.potion=1;s.inventory.information=2;
+   setData(await rpc("screen",{state:s}));
+  });
+  assert.equal(await page.locator('[data-value="ruins-main"].locked').count(),1);
+  assert.equal(await page.locator('[data-value="ruins-secret"].locked').count(),1);
+  await act("ruins-altar");await confirm();
+  await page.waitForFunction(()=>state().visit.successes["ruins-altar"]===1&&!busy);
+  await confirm();
+  assert.equal(await page.locator('[data-value="ruins-main"].locked').count(),0);
+  assert.equal(await page.locator('[data-value="ruins-secret"].locked').count(),1);
+  await act("ruins-inscription");await confirm();
+  await page.waitForFunction(()=>state().visit.successes["ruins-inscription"]===1&&!busy);
+  await confirm();
+  await page.reload();await page.locator('[data-value="ruins-secret"]').waitFor({timeout:60000});
+  assert.equal(await page.locator('[data-value="ruins-secret"].locked').count(),0);
+  assert.equal(await page.locator('[aria-label="Selesai"]').count(),2);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.KNOWLEDGE_SCREENSHOTS)await page.screenshot({path:process.env.KNOWLEDGE_SCREENSHOTS+"/ruins-"+width+".png"});
+  await act("ruins-secret");await page.locator('#sheet [data-action="direct-route"][data-value="21"]').click();
+  await page.waitForFunction(()=>state().location==="21"&&!busy);
+  assert.equal(await page.evaluate(()=>state().elapsed),10);
+  await confirm();
   // New village interactions in actual Pyodide and browser UI.
   await page.evaluate(async deck=>{let s=(await rpc("new",{deck,seed:12})).state;s.location="03";setData(await rpc("screen",{state:s}));tab="adventure";render()},deck);
   await page.evaluate(async()=>{let s=structuredClone(state());s.inventory.gold=6;setData(await rpc("screen",{state:s}))});
@@ -747,6 +775,7 @@ try {
  }
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
 } finally {await browser.close()}
+
 
 
 

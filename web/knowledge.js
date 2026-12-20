@@ -1382,3 +1382,13 @@ Object.assign(knowledgeBank.topics,{
 knowledgeBank.speakers["15"]="Rombongan";
 knowledgeBank.groups["15"]=[{title:"Penyeberangan",ids:["R01","R02","R03","R04"]}];
 knowledgeBank.placements["15"]=["R01","R02","R03","R04"];
+
+
+Object.assign(knowledgeBank.topics,{
+ U01:{q:"Apa yang harus kita lakukan di sini?",blocks:[{type:"p",text:"Altar, prasasti, dan ketiga arwah tampaknya berkaitan dengan jalan keluar. Selesaikan satu aktivitas untuk membuka Jalan Utama. Dua aktivitas berbeda akan mengungkap Jalan Rahasia."}]},
+ U02:{q:"Bisakah kita lewat tanpa melawan arwah?",blocks:[{type:"p",text:"Altar menerima 1 Potion dari rombongan yang punya Good Deed tanpa Bad Deed. Untuk memahami prasasti, rombongan perlu memiliki Magic, Support, Protect, dan Silence serta menggunakan 2 Information."}]},
+ U03:{q:"Seberapa berbahaya ketiga arwah?",blocks:[{type:"p",text:"Ketiganya memiliki Raw Power 0, tetapi kemampuan mereka memberi Power besar. Perhatikan Passive dan Protect; Silence biasa tidak cukup. Seri atau kalah berarti Game Over tanpa Menolak Tumbang."}]}
+});
+knowledgeBank.speakers["19"]="Rombongan";
+knowledgeBank.groups["19"]=[{title:"",ids:["U01","U02","U03"]}];
+knowledgeBank.placements["19"]=["U01","U02","U03"];
