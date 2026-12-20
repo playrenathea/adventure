@@ -17,7 +17,7 @@ class SliceTest(unittest.TestCase):
     def test_catalog(self):self.assertEqual(len(d.catalog()),188)
     def test_topology(self):
         self.assertEqual(len(LOC),15)
-        self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),43)
+        self.assertEqual(sum(len(LOC[k][2]) for k in list(LOC)[:10]),44)
         for k in LOC:
             for a in LOC[k][2]:
                 for v in a["variants"]:
@@ -90,3 +90,4 @@ class SliceTest(unittest.TestCase):
         s=at("10");x=apply(s,"move",destination="12")
         self.assertEqual(x["status"],"active");self.assertEqual({a["id"] for a in d.activities(x)},{"left-path","right-path","unmarked-trail","retreat"})
 if __name__=="__main__":unittest.main()
+

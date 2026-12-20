@@ -171,6 +171,39 @@
       }
     },
     {
+      "id": "stay",
+      "title": "Tinggal di Pondok",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "time": "move",
+          "sacrifice": {
+            "kind": "voluntary"
+          },
+          "when": [
+            {
+              "size": [
+                ">=",
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Para pemburu membutuhkan bantuan untuk merawat perlengkapan dan memperbarui peta hutan.",
+        "action": "Anggota yang tidak melanjutkan perjalanan dapat tinggal bersama para pemburu.",
+        "obstacle": {
+          "default": "Setidaknya satu anggota harus melanjutkan perjalanan."
+        },
+        "outcome": {
+          "default": "Anggota yang dipilih berpamitan dan tinggal bersama para pemburu."
+        }
+      }
+    },
+    {
       "id": "move",
       "title": "Lanjutkan Perjalanan",
       "flavor": "",

@@ -34,7 +34,7 @@ class EncounterTest(unittest.TestCase):
         d.maybe_encounter(s);self.assertEqual(s["encounters"],before)
         s["location"]="02";d.maybe_encounter(s)
         self.assertEqual(e.active(s)["id"],"repair")
-        s=apply(s,"event.ignore");self.assertEqual(s["elapsed"],5);self.assertEqual(s["visit"]["attempts"],{})
+        s=apply(s,"event.ignore");self.assertEqual(s["elapsed"],5);self.assertEqual(s["visit"]["attempts"],{"event.ignore":1})
         s["location"]="03";d.maybe_encounter(s);self.assertIsNone(e.active(s))
     def test_preman_battle_exact_cards_and_reward(self):
         s=force(run_at(),"extortion");ids=e.active(s)["cards"]
@@ -90,3 +90,62 @@ class EncounterTest(unittest.TestCase):
         for f in e.STRENGTH+[{"raw_min":3}]:
             if not d.cond(s,f):d.recruit(s,[d.eligible(s,f)[0]])
         s=apply(s,"event.repair-work");self.assertEqual(s["status"],"game_over");self.assertIsNone(e.active(s))
+
+
+    def test_dead_end_on_arrival_and_free_exit(self):
+        s=run_at("01")
+        # No gold, no Agility: the market's remaining ordinary activities are locked.
+        s=apply(s,"move",destination="04")
+        self.assertTrue(e.active(s))
+        self.assertEqual(s["elapsed"],0)
+        self.assertEqual(s["encounters"]["forced"],["04"])
+        seen=e.active(s)["id"]
+        s=apply(s,"event.ignore")
+        self.assertFalse(e.active(s))
+        self.assertEqual(next(a for a in d.screen(s)["activities"] if a["id"]=="move")["variants"][0]["time"],0)
+        s=apply(s,"move",destination="01")
+        # Returning to the same dead end cannot force another event there.
+        if e.active(s):s=apply(s,"event.ignore")
+        s=apply(s,"move",destination="04")
+        self.assertIsNone(e.active(s))
+        self.assertIn(seen,s["encounters"]["seen"])
+    def test_seen_survives_rewind(self):
+        s=run_at("01")
+        s=apply(s,"move",destination="04")
+        kind=e.active(s)["id"]
+        s=apply(s,"event.ignore")
+        s=apply(s,"move",destination="01")
+        if e.active(s):s=apply(s,"event.ignore")
+        s=apply(s,"move",destination="02")
+        if e.active(s):s=apply(s,"event.ignore")
+        out=d.rewind(s,0,s["revision"])
+        self.assertIn(kind,out["encounters"]["seen"])
+        self.assertIn("04",out["encounters"]["forced"])
+        self.assertEqual(out["elapsed"],0)
+    def test_stay_and_potion_bundles(self):
+        for location,title in (("01","Tinggal di Balai"),("08","Tinggal di Pondok"),("10","Tinggal di Gerbang")):
+            s=run_at(location)
+            a=next(a for a in d.screen(s)["activities"] if a["id"]=="stay")
+            self.assertEqual(a["title"],title)
+            v=a["variants"][0]
+            self.assertEqual((v["time"],v["can_rush"],v["selection"]["max"]),(1,False,2))
+            with self.assertRaises(ValueError):apply(s,"stay",selection=s["party"])
+            s["visit"]["attempts"]["previous"]=1
+            selected=s["party"][:2]
+            out=apply(s,"stay",selection=selected)
+            self.assertEqual(out["elapsed"],s["elapsed"])
+            self.assertEqual(len(out["party"]),1)
+            self.assertEqual(out["last"]["removed"],selected)
+            self.assertEqual(out["deeds"],s["deeds"])
+            self.assertEqual(out["inventory"],s["inventory"])
+            if e.active(out):out=apply(out,"event.ignore")
+            self.assertFalse(next(a for a in d.screen(out)["activities"] if a["id"]=="stay")["variants"][0]["available"])
+        s=run_at("05");s["inventory"]["gold"]=10
+        out=apply(s,"buy",exchange=[1,2])
+        self.assertEqual((out["inventory"]["gold"],out["inventory"]["potion"],out["elapsed"]),(0,7,1))
+        with self.assertRaises(ValueError):apply(s,"buy",exchange=[0,3])
+    def test_removed_fixed_activities(self):
+        self.assertNotIn("catch",[a["id"] for a in d.LOC["04"][2]])
+        self.assertNotIn("fellow",[a["id"] for a in d.LOC["10"][2]])
+        for loc in ("11","12","13","14","15"):
+            self.assertNotIn("stay",[a["id"] for a in d.LOC[loc][2]])

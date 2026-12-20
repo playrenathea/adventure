@@ -81,6 +81,39 @@
       }
     },
     {
+      "id": "stay",
+      "title": "Tinggal di Balai",
+      "flavor": "",
+      "variants": [
+        {
+          "id": "v1",
+          "label": "",
+          "time": "move",
+          "sacrifice": {
+            "kind": "voluntary"
+          },
+          "when": [
+            {
+              "size": [
+                ">=",
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "narrative": {
+        "opportunity": "Kepala desa masih membutuhkan bantuan untuk mengurus warga.",
+        "action": "Beberapa anggota dapat memilih tinggal bersama warga, sementara yang lain melanjutkan perjalanan menghadapi naga.",
+        "obstacle": {
+          "default": "Setidaknya satu anggota harus melanjutkan perjalanan."
+        },
+        "outcome": {
+          "default": "Anggota yang dipilih berpamitan dan tinggal di balai untuk membantu warga."
+        }
+      }
+    },
+    {
       "id": "move",
       "title": "Lanjutkan Perjalanan",
       "flavor": "",

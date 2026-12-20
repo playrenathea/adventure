@@ -97,19 +97,31 @@
         {
           "id": "v1",
           "label": "",
-          "cost": {
-            "gold": 6
-          },
-          "gain": {
-            "potion": 4
-          }
+          "exchange": [
+            {
+              "label": "Beli 1 Potion",
+              "delta": {
+                "gold": -2,
+                "potion": 1
+              },
+              "max": null
+            },
+            {
+              "label": "Beli 3 Potion",
+              "delta": {
+                "gold": -4,
+                "potion": 3
+              },
+              "max": null
+            }
+          ]
         }
       ],
       "narrative": {
         "opportunity": "Beberapa botol ramuan siap pakai berjajar di rak penjualan.",
         "action": "“Ramuan ini punya banyak kegunaan dalam perjalanan kalian. Hati-hati, jangan sampai botolnya pecah.”",
         "obstacle": {
-          "default": "“Aku juga harus membeli bahan-bahan untuk membuatnya. Maaf, aku tidak bisa menurunkan harganya lagi.”"
+          "default": "“Satu botol seharga dua Gold. Kalau membeli tiga sekaligus, aku bisa memberi harga lebih murah.”"
         },
         "outcome": {
           "default": "Tabib membungkus botol-botol ramuan agar aman dibawa."

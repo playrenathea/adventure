@@ -131,6 +131,9 @@ def rewind(s,target,revision):
     s=memory_ready(s);validate(s)
     req(revision==s["revision"] and type(target)==int and target in [c["revision"] for c in rewind_choices(s)],"Titik takdir tidak tersedia.")
     m=copy.deepcopy(s["memory"]);out=copy.deepcopy(m["checkpoints"][str(target)])
+    if s.get("encounters") and out.get("encounters"):
+        out["encounters"]["seen"]=list(dict.fromkeys(out["encounters"]["seen"]+s["encounters"]["seen"]))
+        out["encounters"]["forced"]=list(dict.fromkeys(out["encounters"].get("forced",[])+s["encounters"].get("forced",[])))
     m["events"]=[e for e in m["events"] if e["revision"]<=target]
     m["checkpoints"]={};m["rewind_used"]=True
     out["memory"]=m;out["revision"]=s["revision"]+1
@@ -161,7 +164,7 @@ def record_event(before,out,kind,aid=None):
     if kind=="rewind":event["deeds"]=["good","bad"]
     if out.get("encounters"):
         if out["status"]!="active":out["encounters"]["active"]=None
-        elif kind in ("activity","route","recruit") and not (aid or last.get("activity_id") or "").startswith("event."):maybe_encounter(out)
+        elif kind in ("activity","route","recruit") and not (aid or last.get("activity_id") or "").startswith("event."):maybe_encounter(out,force=not out["pending"] and not ev.active(out) and dead_end(out))
     save_checkpoint(before,out["memory"])
     out["memory"]["events"].append(event)
     save_checkpoint(out,out["memory"])
@@ -275,11 +278,18 @@ def communication_check(s,f):
 def amounts(v):return ", ".join(f"{n} {k.title()}" for k,n in v.items() if n)
 def affordable(s,c):return all(s["inventory"][k]>=v for k,v in c.items())
 def eligible(s,f):return [i for i in s["pool"] if match(CAT[i],f)]
-def maybe_encounter(s):
+def dead_end(s):
+    # Travel and choosing to stay behind are fallback options, not local opportunities.
+    return s["location"]<="10" and not any(
+        options(s,v,a["id"])["available"]
+        for a in LOC[s["location"]][2] if a["id"] not in ("move","stay")
+        for v in a["variants"])
+def maybe_encounter(s,force=False):
     e=s["encounters"]
     if s["pending"] or e["active"]:return
     gap=s["elapsed"]-e["last"]
-    if gap<2 or e["checked"]==s["elapsed"]:return
+    force=force and s["location"] not in e.get("forced",[])
+    if not force and (gap<2 or e["checked"]==s["elapsed"]):return
     candidates=[]
     for kind,(_,locations,_) in ev.EVENTS.items():
         if kind in e["seen"] or s["location"] not in locations:continue
@@ -288,7 +298,8 @@ def maybe_encounter(s):
         candidates.append(kind)
     if not candidates:return
     e["checked"]=s["elapsed"]
-    if rng(e,100)>=ev.CHANCE[min(gap,5)]:return
+    if not force and rng(e,100)>=ev.CHANCE[min(gap,5)]:return
+    if force:e.setdefault("forced",[]).append(s["location"])
     kind=candidates[rng(e,len(candidates))]
     a={"id":kind,"stage":"initial","used":[]}
     if kind in ("extortion","theft"):
@@ -348,7 +359,9 @@ def options(s,v,aid=None):
     selection=None
     if sacrifice:
         n=len(s["party"]);kind=sacrifice["kind"]
-        if kind=="toll":
+        if kind=="voluntary":
+            selection={"kind":kind,"min":1,"max":n-1,"weapon_loss":0}
+        elif kind=="toll":
             selection={"kind":kind,"min":1,"max":min(n,s["inventory"]["gold"]//sacrifice["gold_per"]),"gold_per":sacrifice["gold_per"]}
         else:
             count=(n+1)//2 if kind=="half" else sacrifice["count"]
@@ -388,9 +401,9 @@ def options(s,v,aid=None):
         choices=shortlist(s,choices,aid, (nmax+2 if v.get("repeat",{}).get("kind")=="hire" else 5 if aid=="ritual" else 3))
     if "exchange" in v and not any(all(s["inventory"][k]+n>=0 for k,n in rate["delta"].items()) for rate in v["exchange"]):reason.append("Tidak ada transaksi yang terjangkau.")
     t=v.get("time",1)
-    can_rush=t=="move" and not s["visit"]["attempts"] and s["inventory"]["information"]>=1
+    can_rush=t=="move" and aid!="stay" and not s["visit"]["attempts"] and s["inventory"]["information"]>=1
     if t=="move":t=0 if s["visit"]["attempts"] else 1
-    return {"special":special,"tracker":{"used":count_used,"limit":limit},"crime_attempt":crime,"optional_free":v.get("optional_free"),"communication":{"checks":[{**communication_check(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[communication_check(s,f) for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"candidate_check":{"text":communication_label(s,v["recruit"],True),"met":bool(choices),"actual":f"{len(choices)} kandidat sesuai" if s.get("global_pool") else f"{len(choices)} kandidat sesuai dari {len(s['pool'])} cadangan"} if "recruit" in v else None,"once_check":{"text":"Sekali per kunjungan","met":not bool(s["visit"]["attempts"].get(aid,0)),"actual":"Sudah dilakukan" if s["visit"]["attempts"].get(aid,0) else ""} if v.get("once") else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False) and not s.get("global_pool"),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
+    return {"special":special,"tracker":{"used":count_used,"limit":limit},"crime_attempt":crime,"optional_free":v.get("optional_free"),"communication":{"checks":[{**communication_check(s,f),"legacy_failure":c["failure"]} for f,c in zip(v.get("when",[]),condition_checks)],"bonuses":[{"text":" dan ".join(communication_label(s,f) for f in b["when"]),"gain":b["gain"],"met":all(cond(s,f) for f in b["when"]),"parts":[communication_check(s,f) for f in b["when"]]} for b in v.get("bonuses",[])],"base_gain":v.get("gain",{}),"candidate":communication_label(s,v["recruit"],True) if "recruit" in v else None,"candidate_check":{"text":communication_label(s,v["recruit"],True),"met":bool(choices),"actual":f"{len(choices)} kandidat sesuai" if s.get("global_pool") else f"{len(choices)} kandidat sesuai dari {len(s['pool'])} cadangan"} if "recruit" in v else None,"once_check":{"text":"Sekali per kunjungan","met":not bool(s["visit"]["attempts"].get(aid,0)),"actual":"Sudah dilakukan" if s["visit"]["attempts"].get(aid,0) else ""} if v.get("once") else None,"once":bool(v.get("once")),"require_bonus":bool(v.get("require_bonus")),"rush_offer":v.get("time")=="move" and aid!="stay" and not s["visit"]["attempts"]},"available":not reason,"reasons":reason,"selection":selection,"battle_results":v.get("battle_results"),"followup":v.get("followup"),"dice_choice":v.get("dice_choice",False),"conditions":[label(f) for f in v.get("when",[])],"condition_checks":condition_checks,"gain":gain,"bonuses":bonus,"cost":v.get("cost",{}),"time":t,"can_rush":can_rush,"choices":choices,"recruit": "recruit" in v,"recruit_filter":label(v["recruit"]) if "recruit" in v else None,"random":v.get("random",False) and not s.get("global_pool"),"repeat":v.get("repeat"),"nmax":nmax,"exchange":v.get("exchange"),"optional":v.get("optional"),"optional_available":affordable(s,v.get("optional",{}).get("cost",{})),"move":v.get("move"),"dice_route":v.get("dice_route"),"battle":v.get("battle"),"deed":v.get("deed"),"label":v["label"]}
 def activities(s):
     if s["status"]!="active" or s["pending"]:return []
     if s["debug"]:return [{"id":"debug-fight","title":"Uji Battle","flavor":"Sesi uji terpisah, bukan perjalanan normal.","variants":[dict(label="",battle=s["debug"])]}]
@@ -559,7 +572,7 @@ def commit(s,aid,index,inputs,revision):
     if removed:remove_cards(out,removed);out["last"]["removed"]=removed
     if weapon_loss:out["inventory"]["weapon"]-=weapon_loss;out["last"]["weapon_loss"]=weapon_loss
     is_event=aid.startswith("event.")
-    if not is_event:out["visit"]["attempts"][aid]=out["visit"]["attempts"].get(aid,0)+1
+    out["visit"]["attempts"][aid]=out["visit"]["attempts"].get(aid,0)+1
     success=True
     if exchange:
         for k,n in exchange.items():out["inventory"][k]+=n
@@ -612,7 +625,7 @@ def commit(s,aid,index,inputs,revision):
                 if choices and len(out["party"])<9:out["pending"]={"kind":"recruit","choices":shortlist(out,choices,aid,3),"count":1,"destination":destination,"identity":bonus.get("identity","Companion")};destination=None
     if o.get("followup"):route_pending(out,o["followup"],"Keluar dari Hutan")
     if is_event:finish_encounter(out,aid,success)
-    elif success:out["visit"]["successes"][aid]=out["visit"]["successes"].get(aid,0)+1
+    if success and aid!="event.ignore":out["visit"]["successes"][aid]=out["visit"]["successes"].get(aid,0)+1
     if destination:move(out,destination)
     return record_event(s,out,"activity",aid)
 def continuation(s,ids,revision):
@@ -646,4 +659,5 @@ def dispatch(payload):
     if cmd=="commit":return json.dumps(screen(commit(s,p["aid"],p["index"],p["inputs"],p["revision"])))
     if cmd=="continue":return json.dumps(screen(continuation(s,p["ids"],p["revision"])))
     raise ValueError("Command tidak dikenal.")
+
 

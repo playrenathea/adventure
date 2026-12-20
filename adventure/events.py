@@ -49,7 +49,7 @@ def actions(s):
         a("preman-fight","Hadapi Preman","Lawan ketiga preman.",{"battle":"event-preman"})
         a("preman-talk","Intimidasi Preman","Desak mereka agar berhenti.",{"when":[{"role":"Melee"},{"skill":"Silence"},{"skill":"Protect"}]})
     elif kind=="theft":
-        a("catch","Kejar Pencuri","Susul dan hentikan pencuri.",{"label":"Gunakan kemampuan","when":[{"role":"Agility"},{"skill":"Silence"},{"skill":"Protect"}]},{"label":"Kepung pencuri","when":[{"size":[">=",4]}]})
+        a("catch","Tangkap Pencuri","Susul dan hentikan pencuri.",{"label":"Gunakan kemampuan","when":[{"role":"Agility"},{"skill":"Silence"},{"skill":"Protect"}]},{"label":"Kepung pencuri","when":[{"size":[">=",4]}]})
     elif kind=="merchant":
         a("merchant-help","Bantu Pedagang","Angkat roda kereta dari lubang.",{"when":STRENGTH,"gain":{"gold":3},"deed":"good"})
         a("merchant-potion","Beli Ramuan Spesial","Pedagang menawarkan ramuan dengan harga biasa.",{"special":"potion","special_price":2})
@@ -65,3 +65,4 @@ def actions(s):
         a("repair-work","Bantu Memperbaiki","Bantu warga memperbaiki kerusakan.",{"when":STRENGTH+[{"raw_min":3}]})
     a("ignore","Lanjutkan" if e.get("used") else "Abaikan","Teruskan perjalanan.",{"time":0})
     return out
+
