@@ -168,3 +168,16 @@ Two rockslide rounds on five fixed columns. Scout dice with Information, arrange
 - Lembah Batu (17): one randomized Raksasa, sorted 20-point partition, Passive DirectPower and rounded-up 1.5× POWERUP. Win or draw → 1 Weapon and page 20. Loss → Game Over.
 - Tambang Tua (18): six Kurcaci, independently distributed 8 Raw Power and 24 POWERUP, random single/no Role. Win → 6 Gold and page 20. Draw or loss → Game Over.
 - Both use standard Battle, one Time, deterministic visit-specific enemy rosters, and legacy checkpoint migration. No additional movement cost or retry on terminal outcomes.
+
+
+## M1 — UI System Consolidation
+
+The existing UI is the design system. The shared `:root` tokens in `web/index.html` are the only defaults for typography, core palette, common spacing, icon sizes, tap targets and motion. Change the semantic alias for a particular function (e.g. `--narrative-size`, `--activity-title-size`, `--card-name-size`) rather than adding a location-specific override.
+
+- Narrative and location/activity titles use serif; mechanical instructions, metadata, and numeric Power use sans. NPC answer paragraphs are narrative; reference tables/lists remain mechanical. Activity headings retain their style inside encounter sheets.
+- The canonical `card()` renderer handles standard, selectable, membership and result cards; Big Battle resolution supplies explicit result evidence, not HTML string rewrites. River and mountain retain phase-specific controls/grid and reuse card identity and theme. The five-lane mountain card intentionally uses small sans typography; result and river cards have explicit density tokens.
+- `show()` owns normal, activity, mountain and resolution sheet variants. Sticky offsets derive from the sheet inset (including mobile and wide mountain boards). Direct actions, activity confirmations, commitment and result acknowledgements retain their original placement and behavior. Existing activity list, header/tab, resource, status, icon, consequence and feedback renderers are shared by location data; do not fork them for a new page.
+- Consequence previews keep parchment treatment; danger and committed outcome use distinct tokens. Good Deed uses its existing blue identity across resources, events and knowledge. Challenge-specific water/rock/ending colors and compact HUD geometry remain deliberate exceptions.
+- Browser regression includes computed typography parity between setup and a real sheet, activity heading parity, sticky inset, horizontal overflow, and desktop onboarding/location/travel; the existing real Pyodide test suite continues to cover the complete mobile component families. Optional screenshot output via `UI_SCREENSHOTS`, `KNOWLEDGE_SCREENSHOTS` and `M1_SCREENSHOTS` (create directories first).
+
+No change to game rules, narrative, content pack, save schema, RNG, route graph or action handlers. Gameplay Experience Polish (M2) is outside this scope.
