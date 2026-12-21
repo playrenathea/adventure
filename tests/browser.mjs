@@ -10,12 +10,13 @@ try {
   await page.locator("#random").waitFor({timeout:60000});
   assert.match(await page.locator("main .story").innerText(),/Tiga orang menolak tunduk/);
   assert.equal(await page.locator("#setup-selection .card").count(),9);
-  const cardTypography=await page.locator("#setup-selection .card").first().evaluate(el=>[".name",".rp"].map(sel=>{const st=getComputedStyle(el.querySelector(sel));return [st.fontFamily,st.fontSize,st.fontWeight]}));
+  const cardTypography=await page.locator("#setup-selection .card").first().evaluate(el=>[".name",".rp",".role"].map(sel=>{const st=getComputedStyle(el.querySelector(sel));return [st.fontFamily,st.fontSize,st.fontWeight]}));
   assert.match(cardTypography[0][0],/Georgia/);
   assert.doesNotMatch(cardTypography[1][0],/Georgia/);
+  assert.equal(cardTypography[2][2],"600");
   // Exercise the same canonical activity/card renderers in a real dialog, without committing an action.
   await page.evaluate(()=>{modal={type:"ui-test"};show("UI test",grid([...deck].slice(0,1))+'<div class="activity-row"><h3>Activity</h3></div>',null)});
-  assert.deepEqual(await page.locator("#sheet .card").first().evaluate(el=>[".name",".rp"].map(sel=>{const st=getComputedStyle(el.querySelector(sel));return [st.fontFamily,st.fontSize,st.fontWeight]})),cardTypography);
+  assert.deepEqual(await page.locator("#sheet .card").first().evaluate(el=>[".name",".rp",".role"].map(sel=>{const st=getComputedStyle(el.querySelector(sel));return [st.fontFamily,st.fontSize,st.fontWeight]})),cardTypography);
   assert.match(await page.locator("#sheet .activity-row h3").evaluate(el=>getComputedStyle(el).fontFamily),/Georgia/);
   assert.equal(await page.locator("#sheet .activity-row h3").evaluate(el=>getComputedStyle(el).fontSize),"20px");
   assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
