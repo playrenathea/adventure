@@ -10,6 +10,18 @@ try {
   await page.locator("#random").waitFor({timeout:60000});
   assert.match(await page.locator("main .story").innerText(),/Tiga orang menolak tunduk/);
   assert.equal(await page.locator("#setup-selection .card").count(),9);
+  const cardTypography=await page.locator("#setup-selection .card").first().evaluate(el=>[".name",".rp"].map(sel=>{const st=getComputedStyle(el.querySelector(sel));return [st.fontFamily,st.fontSize,st.fontWeight]}));
+  assert.match(cardTypography[0][0],/Georgia/);
+  assert.doesNotMatch(cardTypography[1][0],/Georgia/);
+  // Exercise the same canonical activity/card renderers in a real dialog, without committing an action.
+  await page.evaluate(()=>{modal={type:"ui-test"};show("UI test",grid([...deck].slice(0,1))+'<div class="activity-row"><h3>Activity</h3></div>',null)});
+  assert.deepEqual(await page.locator("#sheet .card").first().evaluate(el=>[".name",".rp"].map(sel=>{const st=getComputedStyle(el.querySelector(sel));return [st.fontFamily,st.fontSize,st.fontWeight]})),cardTypography);
+  assert.match(await page.locator("#sheet .activity-row h3").evaluate(el=>getComputedStyle(el).fontFamily),/Georgia/);
+  assert.equal(await page.locator("#sheet .activity-row h3").evaluate(el=>getComputedStyle(el).fontSize),"20px");
+  assert(await page.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  assert.equal(await page.locator("#sheet").evaluate(el=>parseFloat(getComputedStyle(el).paddingTop)+parseFloat(getComputedStyle(el.querySelector(".sheethead")).top)),0);
+  await page.evaluate(()=>close());
+
   assert.equal(await page.locator('[data-action="reroll-card"]').count(),0);
   assert(await page.locator("#start").isDisabled());
   await page.locator("#random").click();
@@ -24,6 +36,7 @@ try {
   assert.equal(await page.locator(".stat-section").count(),5);
   await page.locator('[data-action="setup-tab"][data-value="cards"]').click();
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.UI_SCREENSHOTS)await page.screenshot({path:process.env.UI_SCREENSHOTS+"/prolog-"+width+".png"});
   await page.locator("#start").click();
   await page.getByRole("heading",{name:"Balai Desa",exact:true}).waitFor();
   assert.deepEqual(await page.evaluate(()=>state().party),party);
@@ -806,8 +819,24 @@ try {
   await confirm();
   assert.deepEqual(errors,[]);await page.close();
  }
+ // Desktop layout and shared shell smoke (same actual browser runtime).
+ const desktop=await browser.newPage({viewport:{width:1366,height:900}});
+ await desktop.route("**/*",r=>r.request().url().startsWith("http://127.0.0.1:8765/")?r.continue():r.abort());
+ await desktop.goto("http://127.0.0.1:8765/");
+ await desktop.locator("#random").waitFor({timeout:60000});
+ if(process.env.UI_SCREENSHOTS)await desktop.screenshot({path:process.env.UI_SCREENSHOTS+"/desktop-prolog.png"});
+ for(let i=0;i<3;i++)await desktop.locator('[data-action="volunteer"]').nth(i).click();
+ await desktop.locator("#start").click();
+ await desktop.getByRole("heading",{name:"Balai Desa",exact:true}).waitFor();
+ assert(await desktop.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ if(process.env.UI_SCREENSHOTS)await desktop.screenshot({path:process.env.UI_SCREENSHOTS+"/desktop-story.png"});
+ await desktop.locator('[data-action="activity"][data-value="move"]').click();
+ assert(await desktop.locator("#sheet").evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ if(process.env.UI_SCREENSHOTS)await desktop.screenshot({path:process.env.UI_SCREENSHOTS+"/desktop-route.png"});
+ await desktop.close();
  console.log("PASS private HTTP preview, actual Pyodide, recruitment, locked state, save, marketplace flavor at 320/390");
 } finally {await browser.close()}
+
 
 
 
